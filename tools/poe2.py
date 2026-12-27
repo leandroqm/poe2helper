@@ -116,6 +116,8 @@ ANOINT_STAT = "enchant.stat_2954116742"
 MARKET_TYPES = ("Currency", "Fragments", "Abyss", "UncutGems", "LineageSupportGems", "Essences", "SoulCores",
                 "Idols", "Runes", "Ritual", "Expedition", "Delirium", "Breach", "Verisium", "Forgemarks")
 
+PRICE_SECONDS = 15 * 60
+
 
 class Fail(Exception):
     """An expected problem, reported to the user as a single line."""
@@ -860,11 +862,11 @@ def build_source() -> Path:
 
 
 def run_pob(config: dict, options: dict, skill: str | None = None, timeout: int = 600,
-            folder: Path | None = None) -> dict:
+            folder: Path | None = None, source: Path | None = None) -> dict:
     """Run tools/pob_headless.lua on the current build and return its results."""
     luajit = require_luajit()
     folder = folder or engine(config)
-    source = build_source()
+    source = source or build_source()
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         options = {"skill": skill or config["main_skill"], "config": config["pob_config"],
@@ -1125,8 +1127,26 @@ def parse_market(data: dict) -> dict:
     return rows
 
 
-def market(league: str) -> tuple[dict, list]:
-    """Prices from poe.ninja, one request per second. Returns (rows, categories that failed)."""
+def market(league: str, refresh: bool = False) -> tuple[dict, list]:
+    """Prices from poe.ninja, kept for 15 minutes. Returns (rows, categories that failed)."""
+    saved = cache_dir() / "prices.json"
+    if not refresh:
+        with contextlib.suppress(OSError, ValueError, KeyError, TypeError, Fail):
+            data = json.loads(read_text(saved, limit=MAX_HTTP_BYTES))
+            age = time.time() - data["time"]
+            if data["league"] == league and 0 <= age < PRICE_SECONDS:
+                print(f"Prices from {age / 60:.0f} min ago (--refresh for new ones)", file=sys.stderr, flush=True)
+                return {key: tuple(row) for key, row in data["rows"].items()}, []
+    rows, failed = download_market(league)
+    if not failed:
+        with contextlib.suppress(OSError):
+            saved.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            write_atomic(saved, json.dumps({"league": league, "time": time.time(), "rows": rows}))
+    return rows, failed
+
+
+def download_market(league: str) -> tuple[dict, list]:
+    """One request per second, to be polite."""
     print("Fetching prices from poe.ninja (about 15 s)...", file=sys.stderr, flush=True)
     rows, failed = {}, []
     for kind in MARKET_TYPES:
@@ -1147,7 +1167,7 @@ def market(league: str) -> tuple[dict, list]:
 
 def cmd_prices(args):
     config = load_config()
-    rows, failed = market(config["league"])
+    rows, failed = market(config["league"], args.refresh)
     query = args.query.lower() if args.query else None
     if query:
         chosen = [row for key, row in rows.items() if query in key.lower() or query in row[0].lower()]
@@ -1174,7 +1194,7 @@ def gold_fees() -> dict:
 def cmd_candidates(args):
     """Liquid and stable items in a price range where a 1 Chaos step is already a good margin."""
     config = load_config()
-    rows, failed = market(config["league"])
+    rows, failed = market(config["league"], args.refresh)
     fees, per_chaos = gold_fees(), config["exchange"]["gold_per_chaos"]
     found = []
     for name, divines, rate, change, volume in rows.values():
@@ -1207,11 +1227,26 @@ def exchange_math(buy: float, sell: float, quantity: int | None, gold: float | N
             "per_1k_gold": 1000 * (sell - buy) / unit_gold if unit_gold else 0}
 
 
+def item_fee(name: str) -> int:
+    """Gold fee of one item by name (any case)."""
+    fees = gold_fees()
+    if not fees:
+        raise Fail("Gold fees are not downloaded; run: db (or use --gold-per-item)")
+    found = [fee for item, fee in fees.items() if item.lower() == name.lower()]
+    if not found:
+        near = [item for item in fees if name.lower() in item.lower()][:5]
+        raise Fail(f"No Gold fee for '{clean(name)}'" + (f"; did you mean {', '.join(near)}?" if near else ""))
+    return found[0]
+
+
 def cmd_exchange(args):
     config = load_config()["exchange"]
     if not (math.isfinite(args.buy) and math.isfinite(args.sell) and args.buy > 0 and args.sell > 0):
         raise Fail("Buy and sell prices must be positive numbers")
     per_item = config["gold_per_item"] if args.gold_per_item is None else args.gold_per_item
+    if args.item and args.gold_per_item is None:
+        per_item = item_fee(args.item)
+        print(f"Gold fee of {clean(args.item)}: {fmt(per_item)} each")
     r = exchange_math(args.buy, args.sell, args.qty, args.gold, args.chaos, per_item, config["gold_per_chaos"])
     print(f"{r['quantity']} unit(s): pay {r['cost']:g}c for {r['quantity']}, then sell them for {r['revenue']:g}c")
     print(f"Profit {r['profit']:+g}c ({r['spread']:+.0f}%) | Gold {fmt(r['gold'])} ({fmt(r['unit_gold'])}/unit) "
@@ -1441,6 +1476,53 @@ def cmd_passives(args):
     for entry in sorted(result["remove"], key=loss)[:args.limit * 2]:
         print("  " + passive_line(entry, base, tree) + " :: " + node_text(tree, str(entry["id"]))[:110])
     print("\nPoB does not simulate everything (curses, debuffs, ramping); treat this as triage.")
+    print('Test a swap: simulate --drop ID --to "Name or ID"')
+
+
+def pick_node(tree: dict, wanted: str, candidates: set, problem: str) -> str:
+    """The one candidate with this id or name (any case)."""
+    found = sorted(i for i in candidates if wanted == i or tree[i]["name"].lower() == wanted.lower())
+    if not found:
+        raise Fail(f"'{clean(wanted)}' {problem}")
+    if len(found) > 1:
+        raise Fail(f"{len(found)} passives are called '{clean(wanted)}'; use an ID: {', '.join(found[:12])}")
+    return found[0]
+
+
+def plan_swap(build: Build, tree: dict, add: list, remove: list, to: list, drop: list) -> tuple[list, list]:
+    """Complete --drop (a node and everything behind it) and --to (the shortest path to a node)."""
+    add, remove = list(dict.fromkeys(add)), list(dict.fromkeys(remove))
+    taken = {i for i in build.nodes if i in tree}
+    for wanted in drop:
+        node_id = pick_node(tree, wanted, taken, "is not a passive you have")
+        if node_id not in remove:
+            remove.append(node_id)
+    if drop:
+        behind = sorted(disconnected(build, tree, add, remove) - disconnected(build, tree, [], []) - set(add))
+        remove += behind
+        if behind:
+            print("Also dropped:", ", ".join(f"{node_name(tree, i)} [{i}]" for i in behind))
+    planned = copy.copy(build)
+    for wanted in to:
+        named = sorted(i for i in tree if wanted == i or tree[i]["name"].lower() == wanted.lower())
+        if not named:
+            raise Fail(f"Passive '{clean(wanted)}' is not in the tree")
+        planned.nodes = (build.nodes | set(add)) - set(remove)
+        free = [i for i in named if i not in planned.nodes]
+        if not free:
+            print(f"{clean(wanted)}: you already have it")
+            continue
+        paths = [path for i in free if (path := path_to(planned, tree, NOTES_DEFAULTS, i))]
+        if not paths:
+            raise Fail(f"No path to '{clean(wanted)}'")
+        path = min(paths, key=len)
+        if len(free) > 1:
+            print(f"{len(free)} free passives are called {node_name(tree, path[-1])}; using the nearest")
+        print(f"Path to {node_name(tree, path[-1])} ({len(path)} point{'s' if len(path) > 1 else ''}):",
+              " > ".join(f"{node_name(tree, i)} [{i}]" for i in path))
+        for node_id in path:  # a dropped node on the way is simply kept
+            (remove.remove if node_id in remove else add.append)(node_id)
+    return add, remove
 
 
 def cmd_simulate(args):
@@ -1449,14 +1531,15 @@ def cmd_simulate(args):
     build = current_build()
     tree = load_tree(config)
     add, remove = args.add or [], args.remove or []
-    if not add and not remove:
-        raise Fail("Give --add and/or --remove with node IDs")
+    if not (add or remove or args.to or args.drop):
+        raise Fail("Give --to and/or --drop with names, or --add and/or --remove with node IDs")
     for node_id in add + remove:
         if node_id not in tree:
             raise Fail(f"Node {clean(node_id)} does not exist")
     wrong = [i for i in remove if i not in build.nodes] + [i for i in add if i in build.nodes]
     if wrong:
         raise Fail(f"Already allocated (--add) or not allocated (--remove): {', '.join(wrong)}")
+    add, remove = plan_swap(build, tree, add, remove, args.to or [], args.drop or [])
     broken = disconnected(build, tree, add, remove)
     if broken:
         print("! Would be disconnected:", ", ".join(f"{node_name(tree, i)} [{i}]" for i in sorted(broken)))
@@ -1487,8 +1570,120 @@ def rows_from_pob(config: dict, options: dict, skill: str | None, folder: Path |
     if len(rows) < 2:
         raise Fail("Path of Building returned no measurements")
     for row in result.get("errors") or []:
-        print("Warning:", clean(row))
+        print("Warning:", re.sub(r"\S*pob_headless\.lua:\d+: ", "", clean(row)))
     return rows
+
+
+# Where an item goes, by the "Item Class" line of the game.
+ITEM_SLOTS = {
+    "Rings": ("Ring 1", "Ring 2"), "Amulets": ("Amulet",), "Belts": ("Belt",), "Helmets": ("Helmet",),
+    "Body Armours": ("Body Armour",), "Gloves": ("Gloves",), "Boots": ("Boots",),
+    "Shields": ("Weapon 2",), "Bucklers": ("Weapon 2",), "Foci": ("Weapon 2",), "Quivers": ("Weapon 2",),
+}
+WEAPON_CLASSES = ("Wands", "Sceptres", "Staves", "Quarterstaves", "Warstaves", "Bows", "Crossbows", "Spears", "Flails",
+                  "Claws", "Daggers", "One Hand Maces", "One Hand Swords", "One Hand Axes",
+                  "Two Hand Maces", "Two Hand Swords", "Two Hand Axes", "Talismans")
+TWO_HANDED = ("Staves", "Quarterstaves", "Warstaves", "Crossbows", "Two Hand Maces", "Two Hand Swords",
+              "Two Hand Axes", "Talismans")
+
+
+def read_game_item(text: str) -> dict:
+    """An item copied in the game with Ctrl+C. PoB reads the text itself; here we only need the basics."""
+    text = text.replace("\r", "").strip()
+    lines = [line.strip() for line in text.split("\n")]
+    kind = next((line[12:] for line in lines[:2] if line.startswith("Item Class: ")), None)
+    rarity = next((i for i, line in enumerate(lines[:3]) if line.startswith("Rarity: ")), None)
+    if kind is None or rarity is None or "--------" not in lines or len(text) > 20000:
+        raise Fail("This is not an item copied from the game: point at the item and press Ctrl+C (English client)")
+    if "Unidentified" in lines:
+        raise Fail("The item is unidentified; identify it first")
+    level = re.search(r"^(?:Requires: )?Level:? (\d+)", text, re.M)
+    title = " / ".join(line for line in lines[rarity + 1:lines.index("--------")] if line)
+    return {"class": kind, "title": clean(title), "text": text, "level": int(level[1]) if level else 0,
+            "anointed": "Allocates " in text}
+
+
+def item_problems(before: dict, after: dict) -> tuple[list, list]:
+    """What the item breaks and what it repairs."""
+    worse, better = [], []
+    for key, label in (("fire", "Fire"), ("cold", "Cold"), ("light", "Lightning")):
+        if after[key] < min(75, before[key]):
+            worse.append(f"{label} resistance {before[key]:g}% -> {after[key]:g}%")
+        elif before[key] < 75 and after[key] > before[key]:
+            better.append(f"{label} resistance {before[key]:g}% -> {after[key]:g}%")
+    if after["chaos"] < min(0, before["chaos"]):
+        worse.append(f"Chaos resistance {before['chaos']:g}% -> {after['chaos']:g}%")
+    for key, label in (("str", "Strength"), ("dex", "Dexterity"), ("int", "Intelligence")):
+        old, new = (max(0, row["req_" + key] - row[key]) for row in (before, after))
+        if new > old:
+            worse.append(f"{label} is {new:g} short ({after[key]:g}/{after['req_' + key]:g})")
+        elif new < old:
+            better.append(f"{label} is {new:g} short, was {old:g}" if new else f"{label} is enough now")
+    if after["spirit_free"] < min(0, before["spirit_free"]):
+        worse.append(f"Spirit is {-after['spirit_free']:g} short")
+    return worse, better
+
+
+def short_problems(before: dict, after: dict) -> str:
+    text = " ".join(item_problems(before, after)[0])
+    return "".join(f"  {mark}" for word, mark in (("resistance", "!res"), ("Strength|Dexterity|Intelligence", "!attr"),
+                                                  ("Spirit", "!spirit")) if re.search(word, text))
+
+
+def item_verdict(dps: float, ehp: float, worse: list) -> str:
+    up, down = max(dps, ehp) >= 1, min(dps, ehp) <= -1
+    if up and down:
+        return f"TRADE-OFF: {dps:+.1f}% DPS for {ehp:+.1f}% EHP"
+    if up:
+        return "UPGRADE, but fix the problems below" if worse else "UPGRADE"
+    if down:
+        return "WORSE than what you wear"
+    return "ABOUT THE SAME in DPS and EHP"
+
+
+def cmd_item(args):
+    """Is an item copied from the game better than the one you wear?"""
+    config = load_config()
+    build = current_build()
+    item = read_game_item(read_text(args.file, errors="replace") if args.file else read_clipboard())
+    slots = (args.slot,) if args.slot else ITEM_SLOTS.get(item["class"])
+    if not slots and item["class"] in WEAPON_CLASSES:
+        slots = ("Weapon 1",)
+    if not slots:
+        raise Fail(f"Item class '{clean(item['class'])}' cannot be compared; try --slot")
+    off_hand = item_title(build.items.get("Weapon 2") or [])
+    two_handed = item["class"] in TWO_HANDED or item["class"] == "Bows" and "Quiver" not in off_hand
+    options = {"mode": "items", "items": [
+        {"name": slot, "slots": {slot: item["text"]}, "empty": ["Weapon 2"] if two_handed else []} for slot in slots]}
+    rows = rows_from_pob(config, options, args.skill)
+    base, tested = rows[0], rows[1:-1]
+    if not tested:
+        raise Fail("Path of Building could not read this item")
+    print(item["title"])
+    for row in tested:
+        print_item_result(row, base, build)
+    if item["level"] > build.level:
+        print(f"\n! Needs level {item['level']}, you are {build.level}.")
+    if item["class"] == "Amulets" and not item["anointed"] and "Allocates " in str(build.items.get("Amulet")):
+        print("\n! Your amulet is anointed and this one is not, so the anoint counts against it.")
+    if two_handed and off_hand:
+        print("\n! Two-handed: tested without your off-hand item.")
+    print("\nPoB does not simulate every mod: read the item too.")
+
+
+def print_item_result(row: dict, base: dict, build: Build) -> None:
+    worn = build.items.get(row["name"])
+    dps, ehp = change(row["dps"], base["dps"]), change(row["ehp"], base["ehp"])
+    worse, better = item_problems(base, row)
+    print(f"\n{row['name']}, instead of {clean(item_title(worn)) if worn else 'nothing'}: {item_verdict(dps, ehp, worse)}")
+    for key, label in (("dps", "DPS"), ("ehp", "EHP"), ("life", "Life"), ("es", "ES"), ("mana", "Mana"),
+                       ("phys", "Max hit phys"), ("regen", "Mana regen/s"), ("spirit", "Spirit")):
+        if key in ("dps", "ehp") or abs(row[key] - base[key]) >= 1:
+            percent = f" ({change(row[key], base[key]):+.1f}%)" if base[key] else ""
+            print(f"  {label}: {fmt(base[key])} -> {fmt(row[key])}{percent}")
+    for mark, found in (("!", worse), ("+", better)):
+        for line in found:
+            print(f"  {mark} {line}")
 
 
 def cmd_mod(args):
@@ -1518,6 +1713,7 @@ def cmd_anoint(args):
     notables = {n["name"]: n for i, n in nodes.items()
                 if n.get("recipe") and not n.get("ascendancyName") and i not in build.nodes}
     names = list(notables)
+    costs = anoint_costs(market(config["league"], args.refresh)[0], notables) if args.prices else {}
     workers = max(1, min(4, (os.cpu_count() or 2) // 2))
 
     def measure(part):
@@ -1532,14 +1728,39 @@ def cmd_anoint(args):
 
     with ThreadPoolExecutor(workers) as pool:
         groups = list(pool.map(measure, [names[i::workers] for i in range(workers) if names[i::workers]]))
-    print_anoints(groups[0][0], [row for rows in groups for row in rows[1:-1]], notables, args)
+    print_anoints(groups[0][0], [row for rows in groups for row in rows[1:-1]], notables, args, costs)
 
 
-def print_anoints(base: dict, rows: list, notables: dict, args) -> None:
+def anoint_costs(rows: dict, notables: dict) -> dict:
+    """{notable: Chaos for its three emotions}, without the notables that have an unknown price."""
+    emotion = re.compile(r"(?:(?:Diluted|Concentrated|Potent) )?Liquid (\w+)")
+    prices = {m[1]: row[1] * row[2] for row in rows.values() if (m := emotion.fullmatch(row[0])) and row[1] > 0}
+    return {name: sum(prices[e] for e in node["recipe"]) for name, node in notables.items()
+            if all(e in prices for e in node["recipe"])}
+
+
+def print_value(base: dict, rows: list, costs: dict, limit: int) -> None:
+    """The cheapest way to each level of gain: every line is better than all cheaper ones."""
+    for title, key in (("DPS", "dps"), ("EHP", "ehp")):
+        best, steps = 0.0, []
+        for row in sorted(rows, key=lambda r: (costs.get(r["name"], math.inf), -r[key])):
+            gain = change(row[key], base[key])
+            if row["name"] in costs and gain >= best + 0.5:
+                best = gain
+                steps.append((gain, costs[row["name"]], row["name"]))
+        if steps:
+            print(f"\nBEST {title} FOR THE PRICE (each line beats everything cheaper):")
+        for gain, cost, name in steps[-limit:]:
+            print(f"  {cost:>8.1f}c  {gain:+6.1f}%  {clean(name)}")
+
+
+def print_anoints(base: dict, rows: list, notables: dict, args, costs: dict) -> None:
     def describe(row):
         return notables[row["name"].removeprefix("Allocates ")]
 
     print(f"{len(rows)} notables tested")
+    if args.prices:
+        print_value(base, [{**row, "name": describe(row)["name"]} for row in rows], costs, args.limit)
     for title, key in (("DPS", "dps"), ("EHP", "ehp"), ("ES", "es"), ("PHYSICAL MAX HIT", "phys"),
                        ("STUN THRESHOLD", "stun"), ("MANA REGEN", "regen"), ("ES RECHARGE", "recharge"),
                        ("SPIRIT", "spirit")):
@@ -1549,7 +1770,8 @@ def print_anoints(base: dict, rows: list, notables: dict, args) -> None:
             print(f"\n{title}:")
         for row in best:
             node = describe(row)
-            print(f"  {change(row[key], base[key]):+6.1f}%  (DPS {change(row['dps'], base['dps']):+.1f} "
+            cost = f"{costs[node['name']]:>7.1f}c" if node["name"] in costs else "      ?c"
+            print(f"  {change(row[key], base[key]):+6.1f}%{cost if args.prices else ''}  (DPS {change(row['dps'], base['dps']):+.1f} "
                   f"EHP {change(row['ehp'], base['ehp']):+.1f} ES {change(row['es'], base['es']):+.1f})  "
                   f"{clean(node['name'])} [{'+'.join(node['recipe'])}] :: {clean('; '.join(node['stats']))[:170]}")
     if args.show_unmeasured:
@@ -1760,6 +1982,8 @@ def cmd_list(args):
     text = read_text(args.file, errors="replace") if args.file else read_clipboard()
     if args.catalyst and args.catalyst not in CATALYSTS:
         print(f"Note: tag scaling is only modelled for {', '.join(CATALYSTS)}; verify in PoB.")
+    if text.lstrip().startswith("Item Class:"):
+        raise Fail("This is one item copied in the game; use: item")
     items = parse_trade_list(text, args.catalyst, args.quality)
     if not items:
         raise Fail("No items found: copy the whole trade results page (Ctrl+A, Ctrl+C)")
@@ -1768,7 +1992,10 @@ def cmd_list(args):
     rows = rows_from_pob(config, options, args.skill)
     base = rows[0]
     found = [(row, items[int(row["name"])]) for row in rows[1:-1]]
-    found.sort(key=lambda pair: (-round(change(pair[0]["dps"], base["dps"])), -pair[0]["ehp"]))
+    if args.sort == "dps":  # about the same DPS: the sturdier one first
+        found.sort(key=lambda pair: (-round(change(pair[0]["dps"], base["dps"])), -pair[0]["ehp"]))
+    else:
+        found.sort(key=lambda pair: (-pair[0][args.sort], -pair[0]["dps"]))
     print(f"Current: DPS {fmt(base['dps'])} | EHP {fmt(base['ehp'])} | ES {fmt(base['es'])} "
           f"| free Spirit {base['spirit_free']:g} | {len(found)} items read")
     print(f"{'Item':22}{'Price':>11}{'DPS':>16}{'EHP':>16}{'ES':>7}{'Mana/s':>7}{'Spirit':>7}  Fire/Cold/Ltng/Chaos")
@@ -1776,7 +2003,9 @@ def cmd_list(args):
         print(f"{item['name'][:21]:22}{item['price'][:10]:>11}{fmt(row['dps']):>9}{change(row['dps'], base['dps']):>+6.1f}%"
               f"{fmt(row['ehp']):>9}{change(row['ehp'], base['ehp']):>+6.1f}%{row['es']:>7.0f}"
               f"{row['regen'] - row['cost']:>+7.0f}{row['spirit_free']:>7.0f}  "
-              f"{row['fire']:g}/{row['cold']:g}/{row['light']:g}/{row['chaos']:g}  {item['seller']}")
+              f"{row['fire']:g}/{row['cold']:g}/{row['light']:g}/{row['chaos']:g}  {item['seller']}{short_problems(base, row)}")
+    if any(short_problems(base, row) for row, _ in found[:args.limit]):
+        print("!res, !attr, !spirit: this item leaves you short of resistance, attributes or Spirit.")
 
 
 # ---------- local knowledge base ----------
@@ -1854,6 +2083,73 @@ def cmd_init(args):
     print("Next: `import <pobb.in link>` (no login needed) or `sync`.")
 
 
+def install_hint(program: str) -> str:
+    """One line on how to get a program on this system."""
+    if sys.platform == "win32":
+        return {"luajit": "with Scoop: scoop install luajit. Then open a new window"}.get(program, "")
+    if sys.platform == "darwin":
+        return f"brew install {program}"
+    return f"install the package {program} (Arch: pacman -S, Debian and Ubuntu: apt install, Fedora: dnf install)"
+
+
+def doctor_checks(config: dict):
+    """Yields (state, what, how to fix it). States: OK, MISSING (blocks something), optional."""
+    yield "OK", f"Python {sys.version.split()[0]}", ""
+    if CONFIG_FILE.exists():
+        yield "OK", f"Settings, league: {clean(config['league'])}", ""
+    else:
+        yield "optional", f"No settings yet, using league {clean(config['league'])}", "run: init"
+    luajit, pob = shutil.which("luajit"), find_pob_dir(config)
+    yield ("OK", "LuaJIT", "") if luajit else ("MISSING", "LuaJIT, for simulations", install_hint("luajit"))
+    if pob:
+        yield "OK", f"Path of Building 2, version {clean(pob_version(pob))}", ""
+    elif config["pob_dir"]:
+        yield "MISSING", "Path of Building 2: the folder in your settings has no HeadlessWrapper.lua and Modules", \
+              "see docs/troubleshooting.md"
+    else:
+        yield "MISSING", "Path of Building 2, for simulations", f"install it from {POB_PROJECT}, then run: init"
+    if luajit and pob:
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                example = Path(tmp) / "example.xml"
+                example.write_text(read_build(str(ROOT / "examples/example-build.txt")), encoding="utf-8")
+                plain = {**config, "main_skill": "", "pob_config": {}}
+                rows = run_pob(plain, {"mode": "mods", "mods": ["+50 to maximum Life"]}, source=example)["rows"]
+            if rows[1]["life"] <= rows[0]["life"]:
+                raise Fail("the result makes no sense")
+            yield "OK", "Test simulation with the example build", ""
+        except (Fail, OSError, KeyError, IndexError) as error:
+            yield "MISSING", f"Test simulation failed: {clean(error)}", "see docs/troubleshooting.md"
+    if sys.platform.startswith("linux") and not any(shutil.which(c[0]) for c in CLIPBOARD_COMMANDS[:3]):
+        yield "optional", "Clipboard reader, for item, list and spy", \
+              install_hint("wl-clipboard" if os.environ.get("WAYLAND_DISPLAY") else "xclip")
+    if (BASE / "poe2.sqlite").is_file():
+        yield "OK", "Search database", ""
+    else:
+        yield "optional", "Search database, for search", "run: db (a few minutes)"
+    if config["game_builds_dir"] and expand(config["game_builds_dir"]).is_dir():
+        yield "OK", "In-game Build Planner folder", ""
+    else:
+        yield "optional", "In-game Build Planner folder not set", "run: init"
+    if CURRENT.exists():
+        build = current_build()
+        yield "OK", f"Your build: {clean(build.class_name)} L{build.level}", ""
+    else:
+        yield "optional", "No build loaded", "run: import https://pobb.in/YOUR-LINK"
+
+
+def cmd_doctor(_args):
+    """Check the installation and say how to fix what is missing."""
+    missing = 0
+    for state, what, fix in doctor_checks(load_config()):
+        missing += state == "MISSING"
+        print(f"[{state}]".ljust(11) + what + (f"\n{'':11}-> {fix}" if fix else ""), flush=True)
+    if missing:
+        print("\nPrices, trade links, flips and import work. Fix the MISSING lines to simulate changes.")
+    else:
+        print("\nReady: everything needed for simulations works.")
+
+
 # ---------- command line ----------
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="poe2", description="Local Path of Exile 2 helper")
@@ -1868,6 +2164,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--yes", action="store_true", help="accept detected values without asking")
     for flag in ("--league", "--character", "--main-skill", "--pob-dir", "--game-dir"):
         p.add_argument(flag)
+    command("doctor", cmd_doctor, "check the installation and say what to fix")
     p = command("sync", cmd_sync, "download your character (uses your PoB login), recalculate, compare")
     p.add_argument("--offline", action="store_true", help="reuse the last download or import")
     p.add_argument("--no-game", action="store_true", help="do not write the Build Planner file")
@@ -1884,11 +2181,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("output", nargs="?")
     p = command("prices", cmd_prices, "poe.ninja prices (favourites by default)")
     p.add_argument("query", nargs="?")
+    p.add_argument("--refresh", action="store_true", help="download again, even if younger than 15 minutes")
     p = command("candidates", cmd_candidates, "liquid, stable items to check for currency flips")
     p.add_argument("--min", type=float, default=1.5)
     p.add_argument("--max", type=float, default=30)
     p.add_argument("--volume", type=float, default=100)
     p.add_argument("--max-change", type=float, default=40, help="largest 7 day change in percent")
+    p.add_argument("--refresh", action="store_true", help="download again, even if younger than 15 minutes")
     p.add_argument("-n", "--limit", type=int, default=30)
     p = command("exchange", cmd_exchange, "profit and Gold of a currency exchange flip (prices in Chaos)")
     p.add_argument("buy", type=float)
@@ -1896,6 +2195,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--qty", type=int)
     p.add_argument("--gold", type=float, help="Gold available")
     p.add_argument("--chaos", type=float, help="Chaos available")
+    p.add_argument("--item", help="name of the item, to look up its Gold fee (needs db)")
     p.add_argument("--gold-per-item", type=int, help="Gold fee of the item bought")
     p = command("flip", cmd_flip, "record buys and sells and show the profit")
     p.add_argument("action", choices=["buy", "sell", "summary"])
@@ -1938,9 +2238,11 @@ def add_simulation_parsers(command) -> None:
     p.add_argument("--max", type=int, default=5, help="largest path length")
     p.add_argument("--skill")
     p.add_argument("-n", "--limit", type=int, default=12)
-    p = command("simulate", cmd_simulate, "test a swap of passive node IDs")
-    p.add_argument("--remove", nargs="+")
-    p.add_argument("--add", nargs="+")
+    p = command("simulate", cmd_simulate, "test a swap of passives")
+    p.add_argument("--to", nargs="+", metavar="NAME", help="take these passives (name or ID) with the path to them")
+    p.add_argument("--drop", nargs="+", metavar="NAME", help="give up these (name or ID) and all behind them")
+    p.add_argument("--remove", nargs="+", metavar="ID", help="remove exactly these node IDs")
+    p.add_argument("--add", nargs="+", metavar="ID", help="add exactly these node IDs")
     p.add_argument("--skill")
     p = command("spy", cmd_spy, "compare your build with other PoB codes (clipboard or files)")
     p.add_argument("files", nargs="*")
@@ -1948,16 +2250,23 @@ def add_simulation_parsers(command) -> None:
     p = command("list", cmd_list, "simulate every item of a copied trade results page")
     p.add_argument("file", nargs="?")
     p.add_argument("--slot", required=True, help="Amulet, Gloves, Ring 1, Weapon 1...")
+    p.add_argument("--sort", choices=["dps", "ehp", "es", "life"], default="dps")
     p.add_argument("--catalyst", help="e.g. Sibilant")
     p.add_argument("--quality", type=int, default=40, help="catalyst quality")
     p.add_argument("--skill", help="skill whose DPS is measured")
     p.add_argument("-n", "--limit", type=int, default=20)
+    p = command("item", cmd_item, "is an item copied from the game (Ctrl+C) better than yours?")
+    p.add_argument("file", nargs="?", help="file with the item text (default: clipboard)")
+    p.add_argument("--slot", help="only this slot, e.g. 'Ring 2' or 'Weapon 2'")
+    p.add_argument("--skill", help="skill whose DPS is measured")
     p = command("mod", cmd_mod, "value of item mod lines on the current build")
     p.add_argument("lines", nargs="+")
     p.add_argument("--skill", help="skill whose DPS is measured")
     p = command("anoint", cmd_anoint, "try every anoint on the current build")
     p.add_argument("-n", "--limit", type=int, default=10)
     p.add_argument("--skill", help="skill whose DPS is measured")
+    p.add_argument("--prices", action="store_true", help="show what the emotions cost (poe.ninja)")
+    p.add_argument("--refresh", action="store_true", help="with --prices: download prices again")
     p.add_argument("--show-unmeasured", action="store_true", help="list notables PoB cannot measure")
     p = command("gem", cmd_gem, "try a support in place of each current support of a skill")
     p.add_argument("skill_name")

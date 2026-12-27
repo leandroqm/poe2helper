@@ -27,10 +27,11 @@ Before you read XML, calculate by hand or ask the user for data, use `python too
 
 | Task | Command |
 |---|---|
+| Something does not work | `doctor` |
 | Load a build | `sync` or `import` |
 | Current stats and warnings | `status` |
 | Compare builds | `compare`, `spy` |
-| Test changes | `passives`, `simulate`, `gem`, `mod`, `anoint`, `list` |
+| Test changes | `passives`, `simulate --drop X --to Y`, `gem`, `mod`, `anoint --prices`, `item`, `list` |
 | Prices and trading | `prices`, `candidates`, `exchange`, `flip`, `trade` |
 | Game data | `db`, `search` |
 

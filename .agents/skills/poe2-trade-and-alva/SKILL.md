@@ -71,6 +71,6 @@ Rules of thumb:
 5. You cannot take part of an order without cancelling it. Split expensive sales into 1-unit orders if you want the money as each one sells.
 6. Cross-currency trades (Chaos, item, Divine) only pay if the profit survives both fees and both spreads.
 
-Calculate before you advise: `python tools/poe2.py exchange <buy> <sell> --qty <n>`, with both prices in Chaos per item. Record trades with `flip buy <qty> <total-chaos>` and `flip sell <qty> <total-chaos>`. Prices from poe.ninja (`prices`, `candidates`) are averages and can lag; the in-game book decides.
+Calculate before you advise: `python tools/poe2.py exchange <buy> <sell> --qty <n>`, with both prices in Chaos per item. Add `--item "Name"` for the real Gold fee (needs `db`). Record trades with `flip buy <qty> <total-chaos>` and `flip sell <qty> <total-chaos>`. Prices from poe.ninja (`prices`, `candidates`) are averages and can lag; the in-game book decides.
 
 More detail: [Currency Exchange and trade](../../../vault/Currency-Exchange-and-Trade.md).

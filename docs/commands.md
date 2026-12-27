@@ -12,7 +12,8 @@ Run the commands in the `poe2helper` folder. On Linux and macOS use `python3` if
 | [status](#status) | [mod](#mod) | [exchange](#exchange) | |
 | [compare](#compare) | [anoint](#anoint) | [flip](#flip) | |
 | [decode](#decode) | [list](#list) | | |
-| [spy](#spy) | | | |
+| [spy](#spy) | [item](#item) | | |
+| [doctor](#doctor) | | | |
 
 **On this page:** [Ready recipes](#ready-recipes) · [Build](#build) · [Test](#test) · [Trade](#trade) · [Knowledge](#knowledge)
 
@@ -21,11 +22,12 @@ Run the commands in the `poe2helper` folder. On Linux and macOS use `python3` if
 ```mermaid
 flowchart TD
     A{"What would<br/>you change?"}
-    A -->|"Passive tree"| B{"Do you know<br/>the exact nodes?"}
+    A -->|"Passive tree"| B{"Do you know<br/>which passive?"}
     B -->|"No, show me"| P["passives"]
     B -->|"Yes"| S["simulate"]
     A -->|"A support gem"| G["gem"]
     A -->|"Gear"| C{"Do you have<br/>items to compare?"}
+    C -->|"Yes, one in the game"| I["item"]
     C -->|"Yes, a trade page"| L["list"]
     C -->|"No, only an idea"| M["mod"]
     A -->|"Amulet anoint"| N["anoint"]
@@ -38,7 +40,13 @@ flowchart TD
 ```sh
 python tools/poe2.py import https://pobb.in/YOUR-LINK
 python tools/poe2.py passives -n 5
-python tools/poe2.py anoint -n 5
+python tools/poe2.py anoint -n 5 --prices
+```
+
+**Is this drop better than mine?** Point at the item in the game, press Ctrl+C, then:
+
+```sh
+python tools/poe2.py item
 ```
 
 **Buy one item without regret**
@@ -82,6 +90,22 @@ python tools/poe2.py init --yes --league "Conquerors of Wraeclast"   # no questi
 ```
 
 Other options: `--character`, `--main-skill`, `--pob-dir`, `--game-dir`. Use `--game-dir ""` if you do not want the Build Planner file.
+
+### doctor
+
+Checks the installation and says how to fix what is missing. Run it first when something does not work.
+
+```text
+[OK]       Python 3.14.10
+[OK]       Settings, league: Conquerors of Wraeclast
+[MISSING]  LuaJIT, for simulations
+           -> brew install luajit
+[OK]       Path of Building 2, version 0.27.0
+[optional] Search database, for search
+           -> run: db (a few minutes)
+```
+
+`MISSING` blocks the simulations. `optional` only matters if you want that feature. With PoB and LuaJIT it also runs a real test on the example build. It does not change your build or settings, and never shows your login.
 
 ### import
 
@@ -196,23 +220,33 @@ SMALLEST LOSS WHEN REMOVED (with everything that depends on it):
 ```
 
 - `5pt` is the cost of the whole path. The percentages are for the whole path too.
-- `[61338]` is the node ID for `simulate`.
+- `[61338]` is the node ID. `simulate` takes the name or the ID.
 - `--max 8` looks further away (default 5). `-n 5` shows fewer lines.
 
 ### simulate
 
-The exact result of a swap, with warnings for nodes that would lose their connection.
+The exact result of a swap. Say what you want and what you give up:
 
 ```sh
-python tools/poe2.py simulate --remove 15618 --add 34006
+python tools/poe2.py simulate --to "Breath of Lightning"
+python tools/poe2.py simulate --drop 5188 94 --to "Breath of Lightning"
 ```
 
 ```text
-Remove: Spell Critical Damage | Add: Energy Shield | point balance +0
-  ES: 1,191 -> 1,239 (+4.0%)
-  EHP: 2,448 -> 2,511 (+2.6%)
+Also dropped: Chakra of Breathing [32664], Evasion and Energy Shield Delay [32681], Evasion [38668]
+Path to Breath of Lightning (5 points): Attribute [57710] > Attribute [4456] > ...
+Remove: ... | Add: ... | point balance +0
+  Combined DPS: 368 -> 567 (+54.0%)
   ...
 ```
+
+| Option | Effect |
+|---|---|
+| `--to` | Takes a passive and finds the shortest path to it |
+| `--drop` | Gives up a passive **and everything behind it** |
+| `--add`, `--remove` | Exactly these node IDs, nothing else. Warns if something would lose its connection |
+
+`--to` and `--drop` accept a name or an ID, and several at once. Many small passives share a name. `--to` then uses the nearest one, and `--drop` asks for the ID, which `passives` shows in brackets. The shortest path is not always the strongest: compare a second route with `--add`.
 
 `point balance`: 0 is an even swap, -2 means you need two more points.
 
@@ -265,6 +299,52 @@ DPS:
 
 The numbers in parentheses are percentages too. The brackets hold the three Liquid Emotions of the recipe, in order. `--show-unmeasured` lists notables that PoB cannot measure, so you can read them yourself.
 
+**What is it worth?** `--prices` adds the cost of the three emotions, from poe.ninja, and a short list where every line beats everything cheaper:
+
+```text
+BEST DPS FOR THE PRICE (each line beats everything cheaper):
+       0.1c    +9.5%  Stormkeeper
+       0.3c   +19.1%  Heavy Ammunition
+       1.3c   +23.7%  Honed Blade
+     106.5c   +30.0%  Storm Surge
+     109.7c   +36.0%  Exposed to the Storm
+     117.9c   +43.7%  Electric Amplification
+```
+
+Prices change every day, so your list will differ. `?c` means that one emotion has no price.
+
+### item
+
+Is the item you found better than the one you wear?
+
+1. In the game (English client), point at the item and press Ctrl+C.
+2. Run the command:
+
+```sh
+python tools/poe2.py item
+python tools/poe2.py item examples/game-item-example.txt   # try it with an invented ring
+```
+
+```text
+Example Knot / Sapphire Ring
+
+Ring 1, instead of Example Loop / Sapphire Ring: UPGRADE, but fix the problems below
+  DPS: 368 -> 399 (+8.5%)
+  EHP: 2,448 -> 2,442 (-0.2%)
+  Life: 1,070 -> 1,122 (+4.9%)
+  ...
+  ! Fire resistance 57% -> 22%
+  ! Lightning resistance 33% -> 30%
+  + Cold resistance 28% -> 56%
+  + Intelligence is 14 short, was 47
+```
+
+- `!` is something the item breaks, `+` something it repairs.
+- The slot comes from the item. Rings are tested in both slots. For a second weapon use `--slot "Weapon 2"`.
+- A two-handed weapon is tested without your off-hand item.
+- The verdict looks at DPS and EHP only. A change below 1% counts as the same.
+- Your item is compared as it is now, with its runes and anoint. A new item without them looks weaker than it can become.
+
 ### list
 
 Puts every item of a trade search on your build.
@@ -280,11 +360,13 @@ python tools/poe2.py list examples/trade-page-example.txt --slot "Ring 1"
 
 ```text
 Item                        Price             DPS             EHP     ES Mana/s Spirit  Fire/Cold/Ltng/Chaos
-Example Whorl            12 chaos      399  +8.5%    2,155 -12.0%   1191    -41     30  22/48/3/0  SellerTwo
+Example Whorl            12 chaos      399  +8.5%    2,155 -12.0%   1191    -41     30  22/48/3/0  SellerTwo  !res
 Example Coil              5 chaos      368  +0.0%    2,757 +12.6%   1191    -38     30  57/58/33/0  SellerOne
 ```
 
 Slots: `Weapon 1`, `Weapon 2`, `Helmet`, `Body Armour`, `Gloves`, `Boots`, `Amulet`, `Ring 1`, `Ring 2`, `Belt`. `Mana/s` is regeneration minus cost: below zero your mana runs out in a long fight.
+
+`!res`, `!attr` and `!spirit` mark items that leave you shorter of resistance, attributes or Spirit than now. `--sort ehp` (or `es`, `life`) changes the order from DPS.
 
 `--catalyst Sibilant --quality 20` estimates the item after you add catalysts. Only Sibilant is modelled. The default quality is 40, which needs a special craft, so write 20 for a normal item.
 
@@ -317,7 +399,7 @@ Uncut Skill Gem (Level 20)                 78.06     3.330      -1%        8172.
 Perfect Jeweller's Orb                      8.38     0.357     -38%        7522.0
 ```
 
-A big change in 7 days is a warning: today's price may not last. It takes about 15 seconds, because the tool asks slowly on purpose.
+A big change in 7 days is a warning: today's price may not last. The first request takes about 15 seconds, because the tool asks slowly on purpose. Prices are then kept for 15 minutes. `--refresh` downloads them again.
 
 ### candidates
 
@@ -344,7 +426,7 @@ Profit +10c (+10%) | Gold 57,600 (5,760/unit) | 0.17c per 1k Gold
 ! Spread below 15%: skip.
 ```
 
-Without `--qty`, give `--chaos`, `--gold` or both and it finds how many you can afford. The Gold fee differs per item: read it in the exchange window and pass `--gold-per-item`.
+Without `--qty`, give `--chaos`, `--gold` or both and it finds how many you can afford. The Gold fee differs per item: read it in the exchange window and pass `--gold-per-item`. Or run `db` once and give the name: `exchange 10 13 --item "Perfect Regal Orb"`.
 
 ### flip
 

@@ -56,7 +56,7 @@ Two details make manual counts wrong:
 | Command | Contacts | Sends |
 |---|---|---|
 | `import`, `decode`, `compare`, `spy` with a link | pobb.in | The build ID |
-| `prices`, `candidates` | poe.ninja | League name |
+| `prices`, `candidates`, `anoint --prices` | poe.ninja | League name. Answers are kept for 15 minutes |
 | `db` | poe2db.tw | Page names, one every 1.5 seconds |
 | `sync` (not with `--offline`) | pathofexile.com | Your login token and character name |
 | `trade` | Nothing | It only prints a link. `--open` opens your browser |
@@ -77,7 +77,7 @@ There is no telemetry.
 poe2helper/
 ├── README.md, AGENTS.md
 ├── docs/               documentation and images
-├── examples/           invented build and trade page
+├── examples/           invented build, trade page and item
 ├── tools/
 │   ├── poe2.py         all commands
 │   ├── pob_headless.lua  runs PoB without a window

@@ -119,7 +119,7 @@ You earn Chaos, but you spend Gold on every trade. So compare **Chaos per 1,000 
 With the same 20% spread, a 100 Chaos item earns about nine times more per Gold than a 2 Chaos item. The other side: expensive items sell slower and tie up your money.
 
 > [!IMPORTANT]
-> The chart uses example fees. Read the real fee in the exchange window and pass it: `exchange 10 13 --gold-per-item 2500`.
+> The chart uses example fees. Read the real fee in the exchange window and pass it: `exchange 10 13 --gold-per-item 2500`. After `db` you can give the name instead: `--item "Perfect Regal Orb"`.
 
 ## A full example
 

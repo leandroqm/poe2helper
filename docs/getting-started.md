@@ -128,11 +128,10 @@ After that, `sync` downloads your current gear and passives each time. Read [wha
 ## Check that it works
 
 ```sh
-python tools/poe2.py import examples/example-build.txt
-python tools/poe2.py mod "+50 to maximum Life"
+python tools/poe2.py doctor
 ```
 
-If the second command prints a table, simulations work. If you see an error, look it up in [Troubleshooting](troubleshooting.md).
+It checks each part, runs a small simulation and says how to fix what is missing. If it ends with `Ready`, simulations work. For any other error, see [Troubleshooting](troubleshooting.md).
 
 **Next:** follow the [tutorial](tutorial.md). It takes about ten minutes.
 

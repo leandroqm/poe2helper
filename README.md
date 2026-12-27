@@ -42,7 +42,7 @@ python tools/poe2.py import https://pobb.in/YOUR-LINK
 ```
 
 > [!NOTE]
-> On Linux and macOS the command is often `python3`. To *test* changes you also need Path of Building 2 and LuaJIT: see [Getting started](docs/getting-started.md).
+> On Linux and macOS the command is often `python3`. To *test* changes you also need Path of Building 2 and LuaJIT: see [Getting started](docs/getting-started.md). `python tools/poe2.py doctor` tells you what is missing.
 
 ## What do you want to do?
 
@@ -55,11 +55,12 @@ Put `python tools/poe2.py` before each command.
 | Load a build | `import https://pobb.in/...` | no* |
 | See its weak points | `status` | no* |
 | Find the best passives near me | `passives` | yes |
-| Test an exact passive swap | `simulate --remove ID --add ID` | yes |
+| Test a passive swap by name | `simulate --to "Breath of Lightning"` | yes |
 | Try another support gem | `gem "Spark" "Unleash"` | yes |
 | Know what an item mod is worth | `mod "+30% to Cold Resistance"` | yes |
+| Check an item I found in the game (Ctrl+C on it) | `item` | yes |
 | Pick the best item from a trade search | `list --slot "Ring 1"` | yes |
-| Choose an anoint | `anoint` | yes |
+| Choose an anoint, with its price | `anoint --prices` | yes |
 | See what changed between two builds | `compare old.xml new.xml` | no |
 | Learn from other builds | `spy` | no |
 
@@ -68,7 +69,7 @@ Put `python tools/poe2.py` before each command.
 | I want to... | Command |
 |---|---|
 | Get a trade search link | `trade --cat accessory.ring --stat life=50` |
-| Check prices (about 15 seconds) | `prices divine` |
+| Check prices | `prices divine` |
 | Find items to flip | `candidates` |
 | Check if a flip pays | `exchange 10 13 --qty 10` |
 | Track my flips | `flip buy 10 100` |
@@ -79,10 +80,11 @@ Put `python tools/poe2.py` before each command.
 |---|---|
 | Build the local database (a few minutes, once) | `db` |
 | Look up a mod, skill or passive | `search "lightning penetration"` |
+| Check my installation | `doctor` |
 
 \* Without PoB you see the numbers saved in the build. With PoB they are recalculated.
 
-The [command reference](docs/commands.md) explains all 20 commands.
+The [command reference](docs/commands.md) explains all 22 commands.
 
 ## See the result
 
@@ -108,7 +110,7 @@ The [tutorial](docs/tutorial.md) applies the best ones, step by step:
 |---|---|
 | [Getting started](docs/getting-started.md) | Installation per system, first setup, checking that it works |
 | [Tutorial](docs/tutorial.md) | Improve the example build from 368 to 835 DPS |
-| [Command reference](docs/commands.md) | All 20 commands, with examples and how to read the output |
+| [Command reference](docs/commands.md) | All 22 commands, with examples and how to read the output |
 | [Trading](docs/trading.md) | Trade links, order books, flips and Gold |
 | [Configuration](docs/configuration.md) | Every setting, presets and Build Planner notes |
 | [AI agents](docs/ai-agents.md) | Setup and prompts that work |

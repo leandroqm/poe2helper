@@ -124,13 +124,16 @@ SMALLEST LOSS WHEN REMOVED (with everything that depends on it):
 
 Two lists, one idea: **take points from the second list and spend them on the first.** Five points in Breath of Lightning give +54%. Five points that do almost nothing for these numbers pay for it.
 
-Now test the exact swap. The number in square brackets is the node ID:
+Now test the swap. Give up the two starting nodes and name the passive you want. The number in square brackets is the node ID, useful when several passives share a name:
 
 ```sh
-python tools/poe2.py simulate --remove 5188 32664 32681 38668 94 --add 57710 4456 4776 14363 61338
+python tools/poe2.py simulate --drop 5188 94 --to "Breath of Lightning"
 ```
 
 ```text
+Also dropped: Chakra of Breathing [32664], Evasion and Energy Shield Delay [32681], Evasion [38668]
+Path to Breath of Lightning (5 points): Attribute [57710] > Attribute [4456] >
+  Lightning Penetration [4776] > Lightning Penetration [14363] > Breath of Lightning [61338]
 ... | point balance +0
   Evasion: 19 -> 16 (-15.8%)
   Mana regen/s: 48 -> 45 (-5.4%)
@@ -139,30 +142,13 @@ python tools/poe2.py simulate --remove 5188 32664 32681 38668 94 --add 57710 445
   ! Missing Int: 69/116
 ```
 
-`point balance +0` means the swap costs no extra point.
+- `Also dropped` lists the nodes behind the one you gave up. They would lose their connection.
+- `Path to` is the order to take the new points in the game.
+- `point balance +0` means the swap costs no extra point.
 
-**Where do the other IDs come from?**
+To see the path as notes in the game, write the target in `goals` ([how](configuration.md#build-planner-notes)).
 
-*To remove:* start with one node. The tool names what would lose its connection, and those go too:
-
-```text
-$ python tools/poe2.py simulate --remove 5188
-! Would be disconnected: Chakra of Breathing [32664], Evasion and Energy
-  Shield Delay [32681], Evasion [38668]
-```
-
-*To add:* write the target in `goals` in `tools/dicas.json` ([how](configuration.md#build-planner-notes)) and run `sync --offline`. It never uses your login. It prints the path with the IDs:
-
-```text
-Next passives:
-  1/5 Attribute [57710]: +5 to any Attribute
-  2/5 Attribute [4456]: +5 to any Attribute
-  3/5 Lightning Penetration [4776]: Damage Penetrates 6% Lightning Resistance
-  4/5 Lightning Penetration [14363]: Damage Penetrates 6% Lightning Resistance
-  5/5 Breath of Lightning [61338]: Damage Penetrates 15% Lightning Resistance
-```
-
-An AI agent can do both steps for you.
+An AI agent can do this step for you.
 
 ## Step 6: choose an anoint
 
@@ -179,7 +165,7 @@ DPS:
    +30.0%  Dimensional Weakspot [Greed+Suffering+Isolation]
 ```
 
-The words in brackets are the three emotions to use. Check their price before you decide. The second choice may cost a tenth for most of the gain.
+The words in brackets are the three emotions to use. Add `--prices` before you decide: it shows what each one costs. When this was written, Electric Amplification cost 118 Chaos, and Honed Blade gave +23.7% for 1.3 Chaos (against Rare and Unique enemies only).
 
 ## Step 7: apply and compare
 

@@ -376,6 +376,128 @@ class Helpers(unittest.TestCase):
         self.assertEqual(build.points_used(tree), 2)
 
 
+GAME_ITEM = (ROOT / "examples/game-item-example.txt").read_text(encoding="utf-8")
+
+
+def row(**changes):
+    keys = ("fire", "cold", "light", "chaos", "str", "dex", "int", "req_str", "req_dex", "req_int", "spirit_free")
+    return {**dict.fromkeys(keys, 0), **changes}
+
+
+class Upgrades(unittest.TestCase):
+    """Swaps by name, items copied from the game, cached prices and the installation check."""
+
+    def setUp(self):
+        def node(name, links, start=False):
+            return {"name": name, "links": set(links), "start": start, "ascendancy": "", "quest": False,
+                    "image": False, "stats": []}
+
+        # 1 start - 2 - 3 (allocated), and two ways to a passive called Far: 1 - 4 - 5 and 1 - 4 - 6 - 7
+        self.tree = {"1": node("Start", "24", True), "2": node("Middle", "13"), "3": node("End", "2"),
+                     "4": node("Small", "156"), "5": node("Far", "4"), "6": node("Small", "47"),
+                     "7": node("Far", "6")}
+        self.build = poe2.Build(sample_xml(nodes="1,2,3"))
+
+    def plan(self, **options):
+        given = {"add": [], "remove": [], "to": [], "drop": [], **options}
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            result = poe2.plan_swap(self.build, self.tree, **given)
+        return (*result, out.getvalue())
+
+    def test_swap_by_name(self):
+        add, remove, text = self.plan(to=["far"], drop=["Middle"])
+        self.assertEqual((add, remove), (["4", "5"], ["2", "3"]))
+        self.assertIn("2 free passives are called Far; using the nearest", text)
+        self.assertEqual(self.plan(to=["7"])[0], ["4", "6", "7"])
+        self.assertEqual(self.plan(to=["5", "7"])[0], ["4", "5", "6", "7"])
+        self.assertIn("already have it", self.plan(to=["End"])[2])
+        self.assertEqual(self.build.nodes, {"1", "2", "3"})
+
+    def test_swap_keeps_a_dropped_node_on_the_way(self):
+        self.assertEqual(self.plan(to=["3"], drop=["2"])[:2], ([], []))
+
+    def test_swap_errors(self):
+        for options, message in (({"to": ["Nope"]}, "not in the tree"), ({"drop": ["Far"]}, "not a passive you have")):
+            with self.assertRaisesRegex(poe2.Fail, message):
+                self.plan(**options)
+        self.build.nodes |= {"4", "6"}
+        with self.assertRaisesRegex(poe2.Fail, "2 passives are called 'small'; use an ID: 4, 6"):
+            self.plan(drop=["small"])
+
+    def test_game_item(self):
+        item = poe2.read_game_item(GAME_ITEM.replace("\n", "\r\n"))
+        self.assertEqual((item["class"], item["title"], item["level"], item["anointed"]),
+                         ("Rings", "Example Knot / Sapphire Ring", 45, False))
+        for text, message in (("hello", "not an item"), (GAME_ITEM + "Unidentified\n", "identify it")):
+            with self.assertRaisesRegex(poe2.Fail, message):
+                poe2.read_game_item(text)
+
+    def test_item_problems_and_verdict(self):
+        worse, better = poe2.item_problems(row(fire=80, cold=20, int=10, req_int=30, spirit_free=5),
+                                           row(fire=76, cold=10, int=40, req_int=30, str=5, req_str=9, spirit_free=-3))
+        self.assertEqual(worse, ["Cold resistance 20% -> 10%", "Strength is 4 short (5/9)", "Spirit is 3 short"])
+        self.assertEqual(better, ["Intelligence is enough now"])
+        marks = poe2.short_problems(row(cold=20), row(cold=10, str=5, req_str=9, spirit_free=-3))
+        self.assertEqual(marks.split(), ["!res", "!attr", "!spirit"])
+        self.assertEqual(poe2.item_verdict(5, 0, []), "UPGRADE")
+        self.assertIn("problems", poe2.item_verdict(5, 0, ["x"]))
+        self.assertIn("TRADE-OFF", poe2.item_verdict(5, -5, []))
+        self.assertIn("WORSE", poe2.item_verdict(0, -5, []))
+        self.assertIn("SAME", poe2.item_verdict(0.5, -0.5, []))
+
+    def test_anoint_costs(self):
+        market = {"a": ("Concentrated Liquid Fear", 0.5, 20.0, 0, 0), "b": ("Liquid Envy", 0.1, 20.0, 0, 0),
+                  "c": ("Ancient Liquid Envy", 9.0, 20.0, 0, 0)}
+        notables = {"Good": {"recipe": ["Fear", "Envy", "Envy"]}, "Unknown": {"recipe": ["Fear", "Envy", "Ire"]}}
+        self.assertEqual(poe2.anoint_costs(market, notables), {"Good": 14.0})
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            poe2.print_value({"dps": 100, "ehp": 100},
+                             [{"name": n, "dps": d, "ehp": 100} for n, d in (("A", 110), ("B", 105), ("C", 120))],
+                             {"A": 1, "B": 2, "C": 3}, 10)
+        self.assertEqual(re.findall(r"  (\w)$", out.getvalue(), re.M), ["A", "C"])
+
+    def test_prices_are_cached_for_15_minutes(self):
+        rows = {"x": ("Example Orb", 1.0, 20.0, 0.0, 5.0)}
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(io.StringIO()), \
+                mock.patch.object(poe2, "cache_dir", return_value=Path(tmp) / "new"), \
+                mock.patch.object(poe2, "download_market", return_value=(rows, [])) as download:
+            for _ in range(2):
+                self.assertEqual(poe2.market("League"), (rows, []))
+            self.assertEqual(download.call_count, 1)
+            poe2.market("Other league")
+            poe2.market("Other league", refresh=True)
+            self.assertEqual(download.call_count, 3)
+            with mock.patch.object(poe2.time, "time", return_value=time.time() + poe2.PRICE_SECONDS + 1):
+                poe2.market("Other league")
+            self.assertEqual(download.call_count, 4)
+            (Path(tmp) / "new/prices.json").write_text("broken")
+            poe2.market("Other league")
+            self.assertEqual(download.call_count, 5)
+            download.return_value = (rows, ["Runes"])  # incomplete answers are not kept
+            poe2.market("League")
+            poe2.market("League")
+            self.assertEqual(download.call_count, 7)
+
+    def test_gold_fee_by_name(self):
+        with mock.patch.object(poe2, "gold_fees", return_value={"Example Orb": 700, "Greater Example Orb": 900}):
+            self.assertEqual(poe2.item_fee("example orb"), 700)
+            with self.assertRaisesRegex(poe2.Fail, "did you mean Example Orb"):
+                poe2.item_fee("example")
+        with mock.patch.object(poe2, "gold_fees", return_value={}), self.assertRaisesRegex(poe2.Fail, "run: db"):
+            poe2.item_fee("Example Orb")
+
+    def test_doctor_names_what_is_missing(self):
+        box = Sandbox()
+        self.addCleanup(box.close)
+        run = box.run("doctor", PATH="")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("[MISSING]  LuaJIT", run.stdout)
+        self.assertIn("[MISSING]  Path of Building 2", run.stdout)
+        self.assertIn("Fix the MISSING lines", run.stdout)
+        for platform in ("linux", "darwin", "win32"):
+            with mock.patch.object(sys, "platform", platform):
+                self.assertTrue(poe2.install_hint("luajit"))
+
 @unittest.skipUnless(os.environ.get("POE2HELPER_TEST_POB") and shutil.which("luajit"),
                      "set POE2HELPER_TEST_POB (and install LuaJIT) to test the headless engine")
 class Headless(CliTest):
@@ -393,6 +515,11 @@ class Headless(CliTest):
         neighbour = next(i for i in sorted(tree[witch]["links"]) if tree[i]["stats"] and not tree[i]["ascendancy"])
         self.assertIn("point balance -1", self.ok("simulate", "--add", neighbour))
         self.assertIn("GAIN DPS", self.ok("passives", "--max", "2"))
+        self.assertIn("(1 point)", self.ok("simulate", "--to", neighbour))
+        result = self.ok("item", self.box.file("ring.txt", GAME_ITEM))
+        self.assertIn("Ring 2, instead of nothing: UPGRADE", result)
+        self.assertIn("Needs level 45, you are 20", result)
+        self.assertIn("does not fit", self.box.run("item", str(self.box.root / "ring.txt"), "--slot", "Belt").stdout)
 
 
 # ---------- nothing private may be committed ----------

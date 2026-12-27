@@ -1,0 +1,15 @@
+Item Class: Rings
+Rarity: Rare
+Example Knot
+Sapphire Ring
+--------
+Requires: Level 45
+--------
+Item Level: 70
+--------
++28% to Cold Resistance (implicit)
+--------
++52 to maximum Life
++31 to Intelligence
++27% to Lightning Resistance
+15% increased Cast Speed

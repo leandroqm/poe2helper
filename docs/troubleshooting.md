@@ -4,15 +4,13 @@
 
 Find your message, then read across. For more detail on an unexpected error, set `POE2_DEBUG=1` and run the command again.
 
-**Not sure where the problem is?** Run these three in order. The first one that fails shows where to look.
+**Not sure where the problem is?** Run this in the `poe2helper` folder:
 
-| Run | If it fails |
-|---|---|
-| `python tools/poe2.py --help` | Python, or you are not in the `poe2helper` folder |
-| `python tools/poe2.py import examples/example-build.txt` | The project files. Download them again |
-| `python tools/poe2.py mod "+50 to maximum Life"` | PoB or LuaJIT, see below |
+```sh
+python tools/poe2.py doctor
+```
 
-If all three work, the problem is in your build or link.
+It names each missing part and the fix. If it ends with `Ready`, the problem is in your build, item or link. If it does not start at all, the problem is Python or the folder.
 
 ## Installation
 
@@ -47,6 +45,8 @@ When `init` asks for the PoB folder, write the full path of the `src` folder in 
 | `Not a Path of Building 2 build` | The build is for Path of Exile 1 | Use a PoE 2 build |
 | `this build uses an older passive tree` | Made before the last tree change | Open it in PoB, convert the tree, export again |
 | `No build yet` | Nothing loaded | Run `import` first |
+| `This is not an item copied from the game` | Something else is in the clipboard, or the game is not in English | Point at the item, press Ctrl+C, run `item` again |
+| `N passives are called ...` | Several passives share that name | Use the ID that `passives` shows in brackets |
 | `Imported without recalculation` | PoB or LuaJIT missing | Fine for reading. Install both for simulations |
 
 ## Strange numbers

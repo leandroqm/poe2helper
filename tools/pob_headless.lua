@@ -118,6 +118,8 @@ local function measure(name, out)
 		stun = out.StunThreshold or 0, spirit = out.Spirit or 0, spirit_free = out.SpiritUnreserved or 0,
 		fire = out.FireResist or 0, cold = out.ColdResist or 0, light = out.LightningResist or 0,
 		chaos = out.ChaosResist or 0,
+		str = out.Str or 0, dex = out.Dex or 0, int = out.Int or 0,
+		req_str = out.ReqStr or 0, req_dex = out.ReqDex or 0, req_int = out.ReqInt or 0,
 	}
 end
 
@@ -173,6 +175,10 @@ function modes.items(result)
 	for _, entry in ipairs(opt.items) do
 		local saved = {}
 		local ok, message = pcall(function()
+			for _, slot in ipairs(entry.empty or {}) do
+				saved[slot] = tab.slots[slot].selItemId
+				tab.slots[slot]:SetSelItemId(0)
+			end
 			for slot, text in pairs(entry.slots) do
 				local control = tab.slots[slot]
 				if not control then fail("unknown item slot: " .. slot) end
@@ -180,6 +186,7 @@ function modes.items(result)
 				local item = makeItem(text)
 				assert(item.base, "item base not recognised")
 				tab:AddItem(item, true)
+				assert(tab:IsItemValidForSlot(item, slot), "this item does not fit in " .. slot)
 				control:SetSelItemId(item.id)
 			end
 			table.insert(result.rows, measure(entry.name))

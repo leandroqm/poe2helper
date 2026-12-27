@@ -59,10 +59,11 @@ Rules:
 | Question | Command |
 |---|---|
 | Which passives near me are best? | `passives` |
-| What does this exact swap do? | `simulate` |
+| What does this swap do? | `simulate --drop X --to Y` (names or IDs) |
 | Is another support better? | `gem` |
 | What is an item mod or gem level worth? | `mod` |
-| Which anoint is best? | `anoint` |
+| Which anoint is best, and for its price? | `anoint --prices` |
+| Is this item, copied in the game, an upgrade? | `item` |
 | Which item from a copied trade page is best? | `list` |
 | How do other builds differ? | `compare`, `spy` |
 
