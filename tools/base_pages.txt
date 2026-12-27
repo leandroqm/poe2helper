@@ -1,0 +1,28 @@
+# poe2db page names (https://poe2db.tw/us/<name>) downloaded by `poe2.py db`.
+# Add the skills, items and mechanics you care about, one or more per line.
+
+# Crafting and currency
+Crafting Modifiers Keywords Desecrated_Modifiers Reforging_Bench Essence Omen Catalysts Liquid_Emotions
+Stackable_Currency Soul_Core Augment Incubators Splinter Currency_Exchange
+
+# Skills and gems
+Lineage_Supports
+
+# Campaign, endgame and league content
+Quest Waystones EndGame Tablet Atlas_passive_skill Atlas_Masters Map_Boss Powerful_Map_Boss Precursor_Towers
+Abyss Breach Ritual Delirium Expedition Simulacrum The_Burning_Monolith Atziris_Temple Azmeri_Spirit
+Trial_of_the_Sekhemas The_Trial_of_Chaos Inscribed_Ultimatum Trial_Coins Relics Pinnacle_Keys
+Shrine Strongbox Corrupted_Nexus Map_Fragments Vault_Keys
+Conquerors_of_Wraeclast_league Conquerors_of_Wraeclast_challenges Conquerors_of_Wraeclast_gems
+Conquerors_of_Wraeclast_uniques Conquerors_of_Wraeclast_items
+
+# Classes
+Warrior Ranger Huntress Mercenary Monk Sorceress Witch Druid
+
+# Item types
+Amulets Rings Belts Gloves Boots Body_Armours Helmets Shields Foci Quivers Jewels Charms
+Life_Flasks Mana_Flasks Wands Staves Sceptres One_Hand_Maces Two_Hand_Maces Quarterstaves
+Spears Bows Crossbows
+
+# General
+Energy_Shield Keystone HelpfulTips GameConstants

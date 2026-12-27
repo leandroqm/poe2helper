@@ -1,0 +1,26 @@
+# Local user state and credentials: never commit
+tools/config.json
+tools/dicas.json
+Settings.xml
+userdata/
+.env*
+/builds/
+/base/
+/vault/Current-Build-Auto.md
+/vault/Currency-Flips-Auto.md
+/vault/My-*.md
+*.xml
+*.build
+*.sqlite*
+*.csv
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp4
+# Private terms checked by the privacy test on the maintainer's machine
+/tests/private_terms.local.txt
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

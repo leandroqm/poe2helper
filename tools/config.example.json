@@ -1,0 +1,34 @@
+{
+  "character": "",
+  "league": "Conquerors of Wraeclast",
+  "main_skill": "",
+  "campaign_points": 24,
+  "forbidden_nodes": [],
+  "pob_dir": "",
+  "pob_settings_path": "",
+  "game_builds_dir": "",
+  "build_file": "MyBuild.build",
+  "author": "poe2helper",
+  "pob_config": {},
+  "exchange": {
+    "gold_per_item": 4000,
+    "gold_per_chaos": 160
+  },
+  "favorite_prices": [
+    "divine",
+    "chaos",
+    "exalted",
+    "perfect-jewellers-orb",
+    "uncut-skill-gem-20"
+  ],
+  "trade_presets": {
+    "example_amulet": {
+      "cat": "accessory.amulet",
+      "stat": [
+        "spell_skills=3",
+        "spirit=40"
+      ],
+      "clean": true
+    }
+  }
+}
