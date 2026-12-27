@@ -74,34 +74,11 @@ Simulations also need Path of Building 2 and LuaJIT. [Getting started](docs/gett
 
 Put `python tools/poe2.py` before each command. The [command reference](docs/commands.md) shows the real output of every one and how to read it.
 
-## How it fits together
+## How it works
 
-```mermaid
-flowchart LR
-    subgraph IN["Your build"]
-        A["pobb.in link"]
-        B["PoB code or XML"]
-        C["sync (optional login)"]
-    end
-    subgraph TOOL["poe2helper, on your computer"]
-        D["Current build"]
-        E["Path of Building 2<br/>without a window"]
-        F["Ranked results"]
-    end
-    subgraph OUT["What you get"]
-        G["Next upgrade"]
-        H["Trade link"]
-        I["Notes in the in-game<br/>Build Planner"]
-    end
-    A --> D
-    B --> D
-    C --> D
-    D --> E --> F
-    F --> G --> H
-    F --> I
-```
+<p align="center"><img src="docs/images/three-steps.svg" alt="Three steps: bring your build, the tool tests changes, you see what helps most. Then make the change in the game and go again." width="820"></p>
 
-Everything runs on your computer. There is no account and no server of ours. More in [How it works](docs/how-it-works.md).
+The numbers are from the example build. The math runs on your computer, with no account. Curious about the inside? Read [How it works](docs/how-it-works.md).
 
 ## Five tips before you start
 

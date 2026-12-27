@@ -83,6 +83,44 @@ def order_book():
     (HERE / "order-book.svg").write_text(svg(820, 330, title, description, body), encoding="utf-8")
 
 
+def three_steps():
+    """The whole idea in one picture, with results from the example build."""
+    title = "How poe2helper works, in three steps"
+    cards = [("1", "Bring your build", [("Sorceress, level 60", ""), ("Spark DPS", "368"), ("Cold Resistance", "28%")],
+              "Paste a pobb.in link"),
+             ("2", "It tests changes", [("Passives near you", "all"), ("Amulet anoints", "946"), ("Gems and item mods", "you pick")],
+              "Path of Building does the math"),
+             ("3", "See what helps most", [("5 passive points", "+54.0%"), ("New anoint", "+43.7%"), ("Swap one support", "+13.0%")],
+              "DPS gain, best first")]
+    wide, gap = 244, 43
+    body = []
+    for index, (number, heading, rows, note) in enumerate(cards):
+        x = 1 + index * (wide + gap)
+        body += [f'<rect x="{x}" y="1" width="{wide}" height="196" rx="12" class="card"/>',
+                 f'<circle class="bar" cx="{x + 30}" cy="32" r="13"/>',
+                 text(x + 30, 37, number, "number", "middle"), text(x + 52, 38, heading, "title")]
+        for row, (label, value) in enumerate(rows):
+            y = 80 + row * 30
+            body += [text(x + 18, y, label), text(x + wide - 18, y, value, "gain" if index == 2 else "value", "end")]
+            if row < 2:
+                body.append(f'<line class="axis" x1="{x + 18}" y1="{y + 10}" x2="{x + wide - 18}" y2="{y + 10}"/>')
+        body.append(text(x + 18, 178, note, "note"))
+        if index < 2:
+            a = x + wide + 9
+            body.append(f'<path class="arrow" d="M{a} 99 h24 m-8 -7 l8 7 l-8 7"/>')
+    body += ['<path class="arrow" d="M697 206 v16 q0 12 -12 12 h-115"/>',
+             '<path class="arrow" d="M250 234 h-115 q-12 0 -12 -12 v-14 m-7 8 l7 -8 l7 8"/>',
+             text(410, 239, "Make the change in the game, then go again", "label", "middle")]
+    style = STYLE + """
+  .number { fill: #ffffff; font-size: 14px; font-weight: 700; }
+  .gain { fill: #1c7c3c; font-size: 14px; font-weight: 700; }
+  .arrow { fill: none; stroke: #8a8a8a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-color-scheme: dark) { .gain { fill: #7fd694; } }
+"""
+    description = "; ".join(f"{n}. {h}: " + ", ".join(f"{a} {b}".strip() for a, b in r) for n, h, r, _ in cards)
+    (HERE / "three-steps.svg").write_text(svg(820, 250, title, description, body, style), encoding="utf-8")
+
+
 def banner():
     lines = [("$ poe2 import examples/example-build.txt", "cmd"),
              ("Build: Sorceress L60", "out"), ("  ! Cold res % below the usual 75% cap: 28", "warn"),
@@ -116,6 +154,7 @@ def gold_profit(price, spread=0.20, per_item=4000, per_chaos=160):
 
 def main():
     banner()
+    three_steps()
     order_book()
     bar_chart("one-change.svg", "One change at a time: what does it do to DPS?",
               "Example build (Sorceress, Spark, level 60). Each bar is one tested change.",
