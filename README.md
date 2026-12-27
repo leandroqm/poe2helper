@@ -113,7 +113,7 @@ The [tutorial](docs/tutorial.md) applies the best ones, step by step:
 | [Command reference](docs/commands.md) | All 22 commands, with examples and how to read the output |
 | [Trading](docs/trading.md) | Trade links, order books, flips and Gold |
 | [Configuration](docs/configuration.md) | Every setting, presets and Build Planner notes |
-| [AI agents](docs/ai-agents.md) | Setup and prompts that work |
+| [AI agents](docs/ai-agents.md) | Examples for Claude Code, Antigravity, Herdr, Hermes and Nod, and prompts that work |
 | [How it works](docs/how-it-works.md) | Design, privacy, passive point math |
 | [Troubleshooting](docs/troubleshooting.md) | Every common error, its cause and its fix |
 | [Game guides](vault/INDEX.md) | Mechanics, crafting, Atlas, bosses, league, glossary |

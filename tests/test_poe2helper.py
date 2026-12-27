@@ -563,7 +563,8 @@ class Docs(unittest.TestCase):
                         continue
                     with self.subTest(file=path.name, line=line), contextlib.redirect_stderr(io.StringIO()):
                         try:
-                            parser.parse_args(shlex.split(line, comments=True))
+                            without_redirect = re.sub(r" >>? [\w.]+$", "", line)
+                            parser.parse_args(shlex.split(without_redirect, comments=True))
                         except SystemExit:
                             self.fail("the tool does not accept this command")
                     count += 1
