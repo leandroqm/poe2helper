@@ -142,6 +142,8 @@ Path to Breath of Lightning (5 points): Attribute [57710] > Attribute [4456] >
   ! Missing Int: 69/116
 ```
 
+<p align="center"><img src="images/passive-swap.svg" alt="Passive tree: five points on the right are given up, five points at the top lead to Breath of Lightning" width="880"></p>
+
 - `Also dropped` lists the nodes behind the one you gave up. They would lose their connection.
 - `Path to` is the order to take the new points in the game.
 - `point balance +0` means the swap costs no extra point.
@@ -190,7 +192,7 @@ Changes since last time:
 
 The gloves with +50 Intelligence are there too, so that alert is gone.
 
-<p align="center"><img src="images/before-after.svg" alt="Change after the tutorial" width="820"></p>
+<p align="center"><img src="images/before-after.svg" alt="Damage from 368 to 835, biggest Cold hit from 3,015 to 5,124, effective HP from 2,448 to 2,757. Resistances are still below 75%" width="880"></p>
 
 **It is not finished.** `status` still shows low resistances. Go back to step 1: that is the loop.
 

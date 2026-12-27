@@ -1,50 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-label="Reading an order book (invented numbers). Buyers: 40 at 10, 260 at 9, 90 at 8. Sellers: 30 at 13, 240 at 14, 120 at 15.">
-<title>Reading an order book (invented numbers)</title>
-<desc>Buyers: 40 at 10, 260 at 9, 90 at 8. Sellers: 30 at 13, 240 at 14, 120 at 15.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" role="img" aria-label="Order book of the Currency Exchange. Buyers wait at 8, 9 and 10 Chaos, sellers at 13, 14 and 15. Buy at 10, sell at 13, and the gap of 3 Chaos is the profit.">
+<title>Order book of the Currency Exchange</title>
 <style>
-  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-  .card { fill: #ffffff; stroke: #e3e3e3; }
-  .title { fill: #191919; font-size: 17px; font-weight: 600; }
-  .label, .value { fill: #191919; font-size: 13px; }
-  .value { font-weight: 600; }
-  .note { fill: #666666; font-size: 12px; }
-  .bar { fill: #257de0; }
-  .bar2 { fill: #f47230; }
-  .axis { stroke: #cfcfcf; stroke-width: 1; }
-  @media (prefers-color-scheme: dark) {
-    .card { fill: #191919; stroke: #3a3a3a; }
-    .title, .label, .value { fill: #efefef; }
-    .note { fill: #a5a5a5; }
-    .bar { fill: #338ced; }
-    .bar2 { fill: #e76624; }
-    .axis { stroke: #4a4a4a; }
-  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #e9e4d8; }
+  .bg { fill: #14161b; } .panel { fill: #0b0d11; stroke: #333945; }
+  .h { font-size: 20px; font-weight: 700; } .big { font-size: 30px; font-weight: 700; }
+  .b { font-weight: 700; } .s { font-size: 13px; } .dim { fill: #a7a294; }
+  .gold { fill: #e9c27a; } .good { fill: #7fd694; } .bad { fill: #ff8a7a; } .mod { fill: #9d9dff; }
+  .rare { fill: #ffff77; font-size: 18px; font-weight: 600; } .mono { font-family: ui-monospace, Consolas, Menlo, monospace; }
+  .line { stroke: #333945; stroke-width: 1; fill: none; }
 </style>
-<rect x="0.5" y="0.5" width="819" height="329" rx="10" class="card"/>
-<text x="24" y="34" class="title" text-anchor="start">Reading an order book (invented numbers)</text>
-<text x="24" y="56" class="note" text-anchor="start">Bar length = units waiting at that price. Price in Chaos per item.</text>
-<text x="395" y="92" class="label" text-anchor="end">People who want to buy</text>
-<text x="425" y="92" class="label" text-anchor="start">People who want to sell</text>
-<rect class="bar" x="328.0" y="108" width="38.0" height="18" rx="3"/>
-<text x="392" y="122" class="value" text-anchor="end">10</text>
-<text x="320.0" y="122" class="note" text-anchor="end">40</text>
-<rect class="bar2" x="454" y="108" width="28.5" height="18" rx="3"/>
-<text x="428" y="122" class="value" text-anchor="start">13</text>
-<text x="490.5" y="122" class="note" text-anchor="start">30</text>
-<rect class="bar" x="119.0" y="148" width="247.0" height="18" rx="3"/>
-<text x="392" y="162" class="value" text-anchor="end">9</text>
-<text x="111.0" y="162" class="note" text-anchor="end">260</text>
-<rect class="bar2" x="454" y="148" width="228.0" height="18" rx="3"/>
-<text x="428" y="162" class="value" text-anchor="start">14</text>
-<text x="690.0" y="162" class="note" text-anchor="start">240</text>
-<rect class="bar" x="280.5" y="188" width="85.5" height="18" rx="3"/>
-<text x="392" y="202" class="value" text-anchor="end">8</text>
-<text x="272.5" y="202" class="note" text-anchor="end">90</text>
-<rect class="bar2" x="454" y="188" width="114.0" height="18" rx="3"/>
-<text x="428" y="202" class="value" text-anchor="start">15</text>
-<text x="576.0" y="202" class="note" text-anchor="start">120</text>
-<line class="axis" x1="410" y1="80" x2="410" y2="226"/>
-<text x="24" y="258" class="label" text-anchor="start">Best buyer pays 10, best seller asks 13: the spread is 3 Chaos, or 30%.</text>
-<text x="24" y="280" class="label" text-anchor="start">The long bars (260 at 9, 240 at 14) are walls: prices rarely move past them quickly.</text>
-<text x="24" y="302" class="label" text-anchor="start">To flip, join the buyers at 10, then join the sellers at 13, and wait for both to fill.</text>
+<rect width="880" height="400" rx="14" class="bg"/>
+<text x="32" y="44" class="h" text-anchor="start">The empty gap is your profit</text>
+<text x="32" y="68" class="dim" text-anchor="start">Order book with invented numbers. Bar height = units waiting at that price.</text>
+<rect x="312" y="118" width="156" height="212" rx="4" fill="#e9c27a" opacity=".12"/>
+<rect x="82" y="274.2" width="56" height="55.8" rx="4" fill="#5b9dff"/>
+<text x="110" y="266.2" class="s dim" text-anchor="middle">90</text>
+<text x="110" y="354" class="b" text-anchor="middle">8c</text>
+<rect x="162" y="168.8" width="56" height="161.2" rx="4" fill="#5b9dff"/>
+<text x="190" y="160.8" class="s dim" text-anchor="middle">260</text>
+<text x="190" y="354" class="b" text-anchor="middle">9c</text>
+<rect x="242" y="305.2" width="56" height="24.8" rx="4" fill="#5b9dff"/>
+<text x="270" y="297.2" class="s dim" text-anchor="middle">40</text>
+<text x="270" y="354" class="b" text-anchor="middle">10c</text>
+<rect x="482" y="311.4" width="56" height="18.6" rx="4" fill="#f0915a"/>
+<text x="510" y="303.4" class="s dim" text-anchor="middle">30</text>
+<text x="510" y="354" class="b" text-anchor="middle">13c</text>
+<rect x="562" y="181.2" width="56" height="148.8" rx="4" fill="#f0915a"/>
+<text x="590" y="173.2" class="s dim" text-anchor="middle">240</text>
+<text x="590" y="354" class="b" text-anchor="middle">14c</text>
+<rect x="642" y="255.6" width="56" height="74.4" rx="4" fill="#f0915a"/>
+<text x="670" y="247.6" class="s dim" text-anchor="middle">120</text>
+<text x="670" y="354" class="b" text-anchor="middle">15c</text>
+<line x1="66" y1="330" x2="714" y2="330" class="line"/>
+<text x="190" y="378" class="s dim" text-anchor="middle">Players who want to buy</text>
+<text x="590" y="378" class="s dim" text-anchor="middle">Players who want to sell</text>
+<text x="390" y="150" class="big gold" text-anchor="middle">3 Chaos</text>
+<text x="390" y="172" class="s" text-anchor="middle">per item (30%)</text>
+<text x="270" y="228" class="gold b" text-anchor="middle">1. Buy here</text>
+<text x="270" y="246" class="s" text-anchor="middle">wait at 10c</text>
+<path d="M270 252 v20 m-5 -7 l5 7 l5 -7" fill="none" stroke="#e9c27a" stroke-width="2"/>
+<text x="510" y="228" class="gold b" text-anchor="middle">2. Sell here</text>
+<text x="510" y="246" class="s" text-anchor="middle">wait at 13c</text>
+<path d="M510 252 v24 m-5 -7 l5 7 l5 -7" fill="none" stroke="#e9c27a" stroke-width="2"/>
+<text x="730" y="190" class="b" text-anchor="start">A wall:</text>
+<text x="730" y="210" class="s" text-anchor="start">240 units at 14c.</text>
+<text x="730" y="228" class="s" text-anchor="start">The price rarely</text>
+<text x="730" y="246" class="s" text-anchor="start">passes it quickly.</text>
 </svg>

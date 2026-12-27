@@ -16,8 +16,6 @@ Check which version a guide is for. Treat numbers from 0.x or unknown versions a
 
 **Increased** bonuses add together. A **more** bonus multiplies the result by itself. Some 1.0 caster weapons roll "more", so this matters.
 
-<p align="center"><img src="../docs/images/increased-vs-more.svg" alt="Starting at 200 damage, 50 percent increased gives 250 and 50 percent more gives 300" width="820"></p>
-
 Worked example (invented numbers). Base damage 100, and you already have 100% increased, so 200.
 
 | Add | Calculation | Result | Gain |

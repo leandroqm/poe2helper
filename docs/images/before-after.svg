@@ -1,43 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 298" width="820" height="298" role="img" aria-label="The example build after the tutorial. Spark DPS (368 to 835): +127%; Max cold hit (3,015 to 5,124): +70%; Mana (430 to 526): +22%; Effective HP (2,448 to 2,757): +13%; Life (1,070 to 1,115): +4%">
-<title>The example build after the tutorial</title>
-<desc>Spark DPS (368 to 835): +127%; Max cold hit (3,015 to 5,124): +70%; Mana (430 to 526): +22%; Effective HP (2,448 to 2,757): +13%; Life (1,070 to 1,115): +4%</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 354" width="880" height="354" role="img" aria-label="The example build before and after the tutorial. Damage 368 to 835, biggest Cold hit 3,015 to 5,124, effective HP 2,448 to 2,757. Resistances are still below the 75% cap.">
+<title>The example build before and after the tutorial</title>
 <style>
-  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-  .card { fill: #ffffff; stroke: #e3e3e3; }
-  .title { fill: #191919; font-size: 17px; font-weight: 600; }
-  .label, .value { fill: #191919; font-size: 13px; }
-  .value { font-weight: 600; }
-  .note { fill: #666666; font-size: 12px; }
-  .bar { fill: #257de0; }
-  .bar2 { fill: #f47230; }
-  .axis { stroke: #cfcfcf; stroke-width: 1; }
-  @media (prefers-color-scheme: dark) {
-    .card { fill: #191919; stroke: #3a3a3a; }
-    .title, .label, .value { fill: #efefef; }
-    .note { fill: #a5a5a5; }
-    .bar { fill: #338ced; }
-    .bar2 { fill: #e76624; }
-    .axis { stroke: #4a4a4a; }
-  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #e9e4d8; }
+  .bg { fill: #14161b; } .panel { fill: #0b0d11; stroke: #333945; }
+  .h { font-size: 20px; font-weight: 700; } .big { font-size: 30px; font-weight: 700; }
+  .b { font-weight: 700; } .s { font-size: 13px; } .dim { fill: #a7a294; }
+  .gold { fill: #e9c27a; } .good { fill: #7fd694; } .bad { fill: #ff8a7a; } .mod { fill: #9d9dff; }
+  .rare { fill: #ffff77; font-size: 18px; font-weight: 600; } .mono { font-family: ui-monospace, Consolas, Menlo, monospace; }
+  .line { stroke: #333945; stroke-width: 1; fill: none; }
 </style>
-<rect x="0.5" y="0.5" width="819" height="297" rx="10" class="card"/>
-<text x="24" y="34" class="title" text-anchor="start">The example build after the tutorial</text>
-<text x="24" y="56" class="note" text-anchor="start">Change from the original to the improved build.</text>
-<text x="298" y="97" class="label" text-anchor="end">Spark DPS (368 to 835)</text>
-<path class="bar" d="M310 84 h396.0 q4 0 4 4 v8 q0 4 -4 4 h-396.0 z"/>
-<text x="718.0" y="97" class="value" text-anchor="start">+127%</text>
-<text x="298" y="131" class="label" text-anchor="end">Max cold hit (3,015 to 5,124)</text>
-<path class="bar" d="M310 118 h216.5 q4 0 4 4 v8 q0 4 -4 4 h-216.5 z"/>
-<text x="538.4724409448819" y="131" class="value" text-anchor="start">+70%</text>
-<text x="298" y="165" class="label" text-anchor="end">Mana (430 to 526)</text>
-<path class="bar" d="M310 152 h65.3 q4 0 4 4 v8 q0 4 -4 4 h-65.3 z"/>
-<text x="387.29133858267716" y="165" class="value" text-anchor="start">+22%</text>
-<text x="298" y="199" class="label" text-anchor="end">Effective HP (2,448 to 2,757)</text>
-<path class="bar" d="M310 186 h36.9 q4 0 4 4 v8 q0 4 -4 4 h-36.9 z"/>
-<text x="358.9448818897638" y="199" class="value" text-anchor="start">+13%</text>
-<text x="298" y="233" class="label" text-anchor="end">Life (1,070 to 1,115)</text>
-<path class="bar" d="M310 220 h8.6 q4 0 4 4 v8 q0 4 -4 4 h-8.6 z"/>
-<text x="330.59842519685037" y="233" class="value" text-anchor="start">+4%</text>
-<line class="axis" x1="310" y1="76" x2="310" y2="246"/>
-<text x="24" y="280" class="note" text-anchor="start">From: import examples/example-build-improved.txt</text>
+<rect width="880" height="354" rx="14" class="bg"/>
+<text x="32" y="44" class="h" text-anchor="start">The example build, before and after the tutorial</text>
+<text x="32" y="68" class="dim" text-anchor="start">One ring, gloves, one support gem, five passive points, one anoint.</text>
+<rect x="32" y="92" width="264" height="112" rx="8" class="panel"/>
+<text x="52" y="120" class="s dim" text-anchor="start">Spark damage per second</text>
+<text x="52" y="162" class="big dim" text-anchor="start">368</text>
+<text x="115" y="160" class="h dim" text-anchor="start">→</text>
+<text x="145" y="162" class="big" text-anchor="start">835</text>
+<text x="52" y="188" class="good b" text-anchor="start">2.3 times</text>
+<rect x="308" y="92" width="264" height="112" rx="8" class="panel"/>
+<text x="328" y="120" class="s dim" text-anchor="start">Biggest Cold hit survived</text>
+<text x="328" y="162" class="big dim" text-anchor="start">3,015</text>
+<text x="425" y="160" class="h dim" text-anchor="start">→</text>
+<text x="455" y="162" class="big" text-anchor="start">5,124</text>
+<text x="328" y="188" class="good b" text-anchor="start">1.7 times</text>
+<rect x="584" y="92" width="264" height="112" rx="8" class="panel"/>
+<text x="604" y="120" class="s dim" text-anchor="start">Effective HP</text>
+<text x="604" y="162" class="big dim" text-anchor="start">2,448</text>
+<text x="701" y="160" class="h dim" text-anchor="start">→</text>
+<text x="731" y="162" class="big" text-anchor="start">2,757</text>
+<text x="604" y="188" class="good b" text-anchor="start">+13%</text>
+<text x="32" y="242" class="gold b" text-anchor="start">Resistances</text>
+<text x="186" y="245" class="" text-anchor="end">Fire</text>
+<line x1="200" y1="240" x2="620" y2="240" stroke="#333945" stroke-width="6" stroke-linecap="round"/>
+<line x1="519.2" y1="240" x2="519.2" y2="240" stroke="#a7a294" stroke-width="6"/>
+<circle cx="519.2" cy="240.0" r="6" fill="#14161b" stroke="#a7a294" stroke-width="2"/>
+<circle cx="519.2" cy="240.0" r="7" fill="#a7a294"/>
+<text x="636" y="245" class="b dim" text-anchor="start">57%</text>
+<text x="186" y="275" class="" text-anchor="end">Cold</text>
+<line x1="200" y1="270" x2="620" y2="270" stroke="#333945" stroke-width="6" stroke-linecap="round"/>
+<line x1="356.8" y1="270" x2="524.8" y2="270" stroke="#7fd694" stroke-width="6"/>
+<circle cx="356.8" cy="270.0" r="6" fill="#14161b" stroke="#a7a294" stroke-width="2"/>
+<circle cx="524.8" cy="270.0" r="7" fill="#7fd694"/>
+<text x="636" y="275" class="b good" text-anchor="start">28% → 58%</text>
+<text x="186" y="305" class="" text-anchor="end">Lightning</text>
+<line x1="200" y1="300" x2="620" y2="300" stroke="#333945" stroke-width="6" stroke-linecap="round"/>
+<line x1="384.8" y1="300" x2="384.8" y2="300" stroke="#a7a294" stroke-width="6"/>
+<circle cx="384.8" cy="300.0" r="6" fill="#14161b" stroke="#a7a294" stroke-width="2"/>
+<circle cx="384.8" cy="300.0" r="7" fill="#a7a294"/>
+<text x="636" y="305" class="b dim" text-anchor="start">33%</text>
+<text x="200" y="330" class="s dim" text-anchor="middle">0%</text>
+<text x="620" y="330" class="s dim" text-anchor="middle">75% cap</text>
 </svg>

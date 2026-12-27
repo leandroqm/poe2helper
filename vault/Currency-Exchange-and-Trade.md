@@ -12,7 +12,7 @@ The Currency Exchange is a market for orbs and materials, run by an NPC (Ange in
 
 A **flip** buys an item with a waiting order and sells it with another. You earn the **spread** (the gap between the two prices) because you wait and others do not.
 
-<p align="center"><img src="../docs/images/order-book.svg" alt="Example order book: buyers wait at 10, 9 and 8 Chaos, sellers at 13, 14 and 15 Chaos" width="820"></p>
+<p align="center"><img src="../docs/images/order-book.svg" alt="Order book: buyers wait at 8, 9 and 10 Chaos, sellers at 13, 14 and 15. The gap of 3 Chaos is the profit" width="880"></p>
 
 1. Place a buy order, for example 1 item for 10 Chaos. You pay a Gold fee and the order waits.
 2. Another player sells to you and you get the item.
@@ -74,7 +74,14 @@ Typical fees seen in a December 2026 snapshot (verify in game):
 - Receive a high value currency instead of many cheap orbs when you can.
 - Count both fees: the buy and the sale.
 
-<p align="center"><img src="../docs/images/gold-efficiency.svg" alt="With the same 20 percent spread, more expensive items earn more Chaos per 1,000 Gold" width="820"></p>
+| Item price | Profit with 100,000 Gold | |
+|---:|---:|---|
+| 2 Chaos | 9 Chaos | many cheap items: Gold runs out first |
+| 10 Chaos | 34 Chaos | |
+| 50 Chaos | 74 Chaos | |
+| 100 Chaos | 86 Chaos | few expensive items: best use of Gold |
+
+Example: every item gives the same 20% spread, with 4,000 Gold per item and 160 per Chaos received.
 
 ## Worked examples
 

@@ -28,7 +28,7 @@ Why a corner: two sides of your block have no enemies, so fewer troops take hits
 
 **Adjacent** means front, back, left and right. Diagonals do not count (community source).
 
-<p align="center"><img src="../docs/images/corner-box.svg" alt="Corner formation with archers in the corner, healers and buff troops beside them and melee troops outside; effects reach the four sides, not diagonals" width="820"></p>
+<p align="center"><img src="../docs/images/corner-box.svg" alt="Corner formation with archers in the corner, healers and buff troops beside them and melee troops outside; effects reach the four sides, not diagonals" width="880"></p>
 
 - Do not spread troops in a thin line.
 - Put troops with ranged damage reduction outside, when you have them.

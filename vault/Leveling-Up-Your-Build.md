@@ -22,7 +22,7 @@ Why an order: damage is fun to buy, but a dead character does no damage. Fix wha
 
 Why first: going from 30% to 75% Fire Resistance means you take 25 instead of 70 damage from every 100. No damage upgrade does that for survival.
 
-<p align="center"><img src="../docs/images/resistance.svg" alt="Damage taken from a hit of 100 at 0, 25, 50 and 75 percent resistance: 100, 75, 50 and 25" width="820"></p>
+<p align="center"><img src="../docs/images/resistance.svg" alt="Biggest hit that 1,000 Life survives: 1,000 at 0% resistance, 1,333 at 25%, 2,000 at 50%, 4,000 at 75%" width="880"></p>
 
 | Your resistance | Damage taken from a hit of 100 | Hit size you survive, compared with 0% |
 |---:|---:|---:|
@@ -132,7 +132,7 @@ The gem is the best value: 8 / 2 = 4% per Divine. The weapon is still the bigges
 
 ### Example 3: Energy Shield, Chaos and Poison
 
-<p align="center"><img src="../docs/images/es-vs-chaos.svg" alt="With 1,000 Life and 1,000 Energy Shield you survive 2,000 elemental damage, 1,500 Chaos damage and 1,000 Poison damage" width="820"></p>
+<p align="center"><img src="../docs/images/es-vs-chaos.svg" alt="With 1,000 Life and 1,000 Energy Shield you survive 2,000 elemental damage, 1,500 Chaos damage and 1,000 Poison damage" width="880"></p>
 
 You have 1,000 Energy Shield and 1,000 Life, and no Chaos Resistance. A Chaos attack removes ES at double speed. The shield absorbs only 500 damage of that attack, then Life takes the rest. So you survive about 1,500 Chaos damage, not 2,000. Poison skips the shield, so only your 1,000 Life counts.
 

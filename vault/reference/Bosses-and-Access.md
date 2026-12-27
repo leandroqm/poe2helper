@@ -26,29 +26,19 @@ A **Splinter** is a piece of a key: collect enough to make one.
 
 ## Arbiter of Ash
 
-```mermaid
-flowchart LR
-    A["Iron Citadel, Geonor"] --> D["3 Crisis Fragments"]
-    B["Copper Citadel, Jamanra"] --> D
-    C["Stone Citadel, Doryani"] --> D
-    D --> E["Burning Monolith"]
-    E --> F["Arbiter of Ash"]
-```
+This is the repeatable fight.
 
-The diagram shows the repeatable fight. Citadel bosses: Count Geonor (Iron), Jamanra (Copper), Doryani (Stone). Waystone Drop Chance bonuses give a chance of extra fragments.
+1. Beat the three Citadel bosses. Each gives one Crisis Fragment: **Count Geonor** (Iron Citadel), **Jamanra** (Copper Citadel), **Doryani** (Stone Citadel).
+2. Take the three fragments to the **Burning Monolith**.
+3. Fight the **Arbiter of Ash**.
+
+Waystone Drop Chance bonuses give a chance of extra fragments.
 
 ## Arbiter of Divinity
 
-```mermaid
-flowchart LR
-    A["Patriarch Halls (Phyx)"] --> S["Origin Spark"]
-    B["Matriarch Halls (Phya)"] --> C["Origin Cradle"]
-    S --> K["Origin Core"]
-    C --> K
-    K --> T["Origin Tower"]
-```
-
-Combine the Spark and the Cradle within the Origin Tower.
+1. Beat **Phyx** in the Patriarch Halls for the **Origin Spark**.
+2. Beat **Phya** in the Matriarch Halls for the **Origin Cradle**.
+3. Combine both in the **Origin Tower** to make the **Origin Core**.
 
 ## Prepare
 

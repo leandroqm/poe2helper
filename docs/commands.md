@@ -19,19 +19,15 @@ Run the commands in the `poe2helper` folder. On Linux and macOS use `python3` if
 
 **Which test command do I need?**
 
-```mermaid
-flowchart TD
-    A{"What would<br/>you change?"}
-    A -->|"Passive tree"| B{"Do you know<br/>which passive?"}
-    B -->|"No, show me"| P["passives"]
-    B -->|"Yes"| S["simulate"]
-    A -->|"A support gem"| G["gem"]
-    A -->|"Gear"| C{"Do you have<br/>items to compare?"}
-    C -->|"Yes, one in the game"| I["item"]
-    C -->|"Yes, a trade page"| L["list"]
-    C -->|"No, only an idea"| M["mod"]
-    A -->|"Amulet anoint"| N["anoint"]
-```
+| I want to change... | And I have... | Command |
+|---|---|---|
+| Passive tree | no idea yet | `passives` |
+| Passive tree | a passive in mind | `simulate --to "Name"` |
+| A support gem | the name of a support | `gem` |
+| Gear | an item in the game | `item` |
+| Gear | a trade results page | `list` |
+| Gear | only an idea, such as "more Life" | `mod` |
+| Amulet anoint | a budget | `anoint --prices` |
 
 ## Ready recipes
 
@@ -310,6 +306,8 @@ BEST DPS FOR THE PRICE (each line beats everything cheaper):
      109.7c   +36.0%  Exposed to the Storm
      117.9c   +43.7%  Electric Amplification
 ```
+
+<p align="center"><img src="images/anoint-map.svg" alt="Anoints by price and damage gain: Honed Blade gives 23.7% for about 1 Chaos, Electric Amplification 43.7% for about 115 Chaos" width="880"></p>
 
 Prices change every day, so your list will differ. `?c` means that one emotion has no price.
 

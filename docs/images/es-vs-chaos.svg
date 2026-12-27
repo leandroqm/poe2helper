@@ -1,47 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 246" width="820" height="246" role="img" aria-label="The same character, three kinds of damage. Elemental hit: survives 2,000; Chaos hit: survives 1,500; Poison: survives 1,000">
-<title>The same character, three kinds of damage</title>
-<desc>Elemental hit: survives 2,000; Chaos hit: survives 1,500; Poison: survives 1,000</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" width="880" height="268" role="img" aria-label="Energy Shield against three kinds of damage. Survives 2,000 elemental damage, 1,500 Chaos damage and 1,000 Poison damage.">
+<title>Energy Shield against three kinds of damage</title>
 <style>
-  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-  .card { fill: #ffffff; stroke: #e3e3e3; }
-  .title { fill: #191919; font-size: 17px; font-weight: 600; }
-  .label, .value { fill: #191919; font-size: 13px; }
-  .value { font-weight: 600; }
-  .note { fill: #666666; font-size: 12px; }
-  .bar { fill: #257de0; }
-  .bar2 { fill: #f47230; }
-  .axis { stroke: #cfcfcf; stroke-width: 1; }
-  @media (prefers-color-scheme: dark) {
-    .card { fill: #191919; stroke: #3a3a3a; }
-    .title, .label, .value { fill: #efefef; }
-    .note { fill: #a5a5a5; }
-    .bar { fill: #338ced; }
-    .bar2 { fill: #e76624; }
-    .axis { stroke: #4a4a4a; }
-  }
-
-  .inside { fill: #ffffff; font-size: 12px; font-weight: 600; }
-  .grey { fill: #6b7280; } .life { fill: #c93a3a; }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #e9e4d8; }
+  .bg { fill: #14161b; } .panel { fill: #0b0d11; stroke: #333945; }
+  .h { font-size: 20px; font-weight: 700; } .big { font-size: 30px; font-weight: 700; }
+  .b { font-weight: 700; } .s { font-size: 13px; } .dim { fill: #a7a294; }
+  .gold { fill: #e9c27a; } .good { fill: #7fd694; } .bad { fill: #ff8a7a; } .mod { fill: #9d9dff; }
+  .rare { fill: #ffff77; font-size: 18px; font-weight: 600; } .mono { font-family: ui-monospace, Consolas, Menlo, monospace; }
+  .line { stroke: #333945; stroke-width: 1; fill: none; }
 </style>
-<rect x="0.5" y="0.5" width="819" height="245" rx="10" class="card"/>
-<text x="24" y="34" class="title" text-anchor="start">The same character, three kinds of damage</text>
-<text x="24" y="56" class="note" text-anchor="start">1,000 Life and 1,000 Energy Shield, no resistances (invented example).</text>
-<text x="138" y="102" class="label" text-anchor="end">Elemental hit</text>
-<rect class="bar" x="150.0" y="84" width="208.0" height="26" rx="3"/>
-<text x="254.0" y="102" class="inside" text-anchor="middle">shield 1,000</text>
-<rect class="life" x="360.0" y="84" width="208.0" height="26" rx="3"/>
-<text x="464.0" y="102" class="inside" text-anchor="middle">Life 1,000</text>
-<text x="578.0" y="102" class="value" text-anchor="start">survives 2,000</text>
-<text x="138" y="144" class="label" text-anchor="end">Chaos hit</text>
-<rect class="bar" x="150.0" y="126" width="103.0" height="26" rx="3"/>
-<text x="201.5" y="144" class="inside" text-anchor="middle">shield 500</text>
-<rect class="life" x="255.0" y="126" width="208.0" height="26" rx="3"/>
-<text x="359.0" y="144" class="inside" text-anchor="middle">Life 1,000</text>
-<text x="473.0" y="144" class="value" text-anchor="start">survives 1,500</text>
-<text x="138" y="186" class="label" text-anchor="end">Poison</text>
-<rect class="life" x="150.0" y="168" width="208.0" height="26" rx="3"/>
-<text x="254.0" y="186" class="inside" text-anchor="middle">Life 1,000</text>
-<text x="368.0" y="186" class="value" text-anchor="start">survives 1,000</text>
-<line class="axis" x1="148" y1="78" x2="148" y2="200"/>
-<text x="24" y="230" class="note" text-anchor="start">Chaos damage removes Energy Shield twice as fast. Poison ignores the shield.</text>
+<rect width="880" height="268" rx="14" class="bg"/>
+<text x="32" y="44" class="h" text-anchor="start">Chaos eats your Energy Shield twice as fast</text>
+<text x="32" y="68" class="dim" text-anchor="start">One character: 1,000 Life, 1,000 Energy Shield, no resistances. How much damage until death?</text>
+<text x="130" y="119" class="b" text-anchor="end">Elemental</text>
+<rect x="148" y="96" width="237" height="34" rx="4" fill="#3f7fd0"/>
+<text x="162" y="118" class="s b" text-anchor="start">Shield 1,000</text>
+<rect x="388" y="96" width="240" height="34" rx="4" fill="#b53a34"/>
+<text x="402" y="118" class="s b" text-anchor="start">Life 1,000</text>
+<text x="642" y="119" class="h" text-anchor="start">2,000</text>
+<text x="700" y="118" class="s dim" text-anchor="start"></text>
+<text x="130" y="171" class="b" text-anchor="end">Chaos</text>
+<rect x="148" y="148" width="117" height="34" rx="4" fill="#3f7fd0"/>
+<text x="162" y="170" class="s b" text-anchor="start">Shield 500</text>
+<rect x="268" y="148" width="240" height="34" rx="4" fill="#b53a34"/>
+<text x="282" y="170" class="s b" text-anchor="start">Life 1,000</text>
+<text x="522" y="171" class="h" text-anchor="start">1,500</text>
+<text x="580" y="170" class="s dim" text-anchor="start">half of the shield is wasted</text>
+<text x="130" y="223" class="b" text-anchor="end">Poison</text>
+<rect x="148" y="200" width="240" height="34" rx="4" fill="#b53a34"/>
+<text x="162" y="222" class="s b" text-anchor="start">Life 1,000</text>
+<text x="402" y="223" class="h" text-anchor="start">1,000</text>
+<text x="460" y="222" class="s dim" text-anchor="start">the shield does nothing</text>
 </svg>

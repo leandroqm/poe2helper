@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 488" width="880" height="488" role="img" aria-label="Anoints of the example build by price and damage. Honed Blade gives 23.7% for about 1 Chaos. Electric Amplification gives 43.7% for about 115 Chaos.">
+<title>Anoints of the example build by price and damage</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #e9e4d8; }
+  .bg { fill: #14161b; } .panel { fill: #0b0d11; stroke: #333945; }
+  .h { font-size: 20px; font-weight: 700; } .big { font-size: 30px; font-weight: 700; }
+  .b { font-weight: 700; } .s { font-size: 13px; } .dim { fill: #a7a294; }
+  .gold { fill: #e9c27a; } .good { fill: #7fd694; } .bad { fill: #ff8a7a; } .mod { fill: #9d9dff; }
+  .rare { fill: #ffff77; font-size: 18px; font-weight: 600; } .mono { font-family: ui-monospace, Consolas, Menlo, monospace; }
+  .line { stroke: #333945; stroke-width: 1; fill: none; }
+</style>
+<rect width="880" height="488" rx="14" class="bg"/>
+<text x="32" y="44" class="h" text-anchor="start">A 1 Chaos anoint gives more than half of the best one</text>
+<text x="32" y="68" class="dim" text-anchor="start">Each dot is one anoint on the example build. Higher is stronger, left is cheaper. Prices of 27 December 2026.</text>
+<line x1="84" y1="420" x2="846" y2="420" class="line"/>
+<text x="72" y="425" class="s dim" text-anchor="end">0</text>
+<line x1="84" y1="356.8" x2="846" y2="356.8" class="line"/>
+<text x="72" y="361.8" class="s dim" text-anchor="end">+10%</text>
+<line x1="84" y1="293.6" x2="846" y2="293.6" class="line"/>
+<text x="72" y="298.6" class="s dim" text-anchor="end">+20%</text>
+<line x1="84" y1="230.4" x2="846" y2="230.4" class="line"/>
+<text x="72" y="235.4" class="s dim" text-anchor="end">+30%</text>
+<line x1="84" y1="167.2" x2="846" y2="167.2" class="line"/>
+<text x="72" y="172.2" class="s dim" text-anchor="end">+40%</text>
+<line x1="84" y1="104" x2="846" y2="104" class="line"/>
+<text x="72" y="109" class="s dim" text-anchor="end">+50%</text>
+<text x="84" y="444" class="s dim" text-anchor="middle">0.1c</text>
+<text x="295.546" y="444" class="s dim" text-anchor="middle">1c</text>
+<text x="507.091" y="444" class="s dim" text-anchor="middle">10c</text>
+<text x="718.637" y="444" class="s dim" text-anchor="middle">100c</text>
+<text x="465" y="468" class="s dim" text-anchor="middle">Price of the three emotions, in Chaos (each step is 10 times more)</text>
+<path d="M114.9 420 H114.9 V360.0 H199.1 V299.3 H316.0 V270.2 H721.9 V230.4 H724.7 V192.5 H731.3 V143.8 H846" fill="none" stroke="#e9c27a" stroke-width="1.5" opacity=".6"/>
+<circle cx="256.0" cy="360.0" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="299.1" cy="344.8" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="313.1" cy="402.3" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="336.4" cy="402.3" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="369.6" cy="350.5" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="408.2" cy="383.3" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="441.0" cy="344.8" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="512.4" cy="268.3" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="516.0" cy="389.7" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="519.2" cy="402.3" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="521.9" cy="398.5" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="524.2" cy="398.5" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="524.2" cy="360.0" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="537.3" cy="360.0" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="544.4" cy="384.0" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="576.0" cy="329.6" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="576.9" cy="298.0" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="588.9" cy="374.5" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="614.2" cy="360.0" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="614.9" cy="360.0" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="614.9" cy="384.6" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="615.0" cy="360.0" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="616.3" cy="361.2" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="622.9" cy="360.0" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="677.6" cy="359.3" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="678.0" cy="318.9" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="721.8" cy="287.3" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="721.9" cy="230.4" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="722.0" cy="370.1" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="722.1" cy="396.0" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="722.3" cy="389.7" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="722.3" cy="230.4" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="722.5" cy="390.9" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="722.5" cy="405.5" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="722.6" cy="344.8" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="722.6" cy="360.0" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="723.0" cy="230.4" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="724.4" cy="374.5" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="724.4" cy="383.3" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="725.4" cy="382.1" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="727.2" cy="329.6" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="730.7" cy="230.4" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="733.0" cy="363.1" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="738.5" cy="354.9" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="746.3" cy="413.7" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="746.3" cy="390.9" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="746.4" cy="230.4" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="746.4" cy="402.3" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="746.5" cy="361.2" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="746.6" cy="372.0" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="785.7" cy="369.4" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="789.7" cy="372.0" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="798.4" cy="363.1" r="4.5" fill="#8c93a3" stroke="#14161b" stroke-width="1.5"/>
+<circle cx="114.9" cy="360.0" r="6.5" fill="#e9c27a" stroke="#14161b" stroke-width="2"/>
+<circle cx="199.1" cy="299.3" r="6.5" fill="#e9c27a" stroke="#14161b" stroke-width="2"/>
+<circle cx="316.0" cy="270.2" r="6.5" fill="#e9c27a" stroke="#14161b" stroke-width="2"/>
+<circle cx="721.9" cy="230.4" r="6.5" fill="#e9c27a" stroke="#14161b" stroke-width="2"/>
+<circle cx="724.7" cy="192.5" r="6.5" fill="#e9c27a" stroke="#14161b" stroke-width="2"/>
+<circle cx="731.3" cy="143.8" r="6.5" fill="#e9c27a" stroke="#14161b" stroke-width="2"/>
+<text x="316.047" y="238.216" class="gold b" text-anchor="start">Honed Blade</text>
+<text x="316.047" y="256.216" class="s" text-anchor="start">+23.7% for about 1 Chaos (only against Rare and Unique enemies)</text>
+<text x="739.325" y="111.816" class="gold b" text-anchor="end">Electric Amplification</text>
+<text x="739.325" y="129.816" class="s" text-anchor="end">+43.7% for about 115 Chaos</text>
+</svg>

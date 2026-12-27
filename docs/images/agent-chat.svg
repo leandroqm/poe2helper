@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 552" width="880" height="552" role="img" aria-label="A conversation with an AI agent that uses poe2helper. You ask for the best damage for 10 Chaos. The agent runs the tool and answers with two measured options. Then it checks a pasted ring.">
+<title>A conversation with an AI agent that uses poe2helper</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #e9e4d8; }
+  .bg { fill: #14161b; } .panel { fill: #0b0d11; stroke: #333945; }
+  .h { font-size: 20px; font-weight: 700; } .big { font-size: 30px; font-weight: 700; }
+  .b { font-weight: 700; } .s { font-size: 13px; } .dim { fill: #a7a294; }
+  .gold { fill: #e9c27a; } .good { fill: #7fd694; } .bad { fill: #ff8a7a; } .mod { fill: #9d9dff; }
+  .rare { fill: #ffff77; font-size: 18px; font-weight: 600; } .mono { font-family: ui-monospace, Consolas, Menlo, monospace; }
+  .line { stroke: #333945; stroke-width: 1; fill: none; }
+</style>
+<rect width="880" height="552" rx="14" class="bg"/>
+<text x="32" y="44" class="h" text-anchor="start">You ask, it measures, you decide</text>
+<text x="32" y="68" class="dim" text-anchor="start">A shortened conversation. The numbers are real results for the example build.</text>
+<rect x="396" y="92" width="452" height="44" rx="12" fill="#2c3547"/>
+<text x="414" y="119" class="" text-anchor="start">I have 10 Chaos. What gives me the most damage?</text>
+<rect x="32" y="150" width="370" height="44" rx="12" class="panel"/>
+<text x="50" y="177" class="s dim mono" text-anchor="start">ran: anoint --prices · passives · simulate</text>
+<rect x="32" y="202" width="640" height="132" rx="12" class="panel"/>
+<text x="50" y="229" class="" text-anchor="start">1. Free: move 5 passive points to Breath of Lightning.</text>
+<text x="70" y="251" class="good b" text-anchor="start">+54% damage, nothing important lost</text>
+<text x="50" y="273" class="" text-anchor="start">2. For about 1 Chaos: anoint Honed Blade.</text>
+<text x="70" y="295" class="good b" text-anchor="start">+23.7% damage, against Rare and Unique enemies only</text>
+<text x="50" y="317" class="gold" text-anchor="start">First fix your Intelligence: it is 47 short.</text>
+<rect x="396" y="348" width="452" height="44" rx="12" fill="#2c3547"/>
+<text x="414" y="375" class="" text-anchor="start">Is this ring better than mine? (pasted item)</text>
+<rect x="32" y="406" width="120" height="44" rx="12" class="panel"/>
+<text x="50" y="433" class="s dim mono" text-anchor="start">ran: item</text>
+<rect x="32" y="458" width="640" height="66" rx="12" class="panel"/>
+<text x="50" y="485" class="" text-anchor="start">+8.5% damage and +52 Life, but Fire Resistance falls</text>
+<text x="50" y="507" class="" text-anchor="start">from 57% to 22%. Wear it only if you can win that back.</text>
+</svg>

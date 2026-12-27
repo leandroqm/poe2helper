@@ -89,7 +89,7 @@ If you add `--stat` or `--any` to a preset, your list *replaces* the one in the 
 
 In the Currency Exchange, hold `Alt` over the market ratio. You see two groups: people who want to buy and people who want to sell.
 
-<p align="center"><img src="images/order-book.svg" alt="Order book with buyers at 10, 9 and 8 Chaos and sellers at 13, 14 and 15" width="820"></p>
+<p align="center"><img src="images/order-book.svg" alt="Order book: buyers wait at 8, 9 and 10 Chaos, sellers at 13, 14 and 15. The gap of 3 Chaos is the profit" width="880"></p>
 
 **Buying now** means paying the seller's 13. **Flipping** means waiting on both sides: buy at 10, sell at 13. You earn the gap, the *spread*, for your patience.
 
@@ -114,12 +114,19 @@ Why 15%? Prices move while you wait, some orders never fill, and you pay Gold tw
 
 You earn Chaos, but you spend Gold on every trade. So compare **Chaos per 1,000 Gold**, not only profit:
 
-<p align="center"><img src="images/gold-efficiency.svg" alt="Chaos earned per 1,000 Gold at a 20 percent spread: 0.09 for a 2 Chaos item, 0.86 for a 100 Chaos item" width="820"></p>
+| Item price | Profit with 100,000 Gold | |
+|---:|---:|---|
+| 2 Chaos | 9 Chaos | many cheap items: Gold runs out first |
+| 10 Chaos | 34 Chaos | |
+| 50 Chaos | 74 Chaos | |
+| 100 Chaos | 86 Chaos | few expensive items: best use of Gold |
+
+Example: every item gives the same 20% spread, with 4,000 Gold per item and 160 per Chaos received.
 
 With the same 20% spread, a 100 Chaos item earns about nine times more per Gold than a 2 Chaos item. The other side: expensive items sell slower and tie up your money.
 
 > [!IMPORTANT]
-> The chart uses example fees. Read the real fee in the exchange window and pass it: `exchange 10 13 --gold-per-item 2500`. After `db` you can give the name instead: `--item "Perfect Regal Orb"`.
+> The table uses example fees. Read the real fee in the exchange window and pass it: `exchange 10 13 --gold-per-item 2500`. After `db` you can give the name instead: `--item "Perfect Regal Orb"`.
 
 ## A full example
 

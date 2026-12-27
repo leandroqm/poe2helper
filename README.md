@@ -18,7 +18,11 @@ It works for any class, build and league. Use it in a terminal, or open the fold
 
 ## How it works
 
-<p align="center"><img src="docs/images/three-steps.svg" alt="Three steps: bring your build, the tool tests changes, you see what helps most. Then make the change in the game and go again." width="820"></p>
+<p align="center"><img src="docs/images/item-check.svg" alt="A copied ring: 8.5% more damage and 52 more Life, but Fire Resistance falls from 57% to 22%" width="880"></p>
+
+1. **Bring your build** with a pobb.in link.
+2. **Ask a question**: this item, this passive, this gem, any anoint. Path of Building does the math.
+3. **Make the change** in the game that gives the most, then ask again.
 
 The numbers are from the [example build](examples/README.md) in this repository. The math runs on your computer, with no account.
 
@@ -88,13 +92,17 @@ The [command reference](docs/commands.md) explains all 22 commands.
 
 ## See the result
 
-The example build has mistakes on purpose. Testing one change at a time shows where to start:
+**The strongest upgrade is often not the best buy.** The tool tests every anoint on your build and adds the price:
 
-<p align="center"><img src="docs/images/one-change.svg" alt="DPS gain of single changes: passives 54 percent, anoint 43.7, support 13, spell level 11.9, cast speed 5.6" width="820"></p>
+<p align="center"><img src="docs/images/anoint-map.svg" alt="Anoints by price and damage gain: Honed Blade gives 23.7% for about 1 Chaos, Electric Amplification 43.7% for about 115 Chaos" width="880"></p>
 
-The [tutorial](docs/tutorial.md) applies the best ones, step by step:
+**Points in the wrong place cost damage.** It finds what you can give up, and what to take instead:
 
-<p align="center"><img src="docs/images/before-after.svg" alt="Example build after the tutorial: DPS up 127 percent, max cold hit up 70 percent, effective HP up 13 percent" width="820"></p>
+<p align="center"><img src="docs/images/passive-swap.svg" alt="Passive tree: five points on the right are given up, five points at the top lead to Breath of Lightning" width="880"></p>
+
+The example build has mistakes on purpose. The [tutorial](docs/tutorial.md) repairs it step by step:
+
+<p align="center"><img src="docs/images/before-after.svg" alt="Damage from 368 to 835, biggest Cold hit from 3,015 to 5,124, effective HP from 2,448 to 2,757. Resistances are still below 75%" width="880"></p>
 
 ## Five tips before you start
 

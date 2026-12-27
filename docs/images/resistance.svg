@@ -1,40 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 264" width="820" height="264" role="img" aria-label="The last points of resistance are worth the most. 0% resistance: 100; 25% resistance: 75; 50% resistance: 50; 75% resistance (usual cap): 25">
-<title>The last points of resistance are worth the most</title>
-<desc>0% resistance: 100; 25% resistance: 75; 50% resistance: 50; 75% resistance (usual cap): 25</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 408" width="880" height="408" role="img" aria-label="Biggest hit survived with 1,000 Life, by resistance. 1,000 at 0%, 1,333 at 25%, 2,000 at 50% and 4,000 at 75%.">
+<title>Biggest hit survived with 1,000 Life, by resistance</title>
 <style>
-  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-  .card { fill: #ffffff; stroke: #e3e3e3; }
-  .title { fill: #191919; font-size: 17px; font-weight: 600; }
-  .label, .value { fill: #191919; font-size: 13px; }
-  .value { font-weight: 600; }
-  .note { fill: #666666; font-size: 12px; }
-  .bar { fill: #257de0; }
-  .bar2 { fill: #f47230; }
-  .axis { stroke: #cfcfcf; stroke-width: 1; }
-  @media (prefers-color-scheme: dark) {
-    .card { fill: #191919; stroke: #3a3a3a; }
-    .title, .label, .value { fill: #efefef; }
-    .note { fill: #a5a5a5; }
-    .bar { fill: #338ced; }
-    .bar2 { fill: #e76624; }
-    .axis { stroke: #4a4a4a; }
-  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #e9e4d8; }
+  .bg { fill: #14161b; } .panel { fill: #0b0d11; stroke: #333945; }
+  .h { font-size: 20px; font-weight: 700; } .big { font-size: 30px; font-weight: 700; }
+  .b { font-weight: 700; } .s { font-size: 13px; } .dim { fill: #a7a294; }
+  .gold { fill: #e9c27a; } .good { fill: #7fd694; } .bad { fill: #ff8a7a; } .mod { fill: #9d9dff; }
+  .rare { fill: #ffff77; font-size: 18px; font-weight: 600; } .mono { font-family: ui-monospace, Consolas, Menlo, monospace; }
+  .line { stroke: #333945; stroke-width: 1; fill: none; }
 </style>
-<rect x="0.5" y="0.5" width="819" height="263" rx="10" class="card"/>
-<text x="24" y="34" class="title" text-anchor="start">The last points of resistance are worth the most</text>
-<text x="24" y="56" class="note" text-anchor="start">Damage you take from an elemental hit of 100.</text>
-<text x="208" y="97" class="label" text-anchor="end">0% resistance</text>
-<path class="bar" d="M220 84 h486.0 q4 0 4 4 v8 q0 4 -4 4 h-486.0 z"/>
-<text x="718.0" y="97" class="value" text-anchor="start">100</text>
-<text x="208" y="131" class="label" text-anchor="end">25% resistance</text>
-<path class="bar" d="M220 118 h363.5 q4 0 4 4 v8 q0 4 -4 4 h-363.5 z"/>
-<text x="595.5" y="131" class="value" text-anchor="start">75</text>
-<text x="208" y="165" class="label" text-anchor="end">50% resistance</text>
-<path class="bar" d="M220 152 h241.0 q4 0 4 4 v8 q0 4 -4 4 h-241.0 z"/>
-<text x="473.0" y="165" class="value" text-anchor="start">50</text>
-<text x="208" y="199" class="label" text-anchor="end">75% resistance (usual cap)</text>
-<path class="bar" d="M220 186 h118.5 q4 0 4 4 v8 q0 4 -4 4 h-118.5 z"/>
-<text x="350.5" y="199" class="value" text-anchor="start">25</text>
-<line class="axis" x1="220" y1="76" x2="220" y2="212"/>
-<text x="24" y="246" class="note" text-anchor="start">From 0% to 25% you take a quarter less. From 50% to 75% you take half as much.</text>
+<rect width="880" height="408" rx="14" class="bg"/>
+<text x="32" y="44" class="h" text-anchor="start">Resistance pays most near the cap</text>
+<text x="32" y="68" class="dim" text-anchor="start">The biggest elemental hit that 1,000 Life survives.</text>
+<line x1="90" y1="360" x2="840" y2="360" class="line"/>
+<text x="78" y="365" class="s dim" text-anchor="end">0</text>
+<line x1="90" y1="302.222" x2="840" y2="302.222" class="line"/>
+<text x="78" y="307.222" class="s dim" text-anchor="end">1,000</text>
+<line x1="90" y1="244.444" x2="840" y2="244.444" class="line"/>
+<text x="78" y="249.444" class="s dim" text-anchor="end">2,000</text>
+<line x1="90" y1="186.667" x2="840" y2="186.667" class="line"/>
+<text x="78" y="191.667" class="s dim" text-anchor="end">3,000</text>
+<line x1="90" y1="128.889" x2="840" y2="128.889" class="line"/>
+<text x="78" y="133.889" class="s dim" text-anchor="end">4,000</text>
+<path d="M90.0 302.2 L99.4 301.6 L108.8 301.0 L118.1 300.4 L127.5 299.8 L136.9 299.2 L146.2 298.5 L155.6 297.9 L165.0 297.2 L174.4 296.5 L183.8 295.8 L193.1 295.1 L202.5 294.3 L211.9 293.6 L221.2 292.8 L230.6 292.0 L240.0 291.2 L249.4 290.4 L258.8 289.5 L268.1 288.7 L277.5 287.8 L286.9 286.9 L296.2 285.9 L305.6 285.0 L315.0 284.0 L324.4 283.0 L333.8 281.9 L343.1 280.9 L352.5 279.8 L361.9 278.6 L371.2 277.5 L380.6 276.3 L390.0 275.0 L399.4 273.8 L408.8 272.5 L418.1 271.1 L427.5 269.7 L436.9 268.3 L446.2 266.8 L455.6 265.3 L465.0 263.7 L474.4 262.1 L483.8 260.4 L493.1 258.6 L502.5 256.8 L511.9 254.9 L521.2 253.0 L530.6 251.0 L540.0 248.9 L549.4 246.7 L558.8 244.4 L568.1 242.1 L577.5 239.6 L586.9 237.1 L596.2 234.4 L605.6 231.6 L615.0 228.7 L624.4 225.6 L633.8 222.4 L643.1 219.1 L652.5 215.6 L661.9 211.9 L671.2 208.0 L680.6 203.8 L690.0 199.5 L699.4 194.9 L708.8 190.1 L718.1 184.9 L727.5 179.4 L736.9 173.6 L746.2 167.4 L755.6 160.8 L765.0 153.7 L774.4 146.0 L783.8 137.8 L793.1 128.9 L793.1 360 L90 360 Z" fill="#e9c27a" opacity=".12"/>
+<path d="M90.0 302.2 L99.4 301.6 L108.8 301.0 L118.1 300.4 L127.5 299.8 L136.9 299.2 L146.2 298.5 L155.6 297.9 L165.0 297.2 L174.4 296.5 L183.8 295.8 L193.1 295.1 L202.5 294.3 L211.9 293.6 L221.2 292.8 L230.6 292.0 L240.0 291.2 L249.4 290.4 L258.8 289.5 L268.1 288.7 L277.5 287.8 L286.9 286.9 L296.2 285.9 L305.6 285.0 L315.0 284.0 L324.4 283.0 L333.8 281.9 L343.1 280.9 L352.5 279.8 L361.9 278.6 L371.2 277.5 L380.6 276.3 L390.0 275.0 L399.4 273.8 L408.8 272.5 L418.1 271.1 L427.5 269.7 L436.9 268.3 L446.2 266.8 L455.6 265.3 L465.0 263.7 L474.4 262.1 L483.8 260.4 L493.1 258.6 L502.5 256.8 L511.9 254.9 L521.2 253.0 L530.6 251.0 L540.0 248.9 L549.4 246.7 L558.8 244.4 L568.1 242.1 L577.5 239.6 L586.9 237.1 L596.2 234.4 L605.6 231.6 L615.0 228.7 L624.4 225.6 L633.8 222.4 L643.1 219.1 L652.5 215.6 L661.9 211.9 L671.2 208.0 L680.6 203.8 L690.0 199.5 L699.4 194.9 L708.8 190.1 L718.1 184.9 L727.5 179.4 L736.9 173.6 L746.2 167.4 L755.6 160.8 L765.0 153.7 L774.4 146.0 L783.8 137.8 L793.1 128.9" fill="none" stroke="#e9c27a" stroke-width="3"/>
+<circle cx="90.0" cy="302.2" r="6.5" fill="#e9c27a" stroke="#14161b" stroke-width="2"/>
+<text x="96" y="286.222" class="b" text-anchor="start">1,000</text>
+<text x="90" y="384" class="s dim" text-anchor="middle">0%</text>
+<circle cx="324.4" cy="283.0" r="6.5" fill="#e9c27a" stroke="#14161b" stroke-width="2"/>
+<text x="324.375" y="266.963" class="b" text-anchor="middle">1,333</text>
+<text x="324.375" y="384" class="s dim" text-anchor="middle">25%</text>
+<circle cx="558.8" cy="244.4" r="6.5" fill="#e9c27a" stroke="#14161b" stroke-width="2"/>
+<text x="558.75" y="228.444" class="b" text-anchor="middle">2,000</text>
+<text x="558.75" y="384" class="s dim" text-anchor="middle">50%</text>
+<circle cx="793.1" cy="128.9" r="6.5" fill="#e9c27a" stroke="#14161b" stroke-width="2"/>
+<text x="793.125" y="112.889" class="b" text-anchor="middle">4,000</text>
+<text x="793.125" y="384" class="s dim" text-anchor="middle">75% (usual cap)</text>
+<text x="324.375" y="209.778" class="s dim" text-anchor="middle">from 0% to 25%:</text>
+<text x="324.375" y="229.778" class="b" text-anchor="middle">+333</text>
+<text x="643.125" y="157.778" class="s dim" text-anchor="middle">from 50% to 75%:</text>
+<text x="643.125" y="177.778" class="b good" text-anchor="middle">+2,000</text>
 </svg>

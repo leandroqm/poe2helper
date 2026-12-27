@@ -6,20 +6,7 @@
 
 An agent can run the commands, read the results and explain them in your language. You ask, it measures, you decide.
 
-```mermaid
-sequenceDiagram
-    actor You
-    participant AI as AI agent
-    participant T as poe2helper
-    You->>AI: "What is my cheapest upgrade?"
-    AI->>T: status
-    T-->>AI: low Cold Resistance, missing Intelligence
-    AI->>T: mod, gem, passives, anoint
-    T-->>AI: measured gains
-    AI->>T: prices, trade
-    T-->>AI: costs and a search link
-    AI-->>You: Three options, best first, with links
-```
+<p align="center"><img src="images/agent-chat.svg" alt="You ask for the most damage for 10 Chaos. The agent runs the tool and answers with measured options. Then it checks a pasted ring" width="880"></p>
 
 ## Set it up
 

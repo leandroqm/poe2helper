@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-label="poe2helper. Command line helper for Path of Exile 2">
 <title>poe2helper</title>
-<desc>Command line helper for Path of Exile 2</desc>
 <style>
-  .bg { fill: #14161b; } .win { fill: #0b0d11; stroke: #333945; }
-  .name { fill: #f4efe6; font: 700 46px system-ui, sans-serif; }
-  .tag { fill: #c9c3b8; font: 17px system-ui, sans-serif; }
-  .chip { fill: #e9c27a; font: 600 14px system-ui, sans-serif; }
-  .cmd, .out, .warn, .good { font: 13.5px ui-monospace, Consolas, Menlo, monospace; white-space: pre; }
-  .cmd { fill: #f4efe6; } .out { fill: #a9b0bd; } .warn { fill: #f0b45c; } .good { fill: #7fd694; }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #e9e4d8; }
+  .bg { fill: #14161b; } .panel { fill: #0b0d11; stroke: #333945; }
+  .h { font-size: 20px; font-weight: 700; } .big { font-size: 30px; font-weight: 700; }
+  .b { font-weight: 700; } .s { font-size: 13px; } .dim { fill: #a7a294; }
+  .gold { fill: #e9c27a; } .good { fill: #7fd694; } .bad { fill: #ff8a7a; } .mod { fill: #9d9dff; }
+  .rare { fill: #ffff77; font-size: 18px; font-weight: 600; } .mono { font-family: ui-monospace, Consolas, Menlo, monospace; }
+  .line { stroke: #333945; stroke-width: 1; fill: none; }
 </style>
 <rect width="1000" height="300" rx="14" class="bg"/>
-<text x="44" y="104" class="name" text-anchor="start">poe2helper</text>
-<text x="46" y="144" class="tag" text-anchor="start">Find your next upgrade in</text>
-<text x="46" y="168" class="tag" text-anchor="start">Path of Exile 2, with real numbers.</text>
-<text x="46" y="214" class="chip" text-anchor="start">Build simulation  ·  Trade links</text>
-<text x="46" y="236" class="chip" text-anchor="start">Prices  ·  Currency Exchange</text>
-<text x="46" y="258" class="chip" text-anchor="start">Works with your AI agent</text>
-<rect x="440" y="34" width="524" height="232" rx="10" class="win"/>
-<text x="462" y="68" class="cmd" text-anchor="start" xml:space="preserve">$ ./tools/poe2 import examples/example-build.txt</text>
-<text x="462" y="93" class="out" text-anchor="start" xml:space="preserve">Build: Sorceress L60</text>
-<text x="462" y="118" class="warn" text-anchor="start" xml:space="preserve">  ! Cold res % below the usual 75% cap: 28</text>
-<text x="462" y="143" class="warn" text-anchor="start" xml:space="preserve">  ! Missing Int: 69/116</text>
-<text x="462" y="168" class="cmd" text-anchor="start" xml:space="preserve">$ ./tools/poe2 gem Spark Unleash</text>
-<text x="462" y="193" class="good" text-anchor="start" xml:space="preserve">Spark: Pierce I -&gt; Unleash        416  +13.0%</text>
-<text x="462" y="218" class="cmd" text-anchor="start" xml:space="preserve">$ ./tools/poe2 anoint</text>
-<text x="462" y="243" class="good" text-anchor="start" xml:space="preserve">  +43.7%  Electric Amplification</text>
+<g style="font-size:46px;font-weight:700"><text x="44" y="104" style="font-size:46px">poe2helper</text></g>
+<text x="46" y="144" class="" text-anchor="start">Find your next upgrade in</text>
+<text x="46" y="168" class="" text-anchor="start">Path of Exile 2, with real numbers.</text>
+<text x="46" y="214" class="gold b" text-anchor="start">Build simulation  ·  Trade links</text>
+<text x="46" y="236" class="gold b" text-anchor="start">Prices  ·  Currency Exchange</text>
+<text x="46" y="258" class="gold b" text-anchor="start">Works with your AI agent</text>
+<rect x="440" y="34" width="524" height="232" rx="8" class="panel"/>
+<text x="462" y="68" class="mono " xml:space="preserve" style="font-size:13.5px;white-space:pre">$ ./tools/poe2 import examples/example-build.txt</text>
+<text x="462" y="93" class="mono dim" xml:space="preserve" style="font-size:13.5px;white-space:pre">Build: Sorceress L60</text>
+<text x="462" y="118" class="mono gold" xml:space="preserve" style="font-size:13.5px;white-space:pre">  ! Cold res % below the usual 75% cap: 28</text>
+<text x="462" y="143" class="mono gold" xml:space="preserve" style="font-size:13.5px;white-space:pre">  ! Missing Int: 69/116</text>
+<text x="462" y="168" class="mono " xml:space="preserve" style="font-size:13.5px;white-space:pre">$ ./tools/poe2 gem Spark Unleash</text>
+<text x="462" y="193" class="mono good" xml:space="preserve" style="font-size:13.5px;white-space:pre">Spark: Pierce I -&gt; Unleash        416  +13.0%</text>
+<text x="462" y="218" class="mono " xml:space="preserve" style="font-size:13.5px;white-space:pre">$ ./tools/poe2 anoint</text>
+<text x="462" y="243" class="mono good" xml:space="preserve" style="font-size:13.5px;white-space:pre">  +43.7%  Electric Amplification</text>
 </svg>

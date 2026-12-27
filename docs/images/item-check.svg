@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 394" width="880" height="394" role="img" aria-label="Is this ring better than mine?. A copied ring gives 8.5% more damage and 52 Life. Fire Resistance falls from 57% to 22%, Cold rises from 28% to 56%, Lightning falls from 33% to 30%.">
+<title>Is this ring better than mine?</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #e9e4d8; }
+  .bg { fill: #14161b; } .panel { fill: #0b0d11; stroke: #333945; }
+  .h { font-size: 20px; font-weight: 700; } .big { font-size: 30px; font-weight: 700; }
+  .b { font-weight: 700; } .s { font-size: 13px; } .dim { fill: #a7a294; }
+  .gold { fill: #e9c27a; } .good { fill: #7fd694; } .bad { fill: #ff8a7a; } .mod { fill: #9d9dff; }
+  .rare { fill: #ffff77; font-size: 18px; font-weight: 600; } .mono { font-family: ui-monospace, Consolas, Menlo, monospace; }
+  .line { stroke: #333945; stroke-width: 1; fill: none; }
+</style>
+<rect width="880" height="394" rx="14" class="bg"/>
+<text x="32" y="44" class="h" text-anchor="start">Is this ring better than mine?</text>
+<text x="32" y="68" class="dim" text-anchor="start">Copy the item in the game with Ctrl+C, run one command, read the answer.</text>
+<rect x="32" y="92" width="280" height="278" rx="8" fill="#0b0d11" stroke="#8a7a3c"/>
+<text x="172" y="126" class="rare" text-anchor="middle">Example Knot</text>
+<text x="172" y="148" class="rare" text-anchor="middle">Sapphire Ring</text>
+<line x1="52" y1="164" x2="292" y2="164" stroke="#8a7a3c"/>
+<text x="172" y="188" class="s dim" text-anchor="middle">Requires: Level 45</text>
+<text x="172" y="214" class="mod" text-anchor="middle">+28% to Cold Resistance</text>
+<line x1="52" y1="228" x2="292" y2="228" stroke="#8a7a3c"/>
+<text x="172" y="252" class="mod" text-anchor="middle">+52 to maximum Life</text>
+<text x="172" y="277" class="mod" text-anchor="middle">+31 to Intelligence</text>
+<text x="172" y="302" class="mod" text-anchor="middle">+27% to Lightning Resistance</text>
+<text x="172" y="327" class="mod" text-anchor="middle">15% increased Cast Speed</text>
+<path d="M326 222 h22 m-8 -8 l8 8 l-8 8" fill="none" stroke="#e9c27a" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="364" y="92" width="484" height="278" rx="8" class="panel"/>
+<text x="388" y="126" class="gold b" text-anchor="start">Upgrade, but Fire Resistance needs a fix</text>
+<text x="388" y="170" class="big good" text-anchor="start">+8.5%</text>
+<text x="388" y="192" class="s dim" text-anchor="start">damage (368 → 399)</text>
+<text x="548" y="170" class="big good" text-anchor="start">+52</text>
+<text x="548" y="192" class="s dim" text-anchor="start">Life</text>
+<text x="668" y="170" class="big" text-anchor="start">−0.2%</text>
+<text x="668" y="192" class="s dim" text-anchor="start">effective HP</text>
+<line x1="388" y1="210" x2="824" y2="210" class="line"/>
+<text x="456" y="241" class="" text-anchor="end">Fire</text>
+<line x1="470" y1="236" x2="706" y2="236" stroke="#333945" stroke-width="6" stroke-linecap="round"/>
+<line x1="649.36" y1="236" x2="539.227" y2="236" stroke="#ff8a7a" stroke-width="6"/>
+<circle cx="649.4" cy="236.0" r="6" fill="#14161b" stroke="#a7a294" stroke-width="2"/>
+<circle cx="539.2" cy="236.0" r="7" fill="#ff8a7a"/>
+<text x="722" y="241" class="b bad" text-anchor="start">57% → 22%</text>
+<text x="456" y="271" class="" text-anchor="end">Cold</text>
+<line x1="470" y1="266" x2="706" y2="266" stroke="#333945" stroke-width="6" stroke-linecap="round"/>
+<line x1="558.107" y1="266" x2="646.213" y2="266" stroke="#7fd694" stroke-width="6"/>
+<circle cx="558.1" cy="266.0" r="6" fill="#14161b" stroke="#a7a294" stroke-width="2"/>
+<circle cx="646.2" cy="266.0" r="7" fill="#7fd694"/>
+<text x="722" y="271" class="b good" text-anchor="start">28% → 56%</text>
+<text x="456" y="301" class="" text-anchor="end">Lightning</text>
+<line x1="470" y1="296" x2="706" y2="296" stroke="#333945" stroke-width="6" stroke-linecap="round"/>
+<line x1="573.84" y1="296" x2="564.4" y2="296" stroke="#ff8a7a" stroke-width="6"/>
+<circle cx="573.8" cy="296.0" r="6" fill="#14161b" stroke="#a7a294" stroke-width="2"/>
+<circle cx="564.4" cy="296.0" r="7" fill="#ff8a7a"/>
+<text x="722" y="301" class="b bad" text-anchor="start">33% → 30%</text>
+<text x="470" y="322" class="s dim" text-anchor="middle">0%</text>
+<text x="706" y="322" class="s dim" text-anchor="middle">75% cap</text>
+<text x="388" y="352" class="good s" text-anchor="start">Intelligence: still 14 short. It was 47 short before.</text>
+</svg>
