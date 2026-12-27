@@ -1,0 +1,31 @@
+Example Coil
+Sapphire Ring
+Ring
+Item Level: 70
+Requires: Level 40
++30% to Cold Resistance
++45 to maximum Life
++35% to Fire Resistance
++30% to Lightning Resistance
+~b/o 5 chaos
+SellerOne listed 1 hour ago
+Example Whorl
+Topaz Ring
+Ring
+Item Level: 70
+Requires: Level 40
+15% increased Cast Speed
++40 to maximum Mana
++20% to Cold Resistance
+~b/o 12 chaos
+SellerTwo listed 2 hours ago
+Example Band
+Amethyst Ring
+Ring
+Item Level: 70
+Requires: Level 40
++17% to Chaos Resistance
++60 to maximum Energy Shield
++25% to Lightning Resistance
+~b/o 8 chaos
+SellerThree listed 3 hours ago

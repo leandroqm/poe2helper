@@ -1,0 +1,152 @@
+# Trading
+
+[Back to the README](../README.md) · Strategy and game rules: [Currency Exchange guide](../vault/Currency-Exchange-and-Trade.md)
+
+**On this page:** [Trade links](#trade-links) · [Stat names](#stat-names) · [Presets](#presets) · [The order book](#the-order-book) · [Does a flip pay?](#does-a-flip-pay) · [Gold](#gold-is-the-real-limit) · [A full example](#a-full-example)
+
+There are two markets, and they need different tools:
+
+| | Trade site | Currency Exchange |
+|---|---|---|
+| For | Gear, uniques, gems | Currency and other stackable items |
+| You pay | The price | The price plus a Gold fee |
+| Tool | `trade`, `list` | `prices`, `candidates`, `exchange`, `flip` |
+
+## Trade links
+
+Build a search from small pieces:
+
+```sh
+python tools/poe2.py trade --cat accessory.ring --stat life=50 --stat total_ele_res=80 --max 20 --currency chaos
+```
+
+| Piece | Meaning |
+|---|---|
+| `--cat accessory.ring` | Rings only |
+| `--stat life=50` | At least 50 maximum Life |
+| `--stat total_ele_res=80` | Fire, Cold and Lightning Resistance together at least 80 |
+| `--max 20 --currency chaos` | At most 20 Chaos |
+
+Add more when you need it:
+
+| You want | Add |
+|---|---|
+| At least one of several mods | `--any fire=30 --any cold=30 --any lightning=30` |
+| An item you can still anoint or craft | `--clean` (not corrupted) |
+| Alerts for new listings | `--live` |
+| A ready anoint | `--anoint "Name of the notable"` |
+| Energy shield armour | `--es 200` |
+| A gem | `--gem Spark --level 19 --sockets 4` |
+
+> [!NOTE]
+> A `--gem` search also asks for at least 20% quality. The defaults are level 21 and 5 sockets, so lower them for a cheaper gem.
+
+Useful categories: `accessory.ring`, `accessory.amulet`, `accessory.belt`, `armour.helmet`, `armour.chest`, `armour.gloves`, `armour.boots`, `weapon.wand`, `weapon.staff`, `weapon.bow`, `jewel`.
+
+### How to search well
+
+1. **Ask for two or three mods, not six.** Each filter hides good items.
+2. **Use totals.** `total_ele_res=80` finds every mix of resistances. Three single filters find almost nothing.
+3. **Start cheap.** Search at half your budget and go up until something good appears.
+4. **Test before you buy.** Copy the page and run `list --slot "Ring 1"`.
+
+## Stat names
+
+| Group | Names |
+|---|---|
+| Totals (pseudo) | `total_res` `total_ele_res` `total_life` `total_mana` `total_es` |
+| Defence | `life` `life_pct` `es` `es_pct` `armour` `armour_pct` `evasion` `evasion_pct` `mana` |
+| Resistance | `fire` `cold` `lightning` `chaos` `all_res` |
+| Skill levels | `spell_skills` `chaos_skills` `melee_skills` `projectile_skills` `minion_skills` |
+| Damage | `spell_dmg` `more_spell` `phys_pct` `ele_pct` `ele_attack_pct` `chaos_dmg` `decay` |
+| Speed and critical | `cast_speed` `attack_speed` `crit_chance` `crit_bonus` |
+| Other | `spirit` `ms` (movement speed) `rarity` `str` `dex` `int` |
+
+`_pct` means "increased %", the plain name means the flat value.
+
+## Presets
+
+Save a search you use often in `tools/config.json`:
+
+```json
+"trade_presets": {
+  "ring_res": {"cat": "accessory.ring", "stat": ["life=50", "total_ele_res=80"], "max": 20, "currency": "chaos"}
+}
+```
+
+```sh
+python tools/poe2.py trade ring_res
+python tools/poe2.py trade ring_res --live
+```
+
+## The order book
+
+In the Currency Exchange, hold `Alt` over the market ratio. You see two groups: people who want to buy and people who want to sell.
+
+<p align="center"><img src="images/order-book.svg" alt="Order book with buyers at 10, 9 and 8 Chaos and sellers at 13, 14 and 15" width="820"></p>
+
+**Buying now** means paying the seller's 13. **Flipping** means waiting on both sides: buy at 10, sell at 13. You earn the gap, the *spread*, for your patience.
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant Book as Order book
+    You->>Book: Buy order: 10 items at 10 Chaos
+    Note over Book: You wait. Someone sells to you
+    Book-->>You: 10 items (Gold fee)
+    You->>Book: Sell order: 10 items at 13 Chaos
+    Note over Book: You wait again
+    Book-->>You: 130 Chaos (Gold fee)
+    Note over You: 30 Chaos profit, minus Gold
+```
+
+## Does a flip pay?
+
+```mermaid
+flowchart TD
+    A["Read the book with Alt"] --> B{"Spread 15%<br/>or more?"}
+    B -->|"no"| X["Skip it"]
+    B -->|"yes"| C{"Real volume on<br/>both sides?"}
+    C -->|"no"| X
+    C -->|"yes"| D{"Price stable<br/>over 7 days?"}
+    D -->|"no"| Y["Small test only"]
+    D -->|"yes"| E["exchange BUY SELL"]
+    E --> F{"Good profit per<br/>1,000 Gold?"}
+    F -->|"no"| X
+    F -->|"yes"| G["Start with a few units,<br/>record with flip"]
+```
+
+Why 15%? Prices move while you wait, some orders never fill, and you pay Gold twice. A small spread disappears.
+
+## Gold is the real limit
+
+You earn Chaos, but you spend Gold on every trade. So compare **Chaos per 1,000 Gold**, not only profit:
+
+<p align="center"><img src="images/gold-efficiency.svg" alt="Chaos earned per 1,000 Gold at a 20 percent spread: 0.09 for a 2 Chaos item, 0.86 for a 100 Chaos item" width="820"></p>
+
+With the same 20% spread, a 100 Chaos item earns about nine times more per Gold than a 2 Chaos item. The other side: expensive items sell slower and tie up your money.
+
+> [!IMPORTANT]
+> The chart uses example fees. Read the real fee in the exchange window and pass it: `exchange 10 13 --gold-per-item 2500`.
+
+## A full example
+
+You have 200 Chaos and 100,000 Gold. The numbers are invented.
+
+1. `candidates --min 5 --max 30` shows an item near 14 Chaos with good volume.
+2. The in-game book says: best buyer 12.5, best seller 16.
+3. Check it:
+
+```text
+$ poe2.py exchange 12.5 16 --chaos 200 --gold 100000
+15 unit(s): pay 187.5c for 15, then sell them for 240c
+Profit +52.5c (+28%) | Gold 98,400 (6,560/unit) | 0.53c per 1k Gold
+! Fractional ratio: prefer whole numbers (1 : N).
+```
+
+4. The 28% is good, but two things are not. It uses almost all your Gold, and 12.5 is not a whole ratio, so only pairs can fill.
+5. Improve it: buy at 13 and sell at 16, 7 units first.
+6. Record it with totals: `flip buy 7 91 --item "Example Orb"`, later `flip sell 7 112 --item "Example Orb"`.
+
+> [!WARNING]
+> Never put all your currency in one item. One patch note or one large seller can halve a price while your order waits.

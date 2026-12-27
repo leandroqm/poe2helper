@@ -1,105 +1,142 @@
+<p align="center"><img src="docs/images/banner.svg" alt="poe2helper: find your next upgrade in Path of Exile 2, with real numbers" width="100%"></p>
+
+<p align="center">
+  <a href="docs/getting-started.md"><b>Get started</b></a> ·
+  <a href="docs/tutorial.md"><b>Tutorial</b></a> ·
+  <a href="docs/commands.md"><b>Commands</b></a> ·
+  <a href="docs/trading.md"><b>Trading</b></a> ·
+  <a href="docs/ai-agents.md"><b>AI agents</b></a> ·
+  <a href="vault/INDEX.md"><b>Game guides</b></a> ·
+  <a href="docs/troubleshooting.md"><b>Help</b></a>
+</p>
+
 # poe2helper
 
-Command line helper for Path of Exile 2 (game 1.0+), with rules for AI agents and a small set of game guides. It works for any class, build and league.
+**Which upgrade should I buy next?** poe2helper answers with numbers instead of guesses. It loads your Path of Exile 2 build, runs Path of Building 2 without a window, tests changes one by one and ranks them. It also builds trade links, checks prices and does the Currency Exchange math.
 
-## What it does
+It works for any class, build and league. Use it in a terminal, or open the folder in an AI agent and ask in your own language.
 
-- Imports a build from your Path of Building 2 login, a pobb.in link, a PoB code or XML.
-- Simulates passives, supports, item mods and anoints with PoB 2 running headless.
-- Writes notes for the in-game Build Planner.
-- Creates official trade search links, including Instant Buyout and Live Search.
-- Shows poe.ninja prices and calculates Currency Exchange trades.
-- Builds a local searchable game database.
-- Includes a [vault](vault/INDEX.md) of guides.
+## See it work
 
-## Requirements
+The repository includes an [example build](examples/README.md) with mistakes on purpose. The [tutorial](docs/tutorial.md) fixes it with the tool, step by step. The result:
 
-- Python 3.10 or newer.
-- LuaJIT and Path of Building 2: only for simulations (and for building the game database).
+<p align="center"><img src="docs/images/before-after.svg" alt="Example build after the tutorial: DPS up 127 percent, max cold hit up 70 percent, effective HP up 13 percent" width="820"></p>
 
-Decoding, trade links and price commands need Python only. Prices and the database download need an internet connection.
+How do you know where to start? You test one change at a time and compare:
 
-## Quick start
+<p align="center"><img src="docs/images/one-change.svg" alt="DPS gain of single changes: passives 54 percent, anoint 43.7, support 13, spell level 11.9, cast speed 5.6" width="820"></p>
 
-Linux and macOS:
+## Try it in two minutes
+
+You need [Python 3.10+](https://www.python.org/downloads/) and [Git](https://git-scm.com/downloads). These commands need nothing else, not even a build of your own:
 
 ```sh
 git clone https://github.com/leandroqm/poe2helper.git
 cd poe2helper
-python3 tools/poe2.py init
-python3 tools/poe2.py import https://pobb.in/EXAMPLE
-python3 tools/poe2.py status
+python tools/poe2.py import examples/example-build.txt
+python tools/poe2.py exchange 10 13 --qty 10
+python tools/poe2.py prices divine
 ```
 
-Windows (PowerShell):
+> [!NOTE]
+> On Linux and macOS the command is often `python3`. Shortcuts: `./tools/poe2` on Linux and macOS, `tools\poe2.cmd` on Windows.
 
-```powershell
-git clone https://github.com/leandroqm/poe2helper.git
-cd poe2helper
-python tools\poe2.py init
-python tools\poe2.py import https://pobb.in/EXAMPLE
-python tools\poe2.py status
+To load your own build, export it from Path of Building 2 to [pobb.in](https://pobb.in) and import the link:
+
+```sh
+python tools/poe2.py import https://pobb.in/YOUR-LINK
 ```
 
-Replace `EXAMPLE` with a real link. You can also use the wrappers: `./tools/poe2` (Linux, macOS) or `tools\poe2.cmd` (Windows).
+Simulations also need Path of Building 2 and LuaJIT. [Getting started](docs/getting-started.md) explains both for Windows, Linux and macOS.
 
-`init` asks a few questions and writes `tools/config.json` and `tools/dicas.json` (Build Planner notes). Git ignores both. Templates: `tools/config.example.json` and `tools/dicas.example.json`.
+## What do you want to do?
 
-## Commands
+| I want to... | Command | Needs PoB 2 and LuaJIT |
+|---|---|:---:|
+| Load a build from a link | `import https://pobb.in/...` | no* |
+| See weak points of my build | `status` | no* |
+| Find the best passives near me | `passives` | yes |
+| Test an exact passive swap | `simulate --remove ID --add ID` | yes |
+| Try another support gem | `gem "Spark" "Unleash"` | yes |
+| Know what an item mod is worth | `mod "+30% to Cold Resistance"` | yes |
+| Pick the best item from a trade search | `list --slot "Ring 1"` | yes |
+| Choose an anoint | `anoint` | yes |
+| See what changed between two builds | `compare old.xml new.xml` | no |
+| Learn from builds I copy | `spy` | no |
+| Get a trade search link | `trade --cat accessory.ring --stat life=50` | no |
+| Check prices | `prices divine` | no |
+| Find items to flip | `candidates` | no |
+| Check if a flip pays | `exchange 10 13 --qty 10` | no |
+| Track my flips | `flip buy 10 100` | no |
+| Look up a mod, skill or passive | `db`, then `search "lightning penetration"` | for `db` |
 
-Run `python tools/poe2.py <command> --help` for all options.
+\* Without PoB you see the numbers saved in the build. With PoB they are recalculated.
 
-| Command | Purpose | Example |
-|---|---|---|
-| `init` | Setup wizard | `init` |
-| `sync` | Download your character with your local PoB login | `sync` |
-| `import` | Load a build without a login | `import https://pobb.in/EXAMPLE` |
-| `status` | Stats and warnings of the loaded build | `status` |
-| `compare` | Difference between builds | `compare a.xml b.xml` |
-| `decode` | pobb.in link or code to XML | `decode https://pobb.in/EXAMPLE out.xml` |
-| `prices` | poe.ninja prices | `prices divine` |
-| `candidates` | Items that may be worth flipping | `candidates` |
-| `exchange` | Profit and Gold of a flip | `exchange 10 13 --qty 10` |
-| `flip` | Record buys and sales | `flip summary` |
-| `trade` | Trade search link | `trade --cat accessory.ring --stat chaos=20 --max 5 --currency divine` |
-| `passives` | Rank nearby passives | `passives` |
-| `simulate` | Test a passive swap by node ID | `simulate --remove 1111 --add 2222` |
-| `spy` | Compare with PoB codes you copy | `spy` |
-| `list` | Rank items from a copied trade page | `list --slot Amulet` |
-| `mod` | Value of an item mod | `mod "+50 to maximum Life"` |
-| `anoint` | Rank anoints | `anoint` |
-| `gem` | Test a support gem | `gem "Spark" "Arcane Tempo"` |
-| `db` | Download and index game data | `db` |
-| `search` | Search the local database | `search decay` |
+Put `python tools/poe2.py` before each command. The [command reference](docs/commands.md) shows the real output of every one and how to read it.
 
-Numbers and node IDs above are examples. Put `python tools/poe2.py` before each example.
+## How it fits together
 
-## Use with AI agents
+```mermaid
+flowchart LR
+    subgraph IN["Your build"]
+        A["pobb.in link"]
+        B["PoB code or XML"]
+        C["sync (optional login)"]
+    end
+    subgraph TOOL["poe2helper, on your computer"]
+        D["Current build"]
+        E["Path of Building 2<br/>without a window"]
+        F["Ranked results"]
+    end
+    subgraph OUT["What you get"]
+        G["Next upgrade"]
+        H["Trade link"]
+        I["Notes in the in-game<br/>Build Planner"]
+    end
+    A --> D
+    B --> D
+    C --> D
+    D --> E --> F
+    F --> G --> H
+    F --> I
+```
 
-Open the cloned folder in Antigravity, Codex or Cursor. The agent reads [AGENTS.md](AGENTS.md) and the skills:
+Everything runs on your computer. There is no account and no server of ours. More in [How it works](docs/how-it-works.md).
 
-- [PoB analyzer](.agents/skills/poe2-pob-analyzer/SKILL.md)
-- [Trade and Currency Exchange](.agents/skills/poe2-trade-and-alva/SKILL.md)
+## Five tips before you start
 
-If your agent does not load them by itself, ask it to read `AGENTS.md`. Then ask in your own language, for example "What is my cheapest upgrade?".
+1. **Fix the red flags first.** Missing attributes and low resistances cost more than any damage mod gives. `status` lists them.
+2. **Compare gain per point or per Chaos**, not the biggest number. A 5-point passive with +54% beats a 1-point passive with +5%, but only if you have 5 points.
+3. **Test on your own build.** The same mod can be worth 12% for one build and 0% for another.
+4. **Zero can mean "not simulated".** PoB does not know every effect. Read the [traps](docs/tutorial.md#traps-to-avoid).
+5. **Let an AI agent drive.** Ask "what is my cheapest upgrade?" and it runs the right commands. See [prompts that work](docs/ai-agents.md#prompts-that-work).
 
-## Privacy and security
+## Documentation
 
-- `import` needs no login.
-- `sync` is optional. It uses the login token that your own PoB stores, and may refresh it. Close PoB first. It talks to the official API in the same way as PoB, but it is not part of PoB and is not approved by Grinding Gear Games. If you are not sure, use `import`.
-- Your settings, builds, database and automatic notes are ignored by Git. Check `git status` before you publish a fork.
-- Never share `Settings.xml` or your tokens.
-- Commands that use the network contact services such as pobb.in, poe.ninja and the official Path of Exile site.
-- The tool does not automate gameplay or trading.
+| Page | What is inside |
+|---|---|
+| [Getting started](docs/getting-started.md) | Installation per system, first setup, checking that it works |
+| [Tutorial](docs/tutorial.md) | Improve the example build from 368 to 835 DPS |
+| [Command reference](docs/commands.md) | All 20 commands with real output |
+| [Trading](docs/trading.md) | Trade links, order books, flips and Gold |
+| [Configuration](docs/configuration.md) | Every setting, presets and Build Planner notes |
+| [AI agents](docs/ai-agents.md) | Setup and prompts that work |
+| [How it works](docs/how-it-works.md) | Design, privacy, passive point math |
+| [Troubleshooting](docs/troubleshooting.md) | Every common error, its cause and its fix |
+| [Game guides](vault/INDEX.md) | Mechanics, crafting, Atlas, bosses, league, glossary |
+
+## Privacy and safety
+
+- **Your data stays local.** Settings, builds and notes are ignored by Git, so they are not published by accident.
+- **No login needed.** `import` works with a link. `sync` is optional: it uses the login saved by your own PoB and talks to the official API in the same way as PoB. It is not part of PoB and is not approved by Grinding Gear Games. If you are not sure, use `import`.
+- **No automation.** It never clicks, types or trades for you.
 
 ## Limits
 
-- Unofficial fan project. Not affiliated with or endorsed by Grinding Gear Games.
-- Windows and macOS are not yet tested by the maintainer. Folder detection there is a best guess; you can type the folders in `init`.
-- Simulations need a PoB 2 folder that contains `HeadlessWrapper.lua`. Some installers may not include it. A copy of the PoB 2 source code does.
-- `db` downloads about 85 poe2db pages, slowly, to a local folder for your own use. It takes a few minutes.
-- PoB does not model every effect, and patches change the game. Verify important decisions in game.
+- Windows and macOS are not yet tested by the maintainer. Reports are welcome.
+- Simulations are as good as PoB. New or unusual effects may be missing.
+- poe.ninja prices are averages. The in-game exchange decides.
 
 ## License
 
-[Apache-2.0](LICENSE)
+[Apache-2.0](LICENSE). Unofficial fan project, not affiliated with or endorsed by Grinding Gear Games. Path of Building is a separate project of the [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2).

@@ -48,5 +48,7 @@ Use your own judgment for priorities, trade value and reading screenshots.
 - `.agents/skills/poe2-pob-analyzer/SKILL.md`: decode and audit builds.
 - `.agents/skills/poe2-trade-and-alva/SKILL.md`: trade links and Currency Exchange.
 - `vault/INDEX.md`: game guides (Markdown, works with Obsidian).
+- `docs/commands.md`: every command with real output and how to read it. `docs/troubleshooting.md`: errors and fixes.
+- `examples/`: an invented build. Use it to show how the tool works when the user has no build loaded. Importing it replaces the current build in the tool, so ask first if one is loaded.
 
 Put the user's own notes in `vault/My-*.md`. Git ignores these files. Do not add personal notes to the shared guides.

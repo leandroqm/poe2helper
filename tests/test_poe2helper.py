@@ -13,6 +13,7 @@ import io
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -419,6 +420,48 @@ def git_files(*options):
 
 
 @unittest.skipUnless(shutil.which("git") and (ROOT / ".git").exists(), "needs a git checkout")
+class Docs(unittest.TestCase):
+    """Keeps the documentation in step with the tool."""
+
+    FILES = [ROOT / "README.md", ROOT / "AGENTS.md", *sorted((ROOT / "docs").glob("*.md")),
+             *sorted((ROOT / "examples").glob("*.md")), *sorted((ROOT / "vault").rglob("[A-Z]*.md"))]
+    COMMAND = re.compile(r"^(?:\$ )?(?:python3? tools/)?poe2\.py (.+)$", re.M)
+
+    def test_commands_in_code_blocks_are_valid(self):
+        parser, count = poe2.build_parser(), 0
+        for path in self.FILES:
+            for block in re.findall(r"```\w*\n(.*?)```", path.read_text(encoding="utf-8"), re.S):
+                for line in self.COMMAND.findall(block):
+                    if "<" in line or line.startswith("--help"):
+                        continue
+                    with self.subTest(file=path.name, line=line), contextlib.redirect_stderr(io.StringIO()):
+                        try:
+                            parser.parse_args(shlex.split(line, comments=True))
+                        except SystemExit:
+                            self.fail("the tool does not accept this command")
+                    count += 1
+        self.assertGreater(count, 40)
+
+    def test_local_links_exist(self):
+        for path in self.FILES:
+            text = re.sub(r"```.*?```", "", path.read_text(encoding="utf-8"), flags=re.S)
+            for pair in re.findall(r"\]\(([^)\s]+)\)|(?:src|href)=\"([^\"]+)\"", text):
+                target = (pair[0] or pair[1]).split("#")[0]
+                if target and not target.startswith("http"):
+                    with self.subTest(file=path.name, target=target):
+                        self.assertTrue((path.parent / target).exists())
+
+    def test_every_command_is_documented(self):
+        text = (ROOT / "docs/commands.md").read_text(encoding="utf-8")
+        actions = [a for a in poe2.build_parser()._actions if a.dest == "command"]
+        for name in actions[0].choices:
+            self.assertIn(f"### {name}\n", text)
+
+    def test_example_build_loads(self):
+        build = poe2.Build(poe2.read_build(str(ROOT / "examples/example-build.txt")))
+        self.assertEqual((build.class_name, build.level, len(build.nodes)), ("Sorceress", 60, 83))
+
+
 class Privacy(unittest.TestCase):
     """Checks everything that is tracked, or would be added by `git add -A`."""
 
