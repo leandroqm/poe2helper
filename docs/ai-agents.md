@@ -21,8 +21,10 @@ sequenceDiagram
 
 ## Set it up
 
+You need an AI app that can read files and run commands on your computer, such as Antigravity, Codex or Cursor. A chat in the browser cannot run the tool, but you can paste a `status` result there and ask about it.
+
 1. Install poe2helper and load a build ([getting started](getting-started.md)).
-2. Open the **cloned folder** in Antigravity, Codex or Cursor.
+2. Open the `poe2helper` folder in the AI app.
 3. Ask: "Read AGENTS.md and tell me what you can do here."
 
 [AGENTS.md](../AGENTS.md) holds the rules. The [skills](../.agents/skills) hold the methods for builds and for trading. Most agents load them by themselves. If yours does not, step 3 does it.

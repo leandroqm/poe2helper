@@ -12,19 +12,12 @@ The Currency Exchange is a market for orbs and materials, run by an NPC (Ange in
 
 A **flip** buys an item with a waiting order and sells it with another. You earn the **spread** (the gap between the two prices) because you wait and others do not.
 
-```mermaid
-sequenceDiagram
-    participant You
-    participant Book as Exchange book
-    participant Others as Other players
-    You->>Book: Buy order, 1 item for 10 Chaos
-    Note over Book: Waits in the queue, you pay a Gold fee
-    Others->>Book: Sell to the best buy price
-    Book-->>You: Item
-    You->>Book: Sell order, 13 Chaos for 1 item
-    Others->>Book: Buy from the best sell price
-    Book-->>You: 13 Chaos
-```
+<p align="center"><img src="../docs/images/order-book.svg" alt="Example order book: buyers wait at 10, 9 and 8 Chaos, sellers at 13, 14 and 15 Chaos" width="820"></p>
+
+1. Place a buy order, for example 1 item for 10 Chaos. You pay a Gold fee and the order waits.
+2. Another player sells to you and you get the item.
+3. Place a sell order, for example 13 Chaos for 1 item.
+4. Another player buys and you get 13 Chaos.
 
 Waiting orders can take a long time, fill in part, or never fill.
 
@@ -43,18 +36,12 @@ A ratio `a : b` means you receive `a` for `b`. `1 : 10` with `I WANT` item means
 
 Why: a big spread that nobody trades is not a profit.
 
-```mermaid
-flowchart TD
-    A["Candidate item"] --> B{"Spread 15% or more?"}
-    B -->|"No"| X["Skip"]
-    B -->|"Yes"| C{"Real volume on both sides?"}
-    C -->|"No"| X
-    C -->|"Yes"| D{"Huge stock dumped below usual price?"}
-    D -->|"Yes"| E["Wait until buyers are confirmed"]
-    D -->|"No"| F{"Profit still good after Gold?"}
-    F -->|"No"| X
-    F -->|"Yes"| G["Test with a small order"]
-```
+1. Is the spread 15% or more?
+2. Is there real volume on both sides?
+3. Is the price normal? If someone dumps a huge stock below the usual price, wait until you see buyers.
+4. Is the profit still good after Gold?
+
+Four times yes: test with a small order. Otherwise skip the item.
 
 | Signal | Meaning |
 |---|---|
@@ -86,6 +73,8 @@ Typical fees seen in a December 2026 snapshot (verify in game):
 - Fewer, more valuable items per trade give more profit per Gold.
 - Receive a high value currency instead of many cheap orbs when you can.
 - Count both fees: the buy and the sale.
+
+<p align="center"><img src="../docs/images/gold-efficiency.svg" alt="With the same 20 percent spread, more expensive items earn more Chaos per 1,000 Gold" width="820"></p>
 
 ## Worked examples
 

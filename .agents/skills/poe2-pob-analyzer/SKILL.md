@@ -29,10 +29,10 @@ In the XML, read:
 
 ## 2. Check campaign passive points (game 1.0)
 
-Recent PoB 2 versions add pseudo-nodes for permanent campaign rewards to `Spec.nodes`. They change stats but are not clickable passives. Count only node IDs that exist in `tree.lua`.
+Recent PoB 2 versions add pseudo-nodes for permanent campaign rewards to `Spec.nodes`. They change stats but are not clickable passives. `tree.lua` also has quest reward nodes, marked `isQuestReward`, which use no passive points. Count only node IDs that exist in `tree.lua` and are not quest rewards.
 
 ```
-main     = allocated nodes in tree.lua - weapon set 1 - weapon set 2 - ascendancy - class start
+main     = allocated nodes in tree.lua - weapon set 1 - weapon set 2 - ascendancy - class start - quest rewards
 spent    = len(main) + max(len(weapon set 1), len(weapon set 2))
 campaign = spent - (level - 1)
 ```

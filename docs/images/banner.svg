@@ -17,12 +17,12 @@
 <text x="46" y="236" class="chip" text-anchor="start">Prices  ·  Currency Exchange</text>
 <text x="46" y="258" class="chip" text-anchor="start">Works with your AI agent</text>
 <rect x="440" y="34" width="524" height="232" rx="10" class="win"/>
-<text x="462" y="68" class="cmd" text-anchor="start" xml:space="preserve">$ poe2 import examples/example-build.txt</text>
+<text x="462" y="68" class="cmd" text-anchor="start" xml:space="preserve">$ ./tools/poe2 import examples/example-build.txt</text>
 <text x="462" y="93" class="out" text-anchor="start" xml:space="preserve">Build: Sorceress L60</text>
 <text x="462" y="118" class="warn" text-anchor="start" xml:space="preserve">  ! Cold res % below the usual 75% cap: 28</text>
 <text x="462" y="143" class="warn" text-anchor="start" xml:space="preserve">  ! Missing Int: 69/116</text>
-<text x="462" y="168" class="cmd" text-anchor="start" xml:space="preserve">$ poe2 gem Spark Unleash</text>
+<text x="462" y="168" class="cmd" text-anchor="start" xml:space="preserve">$ ./tools/poe2 gem Spark Unleash</text>
 <text x="462" y="193" class="good" text-anchor="start" xml:space="preserve">Spark: Pierce I -&gt; Unleash        416  +13.0%</text>
-<text x="462" y="218" class="cmd" text-anchor="start" xml:space="preserve">$ poe2 anoint</text>
+<text x="462" y="218" class="cmd" text-anchor="start" xml:space="preserve">$ ./tools/poe2 anoint</text>
 <text x="462" y="243" class="good" text-anchor="start" xml:space="preserve">  +43.7%  Electric Amplification</text>
 </svg>

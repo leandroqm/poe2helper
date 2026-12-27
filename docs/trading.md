@@ -33,8 +33,10 @@ Add more when you need it:
 |---|---|
 | At least one of several mods | `--any fire=30 --any cold=30 --any lightning=30` |
 | An item you can still anoint or craft | `--clean` (not corrupted) |
-| Alerts for new listings | `--live` |
-| A ready anoint | `--anoint "Name of the notable"` |
+| The link opened in your browser | `--open` |
+| New listings as they appear | `--live` |
+| A ready anoint (needs PoB) | `--anoint "Name of the notable"` |
+| One base or rarity | `--base "Twisted Amulet" --rarity rare` |
 | Energy shield armour | `--es 200` |
 | A gem | `--gem Spark --level 19 --sockets 4` |
 
@@ -54,15 +56,17 @@ Useful categories: `accessory.ring`, `accessory.amulet`, `accessory.belt`, `armo
 
 | Group | Names |
 |---|---|
-| Totals (pseudo) | `total_res` `total_ele_res` `total_life` `total_mana` `total_es` |
+| Totals: all mods of the item added up | `total_res` `total_ele_res` `total_life` `total_mana` `total_es` |
 | Defence | `life` `life_pct` `es` `es_pct` `armour` `armour_pct` `evasion` `evasion_pct` `mana` |
 | Resistance | `fire` `cold` `lightning` `chaos` `all_res` |
 | Skill levels | `spell_skills` `chaos_skills` `melee_skills` `projectile_skills` `minion_skills` |
-| Damage | `spell_dmg` `more_spell` `phys_pct` `ele_pct` `ele_attack_pct` `chaos_dmg` `decay` |
+| Damage | `spell_dmg` (increased) `more_spell` (more) `phys_pct` `ele_pct` `ele_attack_pct` `chaos_dmg` `decay` |
 | Speed and critical | `cast_speed` `attack_speed` `crit_chance` `crit_bonus` |
 | Other | `spirit` `ms` (movement speed) `rarity` `str` `dex` `int` |
 
 `_pct` means "increased %", the plain name means the flat value.
+
+Without a number, any value matches: `--stat spirit`. If a stat has no short name, use its official ID: `--stat explicit.stat_124131830=2`.
 
 ## Presets
 
@@ -79,6 +83,8 @@ python tools/poe2.py trade ring_res
 python tools/poe2.py trade ring_res --live
 ```
 
+If you add `--stat` or `--any` to a preset, your list *replaces* the one in the preset.
+
 ## The order book
 
 In the Currency Exchange, hold `Alt` over the market ratio. You see two groups: people who want to buy and people who want to sell.
@@ -87,34 +93,20 @@ In the Currency Exchange, hold `Alt` over the market ratio. You see two groups: 
 
 **Buying now** means paying the seller's 13. **Flipping** means waiting on both sides: buy at 10, sell at 13. You earn the gap, the *spread*, for your patience.
 
-```mermaid
-sequenceDiagram
-    actor You
-    participant Book as Order book
-    You->>Book: Buy order: 10 items at 10 Chaos
-    Note over Book: You wait. Someone sells to you
-    Book-->>You: 10 items (Gold fee)
-    You->>Book: Sell order: 10 items at 13 Chaos
-    Note over Book: You wait again
-    Book-->>You: 130 Chaos (Gold fee)
-    Note over You: 30 Chaos profit, minus Gold
-```
+How orders fill, what a ratio means and what "walls" tell you: see the [Currency Exchange guide](../vault/Currency-Exchange-and-Trade.md).
 
 ## Does a flip pay?
 
-```mermaid
-flowchart TD
-    A["Read the book with Alt"] --> B{"Spread 15%<br/>or more?"}
-    B -->|"no"| X["Skip it"]
-    B -->|"yes"| C{"Real volume on<br/>both sides?"}
-    C -->|"no"| X
-    C -->|"yes"| D{"Price stable<br/>over 7 days?"}
-    D -->|"no"| Y["Small test only"]
-    D -->|"yes"| E["exchange BUY SELL"]
-    E --> F{"Good profit per<br/>1,000 Gold?"}
-    F -->|"no"| X
-    F -->|"yes"| G["Start with a few units,<br/>record with flip"]
-```
+Check these in order. One "no" is enough to skip it.
+
+| Check | Where you see it |
+|---|---|
+| The spread is 15% or more | In-game order book |
+| Many units wait on **both** sides | In-game order book |
+| The price is stable over 7 days | `prices` |
+| The profit per 1,000 Gold is good | `exchange BUY SELL` |
+
+Then start with a few units and record them with `flip`.
 
 Why 15%? Prices move while you wait, some orders never fill, and you pay Gold twice. A small spread disappears.
 
@@ -138,7 +130,7 @@ You have 200 Chaos and 100,000 Gold. The numbers are invented.
 3. Check it:
 
 ```text
-$ poe2.py exchange 12.5 16 --chaos 200 --gold 100000
+$ python tools/poe2.py exchange 12.5 16 --chaos 200 --gold 100000
 15 unit(s): pay 187.5c for 15, then sell them for 240c
 Profit +52.5c (+28%) | Gold 98,400 (6,560/unit) | 0.53c per 1k Gold
 ! Fractional ratio: prefer whole numbers (1 : N).

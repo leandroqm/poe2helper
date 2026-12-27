@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 264" width="820" height="264" role="img" aria-label="The last points of resistance are worth the most. 0% resistance: 100; 25% resistance: 75; 50% resistance: 50; 75% resistance (usual cap): 25">
+<title>The last points of resistance are worth the most</title>
+<desc>0% resistance: 100; 25% resistance: 75; 50% resistance: 50; 75% resistance (usual cap): 25</desc>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .card { fill: #ffffff; stroke: #e3e3e3; }
+  .title { fill: #191919; font-size: 17px; font-weight: 600; }
+  .label, .value { fill: #191919; font-size: 13px; }
+  .value { font-weight: 600; }
+  .note { fill: #666666; font-size: 12px; }
+  .bar { fill: #257de0; }
+  .bar2 { fill: #f47230; }
+  .axis { stroke: #cfcfcf; stroke-width: 1; }
+  @media (prefers-color-scheme: dark) {
+    .card { fill: #191919; stroke: #3a3a3a; }
+    .title, .label, .value { fill: #efefef; }
+    .note { fill: #a5a5a5; }
+    .bar { fill: #338ced; }
+    .bar2 { fill: #e76624; }
+    .axis { stroke: #4a4a4a; }
+  }
+</style>
+<rect x="0.5" y="0.5" width="819" height="263" rx="10" class="card"/>
+<text x="24" y="34" class="title" text-anchor="start">The last points of resistance are worth the most</text>
+<text x="24" y="56" class="note" text-anchor="start">Damage you take from an elemental hit of 100.</text>
+<text x="208" y="97" class="label" text-anchor="end">0% resistance</text>
+<path class="bar" d="M220 84 h486.0 q4 0 4 4 v8 q0 4 -4 4 h-486.0 z"/>
+<text x="718.0" y="97" class="value" text-anchor="start">100</text>
+<text x="208" y="131" class="label" text-anchor="end">25% resistance</text>
+<path class="bar" d="M220 118 h363.5 q4 0 4 4 v8 q0 4 -4 4 h-363.5 z"/>
+<text x="595.5" y="131" class="value" text-anchor="start">75</text>
+<text x="208" y="165" class="label" text-anchor="end">50% resistance</text>
+<path class="bar" d="M220 152 h241.0 q4 0 4 4 v8 q0 4 -4 4 h-241.0 z"/>
+<text x="473.0" y="165" class="value" text-anchor="start">50</text>
+<text x="208" y="199" class="label" text-anchor="end">75% resistance (usual cap)</text>
+<path class="bar" d="M220 186 h118.5 q4 0 4 4 v8 q0 4 -4 4 h-118.5 z"/>
+<text x="350.5" y="199" class="value" text-anchor="start">25</text>
+<line class="axis" x1="220" y1="76" x2="220" y2="212"/>
+<text x="24" y="246" class="note" text-anchor="start">From 0% to 25% you take a quarter less. From 50% to 75% you take half as much.</text>
+</svg>

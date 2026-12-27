@@ -10,17 +10,6 @@ Back to the [index](INDEX.md). Methods, not promises: expect to lose on some att
 
 Why: crafting is gambling with known odds at best. The profit comes from the average over many tries, so you must survive the bad ones.
 
-```mermaid
-flowchart TD
-    A["Idea"] --> B["Price the finished item on the trade site"]
-    B --> C["Add up all materials for one attempt"]
-    C --> D{"Average result above cost?"}
-    D -->|"No"| X["Do not craft, buy or skip"]
-    D -->|"Yes"| E{"Can you pay 5 or more failures?"}
-    E -->|"No"| F["Pick a cheaper method"]
-    E -->|"Yes"| G["Craft a few, record results"]
-```
-
 Rules:
 
 1. Price the finished item before you buy the base.
@@ -49,21 +38,18 @@ Jewel costs 10 Exalted, orb 1 Exalted, so 11 per attempt. Good result (30%) sell
 - Expected sale: 0.30 x 60 + 0.70 x 7 = 18 + 4.9 = 22.9.
 - Expected profit: 22.9 - 11 = +11.9 Exalted per attempt.
 - Break-even success rate: (11 - 7) / (60 - 7) = 7.5%.
-- Still, five failures in a row happen with 0.7^5 = 17% chance. Keep money for them.
+- Still, five failures in a row happen with about 17% chance (0.7 multiplied 5 times). Keep money for them.
 
 ## 2. Essences on high item level bases
 
 An **Essence** guarantees a chosen mod, so you remove part of the luck.
 
-```mermaid
-flowchart LR
-    A["Base, item level 81 or 82, one strong mod"] --> B["Greater Essence adds a guaranteed mod"]
-    B --> C["Exalted Orbs or desecration on open slots"]
-    C --> D["Quality and a useful rune"]
-    D --> E["List as Instant Buyout"]
-```
+1. Buy a **magic** base, item level 81 or 82, with one strong mod. Lesser, normal and Greater Essences work on magic items.
+2. Use a Greater Essence. The item becomes rare with a guaranteed mod.
+3. Fill open slots with Exalted Orbs or [desecration](reference/Crafting-Reference.md#desecration).
+4. Add quality and a useful rune, then list as Instant Buyout.
 
-Use Sinistral or Dextral Omens (prefix or suffix only) only on items already worth it.
+Use Sinistral (prefix) or Dextral (suffix) Omens only on items already worth their price.
 
 ## 3. League Forgemarks at the Reforging Bench
 
@@ -91,21 +77,21 @@ Idea: +3 to level of all Spell Skills is a caster **suffix**. Essence of the Bre
 
 The arithmetic: 3 x 1.33 = 3.99 shows as +3 (assuming the game rounds down). 3 x 1.34 = 4.02 shows as +4. So you need at least 34%. The item stays uncorrupted and can be anointed.
 
-```mermaid
-flowchart TD
-    A["Amulet, item level 79 or higher"] --> B["Get +3 Spell Skills and Spirit on it, one of them fractured"]
-    B --> C{"Which one is fractured?"}
-    C -->|"Spell Skills"| D["Dextral Crystallisation, needs a free prefix slot"]
-    C -->|"Spirit"| E["Sinistral Crystallisation, needs a disposable prefix"]
-    D --> F["Essence of the Breach"]
-    E --> F
-    F --> G["Sibilant Catalysts to 34% or more"]
-    G --> H["Fill other slots, sell uncorrupted"]
-```
+1. Get an amulet of item level 75 or higher (the minimum for +3 Spell Skills; other mods may need more).
+2. Get +3 Spell Skills (suffix) and Spirit (prefix) on it, with one of them fractured.
+3. Use a Crystallisation Omen and then Essence of the Breach:
 
-Why the Omens: the Essence removes one mod before adding its own. A **Crystallisation Omen** limits that removal to prefixes or suffixes, so it cannot hit your unprotected key mod. Sinistral means prefix, Dextral means suffix.
+| Fractured mod | Omen | The item also needs |
+|---|---|---|
+| +3 Spell Skills (suffix) | Dextral Crystallisation (removes a suffix) | A disposable suffix to remove and a free prefix slot |
+| Spirit (prefix) | Sinistral Crystallisation (removes a prefix) | A disposable prefix to remove |
 
-The safest start is an amulet bought with +3 Spell Skills or high Spirit already fractured. Do not add another catalyst type later: it replaces the quality and you lose the +4.
+4. Add Sibilant Catalysts to 34% quality or more.
+5. Fill the other slots and sell it uncorrupted.
+
+Why the Omens: the Essence removes one mod before adding its own. A **Crystallisation Omen** limits that removal to prefixes or suffixes, so it cannot hit your unprotected key mod. Sinistral means prefix, Dextral means suffix. Activate the Omen (right click it in your inventory) before you use the Essence.
+
+Buying an amulet with +3 Spell Skills or high Spirit already fractured removes one gamble. It is not confirmed that Essence of the Breach, whose own mod is also fractured, can be applied to such an item. Check this in game before you pay for the base. Do not add another catalyst type later: it replaces the quality and you lose the +4.
 
 ### Worked example: when not to craft
 
@@ -113,7 +99,7 @@ One attempt costs 20 Divine. Success (25%) sells for 60. Failure sells for 5.
 
 - Expected sale: 0.25 x 60 + 0.75 x 5 = 15 + 3.75 = 18.75.
 - Expected profit: 18.75 - 20 = -1.25 Divine. On average you lose.
-- Chance of no success in 3 attempts: 0.75^3 = 42%.
+- Chance of no success in 3 attempts: about 42% (0.75 x 0.75 x 0.75).
 
 Break-even here needs (20 - 5) / (60 - 5) = 27% success.
 

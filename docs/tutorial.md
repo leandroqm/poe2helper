@@ -4,17 +4,9 @@
 
 You will improve an invented build: a level 60 Sorceress with Spark, with mistakes on purpose. Every output below is real, from PoB 0.27 with the 1.0 tree. A newer PoB can give slightly different numbers.
 
-The method is the same for any build:
+The method is the same for any build: read the alerts, test options, pick the best gain for the cost, change it in the game, import again.
 
-```mermaid
-flowchart LR
-    A["1. Read<br/>status"] --> B["2. Fix<br/>red flags"]
-    B --> C["3. Test passives,<br/>gems, anoint, items"]
-    C --> D["4. Pick the best<br/>gain for the cost"]
-    D --> E["5. Change it<br/>in the game"]
-    E --> F["6. Import again<br/>and compare"]
-    F --> A
-```
+Spaces in the outputs are trimmed to fit the page.
 
 ## Step 1: read the build
 
@@ -49,15 +41,17 @@ Alerts:
 `mod` shows what an extra mod does to *this* build:
 
 ```sh
-python tools/poe2.py mod "+50 to maximum Life" "+1 to Level of all Spell Skills" "10% increased Cast Speed" "+30% to Cold Resistance"
+python tools/poe2.py mod "+50 to maximum Life" "+30% to Cold Resistance"
+python tools/poe2.py mod "+1 to Level of all Spell Skills" "10% increased Cast Speed"
 ```
 
 ```text
-Mod                                                            DPS     EHP      ES    Phys  Regen
-+50 to maximum Life                                          +0.0%   +2.7%   +0.0%   +2.2%     +0
-+1 to Level of all Spell Skills                             +11.9%   +0.0%   +0.0%   +0.0%     +0
-10% increased Cast Speed                                     +5.6%   +0.0%   +0.0%   +0.0%     +0
-+30% to Cold Resistance                                      +0.0%  +10.0%   +0.0%   +0.0%     +0
+Mod                                   DPS     EHP     ES    Phys  Regen
++50 to maximum Life                 +0.0%   +2.7%  +0.0%   +2.2%     +0
++30% to Cold Resistance             +0.0%  +10.0%  +0.0%   +0.0%     +0
+
++1 to Level of all Spell Skills    +11.9%   +0.0%  +0.0%   +0.0%     +0
+10% increased Cast Speed            +5.6%   +0.0%  +0.0%   +0.0%     +0
 ```
 
 **What we learn:** 30% Cold Resistance gives almost four times the survival of 50 Life. For damage, one spell level equals about two cast speed mods.
@@ -71,16 +65,24 @@ python tools/poe2.py list examples/trade-page-example.txt --slot "Ring 1"
 ```
 
 ```text
-Item                        Price             DPS             EHP     ES Mana/s Spirit  Fire/Cold/Ltng/Chaos
-Example Whorl            12 chaos      399  +8.5%    2,155 -12.0%   1191    -41     30  22/48/3/0  SellerTwo
-Example Coil              5 chaos      368  +0.0%    2,757 +12.6%   1191    -38     30  57/58/33/0  SellerOne
-Example Band              8 chaos      368  +0.0%    2,574  +5.2%   1418    -38     30  22/28/28/17  SellerThree
+Item            Price      DPS          EHP    ES Mana/s Fire/Cold/Ltng/Chaos
+Example Whorl  12 chaos  399 +8.5%  2,155 -12.0%  1191  -41  22/48/3/0
+Example Coil    5 chaos  368 +0.0%  2,757 +12.6%  1191  -38  57/58/33/0
+Example Band    8 chaos  368 +0.0%  2,574  +5.2%  1418  -38  22/28/28/17
 ```
 
 The table is sorted by DPS, but the top ring is a trap: +8.5% damage for -12% survival, and Lightning Resistance falls to 3%. **Example Coil** is the cheapest *and* the safest. We take it.
 
 > [!TIP]
 > Read the last columns every time. A ring that costs you 30% resistance has to be paid for on another slot.
+
+**And the missing Intelligence?** Same method, other slot. The build has 69 and needs 116, so it must find 47. Search for gloves:
+
+```sh
+python tools/poe2.py trade --cat armour.gloves --stat int=47 --max 10 --currency chaos
+```
+
+We take a pair with +50 Intelligence. The tool shows almost no gain for it (`mod "+50 to Intelligence"` gives only +11 mana regeneration), because PoB still counts gems that would not work in the game. That is why you read the alerts first.
 
 ## Step 4: test a support gem
 
@@ -89,17 +91,19 @@ python tools/poe2.py gem "Spark" "Unleash"
 ```
 
 ```text
-Swap                                                                 DPS       EHP   Mana/s
-current                                                              368   +0.0% EHP +0.0%  cost 86/s
-Spark: Controlled Destruction -> Unleash                             359   -2.4% EHP +0.0%  cost 126/s
-Spark: Rapid Casting I -> Unleash                                    384   +4.3% EHP +0.0%  cost 116/s
-Spark: Pierce I -> Unleash                                           416  +13.0% EHP +0.0%  cost 126/s
+Swap                                       DPS            EHP   Mana/s
+current                                    368   +0.0%  +0.0%  cost 86/s
+Spark: Controlled Destruction -> Unleash   359   -2.4%  +0.0%  cost 126/s
+Spark: Rapid Casting I -> Unleash          384   +4.3%  +0.0%  cost 116/s
+Spark: Pierce I -> Unleash                 416  +13.0%  +0.0%  cost 126/s
 ```
 
 The same gem gives -2.4% or +13%, depending on what it replaces. Replace **Pierce I**. The price is mana: 126 per second instead of 86.
 
 > [!WARNING]
-> Pierce helps against packs, but PoB measures one target. Decide with the number *and* with how the skill plays.
+> Check two things before you swap:
+> 1. **Mana.** The skill costs 126 per second and this build regenerates 48. In a long fight you need a mana flask or more regeneration.
+> 2. **Feel.** Pierce helps against packs, but PoB measures one target. Try it in a map.
 
 ## Step 5: spend passive points better
 
@@ -109,12 +113,13 @@ python tools/poe2.py passives -n 5
 
 ```text
 GAIN DPS (per point):
-  5pt  DPS  +54.0%  EHP  +0.0%  ES  +0.0%  phys  +0.0%  Breath of Lightning [61338]
-  3pt  DPS  +18.0%  EHP  +2.8%  ES  +0.0%  phys  +0.0%  Elemental Force [3823] | fire% +3, cold% +3, light% +3
+  5pt  DPS  +54.0%  EHP  +0.0%  Breath of Lightning [61338]
+  3pt  DPS  +18.0%  EHP  +2.8%  Elemental Force [3823]
   ...
 SMALLEST LOSS WHEN REMOVED (with everything that depends on it):
-  4pt  DPS   +0.0%  EHP  +0.0%  ES  +0.0%  phys  +0.0%  Evasion and Energy Shield Delay [5188] :: ...
-  1pt  DPS   +0.0%  EHP  +0.0%  ES  +0.0%  phys  +0.0%  Efficient Killing [94] | regen -3 :: ...
+  4pt  DPS   +0.0%  EHP  +0.0%  Evasion and Energy Shield Delay [5188]
+  1pt  DPS   +0.0%  EHP  +0.0%  Efficient Killing [94] | regen -3
+  ...
 ```
 
 Two lists, one idea: **take points from the second list and spend them on the first.** Five points in Breath of Lightning give +54%. Five points that do almost nothing for these numbers pay for it.
@@ -136,13 +141,28 @@ python tools/poe2.py simulate --remove 5188 32664 32681 38668 94 --add 57710 445
 
 `point balance +0` means the swap costs no extra point.
 
-**Where do the other IDs come from?** Put the target in `goals` and the tool finds the path, or let it tell you what breaks. If you remove only 5188, it warns:
+**Where do the other IDs come from?**
+
+*To remove:* start with one node. The tool names what would lose its connection, and those go too:
 
 ```text
-! Would be disconnected: Chakra of Breathing [32664], Evasion and Energy Shield Delay [32681], Evasion [38668]
+$ python tools/poe2.py simulate --remove 5188
+! Would be disconnected: Chakra of Breathing [32664], Evasion and Energy
+  Shield Delay [32681], Evasion [38668]
 ```
 
-Those three have to go too. [Configuration](configuration.md#build-planner-notes) explains `goals`.
+*To add:* write the target in `goals` in `tools/dicas.json` ([how](configuration.md#build-planner-notes)) and run `sync --offline`. It never uses your login. It prints the path with the IDs:
+
+```text
+Next passives:
+  1/5 Attribute [57710]: +5 to any Attribute
+  2/5 Attribute [4456]: +5 to any Attribute
+  3/5 Lightning Penetration [4776]: Damage Penetrates 6% Lightning Resistance
+  4/5 Lightning Penetration [14363]: Damage Penetrates 6% Lightning Resistance
+  5/5 Breath of Lightning [61338]: Damage Penetrates 15% Lightning Resistance
+```
+
+An AI agent can do both steps for you.
 
 ## Step 6: choose an anoint
 
@@ -154,9 +174,9 @@ python tools/poe2.py anoint -n 3
 946 notables tested
 
 DPS:
-   +43.7%  (DPS +43.7 EHP +0.0 ES +0.0)  Electric Amplification [Isolation+Fear+Disgust] :: Gain 6% of Elemental Damage as Extra Lightning Damage; Damage Penetrates 18% Lightning Resistance
-   +36.0%  (DPS +36.0 EHP +0.0 ES +0.0)  Exposed to the Storm [Envy+Isolation+Despair] :: ...
-   +30.0%  (DPS +30.0 EHP +0.0 ES +0.0)  Dimensional Weakspot [Greed+Suffering+Isolation] :: ...
+   +43.7%  Electric Amplification [Isolation+Fear+Disgust]
+   +36.0%  Exposed to the Storm [Envy+Isolation+Despair]
+   +30.0%  Dimensional Weakspot [Greed+Suffering+Isolation]
 ```
 
 The words in brackets are the three emotions to use. Check their price before you decide. The second choice may cost a tenth for most of the gain.
@@ -182,7 +202,7 @@ Changes since last time:
     Combined DPS: 368 -> 835
 ```
 
-The improved build also has gloves with +50 Intelligence, so the attribute alert is gone.
+The gloves with +50 Intelligence are there too, so that alert is gone.
 
 <p align="center"><img src="images/before-after.svg" alt="Change after the tutorial" width="820"></p>
 
@@ -209,3 +229,10 @@ More detail: [Leveling up your build](../vault/Leveling-Up-Your-Build.md).
 - **DPS depends on the PoB settings.** Enemy type, charges and shocks change the result. Compare numbers only with the same settings.
 - **Items that swap mods can hide a problem.** Look at resistances, Spirit and attributes, not only DPS.
 - **Do not copy numbers from this page.** +54% is true for this example only.
+
+## Now your own build
+
+1. Export it to pobb.in ([how](getting-started.md#load-your-build)) and run `import` with the link.
+2. Read the alerts. Fix attributes and resistances first.
+3. Run `passives`, `gem` and `anoint`. Write down the best gain for the cost.
+4. Change one thing in the game, import again and compare.

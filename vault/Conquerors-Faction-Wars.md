@@ -4,22 +4,13 @@ What you get: how to fight army battles cheaply, use Commanders and reach Sevira
 
 Back to the [index](INDEX.md). Much of this comes from community guides and short tests. Treat it as advice and verify in game. Basics are in the [league reference](reference/Conquerors-League.md).
 
+Words used below: **Supplies** pay for stronghold buildings, such as the Cathedral and the Draiocht Grove of the Ezomyte. **Spoils of War** hold the items your Commanders bring back. **Signets** are the three keys to the final boss.
+
 **On this page:** [A battle](#how-a-battle-goes) | [Lean army](#keep-the-army-lean) | [Formation](#formation-corner-box) | [Ezomyte example](#ezomyte-example) | [Commanders](#commanders) | [Sevira](#sevira) | [Checklist](#checklist)
 
 ## How a battle goes
 
 You recruit troops with Gold, place them on a grid and kill the enemy commander. Troops you lose cost Gold to replace, so winning with few losses is the real goal.
-
-```mermaid
-flowchart TD
-    A["Recruit troops with Gold"] --> B["Place them on the grid"]
-    B --> C["Fight, you help from outside the block"]
-    C --> D{"Army dying?"}
-    D -->|"Yes"| E["Reattempt, change the formation"]
-    E --> B
-    D -->|"No"| F["Kill the enemy commander"]
-    F --> G["Collect rewards, check losses"]
-```
 
 If your army dies, use the reattempt button (added in 1.0.1). It returns you to the start of the battle with all your troops.
 
@@ -37,13 +28,7 @@ Why a corner: two sides of your block have no enemies, so fewer troops take hits
 
 **Adjacent** means front, back, left and right. Diagonals do not count (community source).
 
-```mermaid
-flowchart LR
-    Enemy["Enemy army"] --> Front["Outer layer: tough melee troops"]
-    Front --> Support["Next to them: buff troops and healers"]
-    Support --> Core["Inside the corner: casters and archers"]
-    You["Your character"] -.->|"kills dangerous units"| Enemy
-```
+<p align="center"><img src="../docs/images/corner-box.svg" alt="Corner formation with archers in the corner, healers and buff troops beside them and melee troops outside; effects reach the four sides, not diagonals" width="820"></p>
 
 - Do not spread troops in a thin line.
 - Put troops with ranged damage reduction outside, when you have them.
@@ -87,17 +72,6 @@ Over 10 battles, B saves 13,000 Gold.
 
 Up to three **Commanders** clear Atlas maps for you in real time, reportedly also while you are offline.
 
-```mermaid
-sequenceDiagram
-    participant You
-    participant Commander
-    participant Atlas
-    You->>Commander: Give troops and a Waystone
-    Commander->>Atlas: Travel from the last map they did
-    Atlas-->>Commander: Loot and troop losses
-    Commander-->>You: Items in Spoils of War
-```
-
 - Travel starts from the last map they did, so give each one a nearby region.
 - They lose troops on every map, more with many modifiers. Send cheap troops; keep your best for your own battles.
 - Collect their items from the Spoils of War. Gold from their maps does not reach you (verify).
@@ -111,26 +85,26 @@ sequenceDiagram
 
 The league's final boss. Route:
 
-```mermaid
-flowchart TD
-    A["Bring her three Signets"] --> B["Win the battle on the way to her sanctuary, area level 80"]
-    B --> C["Call Varric"]
-    C --> D["Place the rings on the guardians"]
-    D --> E["Fight Sevira"]
-    E --> F["Take the Sanguar Vault Key"]
-    F --> G["Open the vault before you leave"]
-    G --> H["Talk to Althea and pick a reward"]
-```
+1. Bring her three Signets.
+2. Win the battle on the way to her sanctuary (area level 80).
+3. Call Varric.
+4. Place the rings on the guardians.
+5. Fight Sevira.
+6. Take the Sanguar Vault Key.
+7. Open the vault before you leave.
+8. Talk to Althea and pick a reward.
 
 Fight notes (reported):
 
 | Moment | What happens | Do this |
 |---|---|---|
-| Whole fight | Her damage is physical; a heavy bite cannot be blocked | Stack physical defence and dodge the bite |
+| Whole fight | Physical damage; several skills apply Corrupted Blood (1.0.1); a heavy bite cannot be blocked; no pausing | Bring physical defence and an answer to Corrupted Blood; dodge the bite |
 | Low life | She flees and bats fill the arena | Follow by the clear end |
 | Next phase | A sea of blood appears | Stay out of it |
 
-The reward offers a choice of upgrade materials. Compare current prices with `python tools/poe2.py prices` before you choose.
+She has 50% more life since 1.0.1 and you have unlimited revives.
+
+Althea lets you choose one Perfect Forgemark material: Sovereign Iron (weapons and quivers), Undying Hide (armour and belts) or Eternal Gold (amulets and rings). Compare current prices with `python tools/poe2.py prices` before you choose.
 
 ## Common mistakes
 

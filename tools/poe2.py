@@ -708,7 +708,7 @@ def show(build: Build, tree: dict, config: dict, steps: list) -> None:
         print("Next passives:")
         for _, index, total, node_id, weapon_set in steps:
             prefix = f"[WS{weapon_set}] " if weapon_set else ""
-            print(f"  {prefix}{index}/{total} {node_name(tree, node_id)}: {node_text(tree, node_id)}")
+            print(f"  {prefix}{index}/{total} {node_name(tree, node_id)} [{node_id}]: {node_text(tree, node_id)}")
 
 
 def write_vault_note(build: Build, tree: dict, config: dict, steps: list) -> None:

@@ -4,23 +4,6 @@ Guides for any class and build, for new and returning players. Plain Markdown, s
 
 Game version: 1.0.0 to 1.0.1 (league: Conquerors of Wraeclast), gathered in December 2026. Patches change things. "Verify in game" marks facts that are uncertain.
 
-## Map of the guides
-
-```mermaid
-flowchart TD
-    Start["Start here"] --> Gear["Leveling up your build"]
-    Start --> Terms["Glossary"]
-    Gear --> Craft["Profit crafting"]
-    Gear --> Trade["Currency Exchange and trade"]
-    Craft --> CraftRef["Crafting reference"]
-    Trade --> Gold["Gold farming"]
-    Gear --> Maps["Waystones and Atlas"]
-    Maps --> Bosses["Bosses and access"]
-    Maps --> League["Conquerors league"]
-    League --> Wars["Faction wars"]
-    Patches["Mechanics and patches"] -.-> Gear
-```
-
 ## I want to...
 
 | I want to... | Read | Helpful command |

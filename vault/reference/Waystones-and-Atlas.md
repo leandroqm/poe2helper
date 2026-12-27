@@ -10,22 +10,17 @@ Back to the [index](../INDEX.md). Exact drop chances and mod weights are not kno
 
 A **Waystone** is the key that opens a map. If you run out, you go down a tier, so keeping a stock matters.
 
-```mermaid
-flowchart TD
-    A["Run maps of your tier"] --> B["Kill the map boss when you can"]
-    B --> C["Higher tier Waystones"]
-    A --> D["Finish Precursor Towers"]
-    D --> E["Tablets and revealed area"]
-    E --> A
-    C --> F["Fortress maps give Atlas points"]
-    F --> G["Citadels and pinnacle bosses"]
-```
+1. Run maps and kill the map bosses. They are your main source of Waystones, also of higher tiers.
+2. Finish Precursor Towers on the way. They give Tablets.
+3. Go up in tiers. Maps in the Precursor Fortress give Atlas points.
+4. From Tier 15, look for Citadels. Their fragments open the [Arbiter of Ash](Bosses-and-Access.md).
 
 ## Waystone drops
 
 - Tiers 1 to 16 match area levels 65 to 80 (Tier N is level 64 + N).
-- The last rare monster of a map can drop a Waystone of the same tier.
-- Only the last powerful map boss can drop one tier higher.
+- Endgame maps each have a map boss. Killing it completes the map.
+- Powerful map bosses often drop a Waystone one tier higher. Only the last one in the area can.
+- The last rare monster may also drop a Waystone of the same tier (from a wiki text that may be old; verify).
 - Higher tiers lower these chances. Waystone mods raise them.
 - More mods on a Waystone mean fewer revives.
 - Cartographer's Strongboxes drop Waystones. The Reforging Bench turns 3 into 1 of the next tier.
@@ -33,15 +28,6 @@ flowchart TD
 ## Choosing mods
 
 Why: a mod pays more but adds danger. A death loses more than the bonus was worth.
-
-```mermaid
-flowchart TD
-    A["Read every mod"] --> B{"Can your build handle it?"}
-    B -->|"No"| C["Reroll with a Chaos Orb or skip"]
-    B -->|"Yes"| D{"Adds Waystones, pack size or rarity?"}
-    D -->|"Yes"| E["Run it"]
-    D -->|"Little"| F["Run only if you need maps"]
-```
 
 | Mod type | Risk | Note |
 |---|---|---|
@@ -56,7 +42,7 @@ Omens of Chaotic Rarity, Quantity, Monsters or Effectiveness change how your nex
 
 ## Tablets and Towers
 
-A **Tablet** adds content to maps and has limited uses. Finishing a **Precursor Tower** (activate the beacon after the boss) gives one and reveals a large area.
+A **Tablet** goes into the Map Device to add content to a map. It has limited uses. Finishing a **Precursor Tower** (activate the beacon after the boss) gives one and reveals a large area.
 
 Types include Breach, Expedition, Delirium, Ritual, Irradiated, Overseer, Abyss and Temple. Useful mods: Waystone quantity, rare or magic monsters, pack size, item rarity, extra shrines, strongboxes or essences.
 
@@ -64,7 +50,7 @@ Types include Breach, Expedition, Delirium, Ritual, Irradiated, Overseer, Abyss 
 
 - The whole tree can be filled in 1.0. Points come from maps inside Fortresses (verify).
 - For more maps, take Waystone quantity nodes near the map boss clusters.
-- Atlas Masters (Doryani, Jado, Hilda) add extra nodes; only a few can be active.
+- Atlas Masters (Doryani, Jado, Hilda) each have 12 nodes, with 4 selected at a time. All three can be set up, and you pick the active one before you open a map.
 
 ## Worked examples
 

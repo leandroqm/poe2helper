@@ -6,48 +6,21 @@
 
 ## The big picture
 
-```mermaid
-flowchart LR
-    CUR["Your current build<br/>builds/current.xml"]
-    DB["Search database<br/>base/poe2.sqlite"]
-    CLI["tools/poe2.py"]
-    LUA["Runner<br/>pob_headless.lua"]
-    COPY["Copy of PoB, without<br/>your settings or login"]
-    subgraph NET["Internet, only when needed"]
-        POBB["pobb.in"]
-        NINJA["poe.ninja"]
-        P2DB["poe2db.tw"]
-        GGG["Official character API"]
-    end
-    CUR <--> CLI
-    DB <--> CLI
-    CLI --> LUA --> COPY
-    CLI -->|"import"| POBB
-    CLI -->|"prices"| NINJA
-    CLI -->|"db"| P2DB
-    CLI -.->|"sync, optional"| GGG
-```
+| Part | What it does | Where |
+|---|---|---|
+| The tool | Reads your build, plans the tests, sorts the results | Your computer |
+| Path of Building 2 | Does all build math, without a window. It is a copy, without your settings or login | Your computer |
+| Search database | Mods, skills, passives and saved pages | Your computer |
+| Websites | Build links, prices and pages, only when a command needs them | [Internet](#what-goes-over-the-network) |
 
-The tool does no build math of its own. Path of Building 2 does it, so a result here matches what PoB shows with the same settings. poe2helper adds the boring part: trying hundreds of changes and sorting them.
+The tool does no build math of its own. Path of Building 2 does it, so a result here matches what PoB shows with the same settings. There is one exception: the Growing Peril anoint, which the tool adds because PoB does not read it. poe2helper adds the boring part: trying hundreds of changes and sorting them.
 
 ## What happens in one simulation
 
-```mermaid
-sequenceDiagram
-    participant C as poe2.py
-    participant L as LuaJIT
-    participant P as PoB copy
-    C->>L: build + list of changes
-    L->>P: load the build, no window
-    P-->>L: base numbers
-    loop each change
-        L->>P: apply the change, recalculate
-        P-->>L: new numbers
-        L->>P: undo
-    end
-    L-->>C: results
-    C->>C: compare with the base and rank
-```
+1. PoB opens your build once, without a window, and gives the base numbers.
+2. The tool applies one change, reads the new numbers and undoes the change.
+3. It repeats step 2 for every change on the list.
+4. It compares each result with the base and sorts them.
 
 It is fast because PoB starts once and stays loaded. `anoint` tests about 950 notables in a few seconds, and checks at the end that the base numbers did not drift.
 
@@ -70,21 +43,9 @@ Two details make manual counts wrong:
 
 `import` never uses a login. `sync` is for people who want their current character with one command.
 
-```mermaid
-sequenceDiagram
-    participant S as sync
-    participant F as PoB settings file
-    participant G as Official site
-    S->>F: read the login saved by PoB
-    alt login expired
-        S->>S: stop if PoB is open
-        S->>G: ask for a new login token
-        G-->>S: new token
-        S->>F: save it, as PoB does
-    end
-    S->>G: download your character
-    G-->>S: gear, gems, passives
-```
+1. `sync` reads the login that PoB saved.
+2. Is it still valid? Then it downloads your character: gear, gems and passives.
+3. Has it expired? Then `sync` asks the official site for a new one and saves it in the same place, as PoB does. PoB must be closed for this, or the two would overwrite each other.
 
 - The token is never printed and is sent only to the official site.
 - It identifies itself as Path of Building, because the login belongs to PoB. This is not approved by Grinding Gear Games. If you prefer to avoid that, use `import`.
@@ -94,10 +55,10 @@ sequenceDiagram
 
 | Command | Contacts | Sends |
 |---|---|---|
-| `import`, `decode`, `compare` with a link | pobb.in | The build ID |
+| `import`, `decode`, `compare`, `spy` with a link | pobb.in | The build ID |
 | `prices`, `candidates` | poe.ninja | League name |
 | `db` | poe2db.tw | Page names, one every 1.5 seconds |
-| `sync` | pathofexile.com | Your login token and character name |
+| `sync` (not with `--offline`) | pathofexile.com | Your login token and character name |
 | `trade` | Nothing | It only prints a link. `--open` opens your browser |
 | All others | Nothing | |
 
@@ -107,8 +68,8 @@ There is no telemetry.
 
 - Only `https://pobb.in` links are downloaded, with size limits.
 - Builds are checked before use: no external entities, no huge files, no strange characters in the terminal.
-- Files with your data are readable only by you (Linux and macOS).
-- Files are written in one step, so a crash does not leave half a file.
+- Your settings, builds and flips are readable only by you (Linux and macOS). The Build Planner file is readable by other users of the computer.
+- These files are written in one step, so a crash does not leave half a file.
 
 ## Project files
 

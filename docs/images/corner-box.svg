@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="Corner formation: walls protect two sides. Archers sit in the corner, healers and buff troops beside them, melee troops outside, you fight from outside. An effect reaches the squares above, below, left and right.">
+<title>Corner formation: walls protect two sides</title>
+<desc>Archers sit in the corner, healers and buff troops beside them, melee troops outside, you fight from outside. An effect reaches the squares above, below, left and right.</desc>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .card { fill: #ffffff; stroke: #e3e3e3; }
+  .title { fill: #191919; font-size: 17px; font-weight: 600; }
+  .label, .value { fill: #191919; font-size: 13px; }
+  .value { font-weight: 600; }
+  .note { fill: #666666; font-size: 12px; }
+  .bar { fill: #257de0; }
+  .bar2 { fill: #f47230; }
+  .axis { stroke: #cfcfcf; stroke-width: 1; }
+  @media (prefers-color-scheme: dark) {
+    .card { fill: #191919; stroke: #3a3a3a; }
+    .title, .label, .value { fill: #efefef; }
+    .note { fill: #a5a5a5; }
+    .bar { fill: #338ced; }
+    .bar2 { fill: #e76624; }
+    .axis { stroke: #4a4a4a; }
+  }
+
+  .wall { fill: none; stroke: #555555; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+  .cell { stroke-width: 1.5; }
+  .back { fill: #dceafc; stroke: #257de0; } .help, .yes { fill: #dcf3e2; stroke: #2f8f4e; }
+  .front { fill: #fde6d8; stroke: #f47230; } .enemy { fill: none; stroke: #b0b0b0; stroke-dasharray: 4 3; }
+  .you { fill: #fff3c4; stroke: #b98900; } .no { fill: none; stroke: #cfcfcf; }
+  @media (prefers-color-scheme: dark) {
+    .wall { stroke: #b8b8b8; } .back { fill: #1b3450; } .help, .yes { fill: #1b3b26; } .front { fill: #4a2716; }
+    .you { fill: #443708; } .enemy { stroke: #777777; } .no { stroke: #4a4a4a; }
+  }
+</style>
+<rect x="0.5" y="0.5" width="819" height="339" rx="10" class="card"/>
+<text x="24" y="34" class="title" text-anchor="start">Corner formation: walls protect two sides</text>
+<text x="24" y="56" class="note" text-anchor="start">The thick line is the wall. Enemies only reach the outer melee troops.</text>
+<path class="wall" d="M36 316 V78 H352"/>
+<rect class="cell back" x="44" y="86" width="72" height="52" rx="5"/>
+<text x="80" y="117" class="label" text-anchor="middle">Archers</text>
+<rect class="cell help" x="122" y="86" width="72" height="52" rx="5"/>
+<text x="158" y="117" class="label" text-anchor="middle">Healer</text>
+<rect class="cell front" x="200" y="86" width="72" height="52" rx="5"/>
+<text x="236" y="117" class="label" text-anchor="middle">Melee</text>
+<rect class="cell enemy" x="278" y="86" width="72" height="52" rx="5"/>
+<text x="314" y="117" class="label" text-anchor="middle">Enemy</text>
+<rect class="cell help" x="44" y="144" width="72" height="52" rx="5"/>
+<text x="80" y="175" class="label" text-anchor="middle">Healer</text>
+<rect class="cell help" x="122" y="144" width="72" height="52" rx="5"/>
+<text x="158" y="175" class="label" text-anchor="middle">Buffs</text>
+<rect class="cell front" x="200" y="144" width="72" height="52" rx="5"/>
+<text x="236" y="175" class="label" text-anchor="middle">Melee</text>
+<rect class="cell enemy" x="278" y="144" width="72" height="52" rx="5"/>
+<text x="314" y="175" class="label" text-anchor="middle">Enemy</text>
+<rect class="cell front" x="44" y="202" width="72" height="52" rx="5"/>
+<text x="80" y="233" class="label" text-anchor="middle">Melee</text>
+<rect class="cell front" x="122" y="202" width="72" height="52" rx="5"/>
+<text x="158" y="233" class="label" text-anchor="middle">Melee</text>
+<rect class="cell front" x="200" y="202" width="72" height="52" rx="5"/>
+<text x="236" y="233" class="label" text-anchor="middle">Melee</text>
+<rect class="cell enemy" x="278" y="202" width="72" height="52" rx="5"/>
+<text x="314" y="233" class="label" text-anchor="middle">Enemy</text>
+<rect class="cell enemy" x="44" y="260" width="72" height="52" rx="5"/>
+<text x="80" y="291" class="label" text-anchor="middle">Enemy</text>
+<rect class="cell enemy" x="122" y="260" width="72" height="52" rx="5"/>
+<text x="158" y="291" class="label" text-anchor="middle">Enemy</text>
+<rect class="cell enemy" x="200" y="260" width="72" height="52" rx="5"/>
+<text x="236" y="291" class="label" text-anchor="middle">Enemy</text>
+<rect class="cell you" x="278" y="260" width="72" height="52" rx="5"/>
+<text x="314" y="291" class="label" text-anchor="middle">You</text>
+<text x="440" y="100" class="title" text-anchor="start">Which troops get an adjacent effect?</text>
+<text x="440" y="122" class="note" text-anchor="start">The four sides count. Diagonals do not.</text>
+<rect class="cell no" x="440" y="138" width="72" height="52" rx="5"/>
+<text x="476" y="169" class="note" text-anchor="middle">no</text>
+<rect class="cell yes" x="518" y="138" width="72" height="52" rx="5"/>
+<text x="554" y="169" class="label" text-anchor="middle">yes</text>
+<rect class="cell no" x="596" y="138" width="72" height="52" rx="5"/>
+<text x="632" y="169" class="note" text-anchor="middle">no</text>
+<rect class="cell yes" x="440" y="196" width="72" height="52" rx="5"/>
+<text x="476" y="227" class="label" text-anchor="middle">yes</text>
+<rect class="cell help" x="518" y="196" width="72" height="52" rx="5"/>
+<text x="554" y="227" class="label" text-anchor="middle">Buffs</text>
+<rect class="cell yes" x="596" y="196" width="72" height="52" rx="5"/>
+<text x="632" y="227" class="label" text-anchor="middle">yes</text>
+<rect class="cell no" x="440" y="254" width="72" height="52" rx="5"/>
+<text x="476" y="285" class="note" text-anchor="middle">no</text>
+<rect class="cell yes" x="518" y="254" width="72" height="52" rx="5"/>
+<text x="554" y="285" class="label" text-anchor="middle">yes</text>
+<rect class="cell no" x="596" y="254" width="72" height="52" rx="5"/>
+<text x="632" y="285" class="note" text-anchor="middle">no</text>
+</svg>

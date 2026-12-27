@@ -8,17 +8,14 @@ Back to the [index](../INDEX.md). This is a summary; read tooltips for exact val
 
 ## Choose a tool
 
-```mermaid
-flowchart TD
-    A["What do you want?"] --> B["A specific mod for sure"]
-    A --> C["A random extra mod"]
-    A --> D["Stronger jewellery mods"]
-    A --> E["An extra passive on the amulet"]
-    B --> B1["Essence"]
-    C --> C1["Exalted Orb or desecration"]
-    D --> D1["Catalyst"]
-    E --> E1["Liquid Emotions"]
-```
+| I want to... | Use |
+|---|---|
+| Add a specific mod | Essence |
+| Add a random mod | Exalted Orb or desecration |
+| Limit what a craft adds or removes | Omen |
+| Strengthen jewellery mods | Catalyst |
+| Add a passive to an amulet | Liquid Emotions |
+| Combine three items, or add a fractured mod | Reforging Bench |
 
 ## Essences
 
@@ -33,14 +30,14 @@ Essence of the Breach adds +20% maximum quality to jewellery.
 
 ## Omens
 
-An **Omen** sits in your inventory and changes your next action. **Sinistral** means prefix, **Dextral** means suffix.
+An **Omen** changes your next action while it is active in your inventory. Right click it to activate it. **Sinistral** means prefix, **Dextral** means suffix.
 
 | Omen family | What it changes |
 |---|---|
-| Exaltation | Add two mods, only a prefix or suffix, or a matching type |
+| Exaltation | Add two mods, add only a prefix or suffix, or use up catalyst quality to favour that mod type |
 | Whittling | A Chaos Orb removes the lowest level mod |
 | Annulment | Remove two mods, only one side, or only desecrated mods |
-| Crystallisation | Limits what a Perfect or Corrupted Essence or an Alloy removes |
+| Crystallisation | Limits the removal by a Perfect or Corrupted Essence, or an Alloy, to a prefix or a suffix |
 | Necromancy | Desecration adds only a prefix or only a suffix |
 
 ## Desecration
@@ -53,14 +50,6 @@ Adds a hidden mod, revealed at the Well of Souls (Act Two). Rules: a full item l
 | Rib | Armour |
 | Jawbone | Weapon, quiver |
 | Cranium | Jewel |
-
-```mermaid
-flowchart LR
-    A["Rare item"] --> B["Use a bone"]
-    B --> C["Unrevealed mod"]
-    C --> D["Reveal at the Well of Souls"]
-    D --> E["Keep it, or use an Omen to reroll once"]
-```
 
 ## Catalysts
 
@@ -77,7 +66,7 @@ Add quality that boosts one mod type on rings and amulets. Refined versions work
 
 ## Liquid Emotions
 
-On rare jewels they swap a random mod for a crafted one. On amulets, three of them add a passive **notable** (anoint). A notable you already have gives nothing extra. Test which anoint is best for your build:
+On rare jewels they swap a random mod for a crafted one. On amulets, three of them add a passive **notable** (anoint, also called instilling). The list shows which three; the window and order to use in game are not confirmed here (verify). A notable you already have gives nothing extra. Test which anoint is best for your build:
 
 ```
 python tools/poe2.py anoint -n 5
@@ -85,7 +74,10 @@ python tools/poe2.py anoint -n 5
 
 ## Reforging Bench
 
-Three identical items (such as Essences, Liquid Emotions or Waystones) become one of the next level, up to limits.
+Three identical Runes, Liquid Emotions or Waystones become one of the next level, up to limits.
+
+> [!WARNING]
+> Essences are different. Three identical Essences give a random Essence, not a sure upgrade. This comes mostly from guides older than 1.0, so verify in game.
 
 **Forgemarks** (Conquerors) add a random fractured mod when reforging. They do not apply to an item that already has one. Greater and Perfect versions roll higher level mods.
 
@@ -95,7 +87,7 @@ Invented prices.
 
 ### Reforge or buy?
 
-A Greater Essence costs 2 Chaos, three normal ones cost 0.5 each. Reforging three gives the Greater one for 1.5 Chaos, saving 0.5. Check the Gold cost of buying them too.
+A higher Liquid Emotion costs 2 Chaos and three of the level below cost 0.5 each. Reforging the three gets it for 1.5 Chaos, saving 0.5. Check the Gold cost of buying them too.
 
 ### Which catalyst quality shows a level?
 

@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md)
 
-Write `python tools/poe2.py` before each command, or use the shortcut `./tools/poe2` (Linux, macOS) or `tools\poe2.cmd` (Windows). Add `--help` to any command to see all options. Outputs are real, made with the [example build](../examples/README.md). Long lines are cut with `...`.
+Run the commands in the `poe2helper` folder. On Linux and macOS use `python3` if `python` is not found. Shortcuts: `./tools/poe2` (Linux, macOS) or `tools\poe2.cmd` (Windows). Add `--help` to any command to see all options. Outputs are real, made with the [example build](../examples/README.md). Long lines are cut with `...`.
 
 | Build | Test | Trade | Knowledge |
 |---|---|---|---|
@@ -13,6 +13,8 @@ Write `python tools/poe2.py` before each command, or use the shortcut `./tools/p
 | [compare](#compare) | [anoint](#anoint) | [flip](#flip) | |
 | [decode](#decode) | [list](#list) | | |
 | [spy](#spy) | | | |
+
+**On this page:** [Ready recipes](#ready-recipes) · [Build](#build) · [Test](#test) · [Trade](#trade) · [Knowledge](#knowledge)
 
 **Which test command do I need?**
 
@@ -29,6 +31,43 @@ flowchart TD
     A -->|"Amulet anoint"| N["anoint"]
 ```
 
+## Ready recipes
+
+**First look at a build**
+
+```sh
+python tools/poe2.py import https://pobb.in/YOUR-LINK
+python tools/poe2.py passives -n 5
+python tools/poe2.py anoint -n 5
+```
+
+**Buy one item without regret**
+
+```sh
+python tools/poe2.py mod "+60 to maximum Life" "+30% to Cold Resistance"
+python tools/poe2.py trade --cat accessory.ring --stat total_ele_res=80 --max 20 --currency chaos --open
+python tools/poe2.py list --slot "Ring 1"
+```
+
+First you learn what a mod is worth, then you search, then you copy the results page and rank every item on it.
+
+**Find and check a flip**
+
+```sh
+python tools/poe2.py candidates --min 5 --max 30 --volume 300 --max-change 20 -n 10
+python tools/poe2.py exchange 10 13 --chaos 100 --gold 60000
+python tools/poe2.py flip buy 10 100 --item "Example Orb"
+```
+
+Between the first two, read the real prices in the in-game order book.
+
+**After a game patch**
+
+```sh
+python tools/poe2.py db --force
+python tools/poe2.py import https://pobb.in/YOUR-LINK
+```
+
 ---
 
 ## Build
@@ -38,17 +77,19 @@ flowchart TD
 Creates `tools/config.json` and `tools/dicas.json`. Safe to repeat: it keeps your answers.
 
 ```sh
-poe2.py init
-poe2.py init --yes --league "Conquerors of Wraeclast"   # no questions
+python tools/poe2.py init
+python tools/poe2.py init --yes --league "Conquerors of Wraeclast"   # no questions
 ```
+
+Other options: `--character`, `--main-skill`, `--pob-dir`, `--game-dir`. Use `--game-dir ""` if you do not want the Build Planner file.
 
 ### import
 
 Loads a build from a pobb.in link, a file (XML or PoB code) or a PoB code. No login.
 
 ```sh
-poe2.py import https://pobb.in/YOUR-LINK
-poe2.py import my-build.xml
+python tools/poe2.py import https://pobb.in/YOUR-LINK
+python tools/poe2.py import my-build.xml
 ```
 
 With PoB and LuaJIT it recalculates the build and lists what changed since the last one. Without them it shows the numbers saved in the file.
@@ -63,8 +104,9 @@ With PoB and LuaJIT it recalculates the build and lists what changed since the l
 Downloads your character with the login saved in your own PoB, recalculates and compares. Optional: read [what it does](how-it-works.md#what-sync-does-with-your-login).
 
 ```sh
-poe2.py sync
-poe2.py sync --offline   # recalculate the last download or import
+python tools/poe2.py sync
+python tools/poe2.py sync --offline   # recalculate the last download or import, no login
+python tools/poe2.py sync --no-game   # do not write the Build Planner file
 ```
 
 > [!TIP]
@@ -96,28 +138,30 @@ Alerts:
 Differences between two builds. The second one is optional: the default is your current build.
 
 ```sh
-poe2.py compare examples/example-build.txt examples/example-build-improved.txt
+python tools/poe2.py compare examples/example-build.txt examples/example-build-improved.txt
 ```
 
-`+` added, `-` removed, `~` changed. Each import that changes something is also saved in `builds/history/`, so you can compare with last week.
+`+` added, `-` removed, `~` changed. With PoB installed, each `import` or `sync` that changes something is also saved in `builds/history/`, so you can compare with last week.
 
 ### decode
 
 Turns a link or a PoB code into readable XML. With a file name it saves the result.
 
 ```sh
-poe2.py decode https://pobb.in/YOUR-LINK build.xml
+python tools/poe2.py decode https://pobb.in/YOUR-LINK build.xml
 ```
 
 ### spy
 
-Compares your build with others and shows what they have in common that you do not. Run it, then copy PoB codes one after the other. Or give files:
+Compares your build with others and shows what they have in common that you do not. Run it, then copy PoB codes (not links) one after the other. Press Ctrl+C to finish. Or give files and links:
 
 ```sh
-poe2.py spy                    # watches the clipboard
-poe2.py spy one.xml two.txt    # files
-poe2.py spy --saved            # the last ones again
+python tools/poe2.py spy                    # watches the clipboard
+python tools/poe2.py spy one.xml https://pobb.in/YOUR-LINK
+python tools/poe2.py spy --saved            # the last ones again
 ```
+
+Passives appear only if PoB is installed.
 
 ```text
 SUPPORTS (* = you do not use it; 2 build(s))
@@ -131,7 +175,7 @@ SUPPORTS (* = you do not use it; 2 build(s))
 
 ## Test
 
-These commands need PoB 2 and LuaJIT. They never change your build. Use `--skill "Name"` to measure another skill.
+These commands need PoB 2 and LuaJIT. They never change your build. Use `--skill "Name"` to measure another skill, for example when your main skill in PoB is a buff.
 
 ### passives
 
@@ -146,6 +190,9 @@ GAIN DPS (per point):
 
 GAIN EHP (per point):
   1pt  DPS   +0.0%  EHP  +2.6%  ES  +4.0%  phys  +2.1%  Energy Shield [34006]
+
+SMALLEST LOSS WHEN REMOVED (with everything that depends on it):
+  1pt  DPS   +0.0%  EHP  +0.0%  ES  +0.0%  phys  +0.0%  Spell Critical Damage [15618]
 ```
 
 - `5pt` is the cost of the whole path. The percentages are for the whole path too.
@@ -157,7 +204,7 @@ GAIN EHP (per point):
 The exact result of a swap, with warnings for nodes that would lose their connection.
 
 ```sh
-poe2.py simulate --remove 15618 --add 34006
+python tools/poe2.py simulate --remove 15618 --add 34006
 ```
 
 ```text
@@ -174,8 +221,8 @@ Remove: Spell Critical Damage | Add: Energy Shield | point balance +0
 Tries a support in the place of each support you use now.
 
 ```sh
-poe2.py gem "Spark" "Unleash"
-poe2.py gem "Spark" "Unleash" --replace "Pierce I"
+python tools/poe2.py gem "Spark" "Unleash"
+python tools/poe2.py gem "Spark" "Unleash" --replace "Pierce I"
 ```
 
 ```text
@@ -190,7 +237,7 @@ Spark: Pierce I -> Unleash                                           416  +13.0%
 The value of one or more item mods. Write them exactly as in the game, each in quotes.
 
 ```sh
-poe2.py mod "+100 to maximum Energy Shield" "Damage Penetrates 15% Lightning Resistance" "gem:Spark=17"
+python tools/poe2.py mod "+100 to maximum Energy Shield" "Damage Penetrates 15% Lightning Resistance" "gem:Spark=17"
 ```
 
 ```text
@@ -200,7 +247,9 @@ Damage Penetrates 15% Lightning Resistance                  +30.0%   +0.0%   +0.
 Spark level 17                                              +11.9%   +0.0%   +0.0%   +0.0%     +0
 ```
 
-`gem:Name=level` tests a gem level. `no effect: check the wording` means that PoB did not understand the line or the build does not use it.
+`gem:Name=level` tests a gem level. Join mods with `;` to test them together, like a whole item: `mod "+60 to maximum Life; +30% to Cold Resistance"` gives EHP +13.5% here.
+
+ `no effect: check the wording` means that PoB did not understand the line or the build does not use it.
 
 > [!TIP]
 > Divide gain by price. If +1 spell level gives 11.9% and costs 60 Chaos, and cast speed gives 5.6% for 10 Chaos, buy the cast speed first.
@@ -214,19 +263,19 @@ DPS:
    +43.7%  (DPS +43.7 EHP +0.0 ES +0.0)  Electric Amplification [Isolation+Fear+Disgust] :: ...
 ```
 
-The brackets hold the three emotions of the recipe. `--show-unmeasured` lists notables that PoB cannot measure, so you can read them yourself.
+The numbers in parentheses are percentages too. The brackets hold the three Liquid Emotions of the recipe, in order. `--show-unmeasured` lists notables that PoB cannot measure, so you can read them yourself.
 
 ### list
 
 Puts every item of a trade search on your build.
 
-1. Search on the official trade site, in English.
-2. Press Ctrl+A, then Ctrl+C on the results page.
+1. Search on the official trade site in English (`www.pathofexile.com`, not `br.` or another language).
+2. Scroll down until you see all the items you want. Press Ctrl+A, then Ctrl+C.
 3. Run the command with the slot:
 
 ```sh
-poe2.py list --slot "Ring 1"
-poe2.py list examples/trade-page-example.txt --slot "Ring 1"
+python tools/poe2.py list --slot "Ring 1"
+python tools/poe2.py list examples/trade-page-example.txt --slot "Ring 1"
 ```
 
 ```text
@@ -237,7 +286,7 @@ Example Coil              5 chaos      368  +0.0%    2,757 +12.6%   1191    -38 
 
 Slots: `Weapon 1`, `Weapon 2`, `Helmet`, `Body Armour`, `Gloves`, `Boots`, `Amulet`, `Ring 1`, `Ring 2`, `Belt`. `Mana/s` is regeneration minus cost: below zero your mana runs out in a long fight.
 
-`--catalyst Sibilant --quality 20` estimates the item after you add catalysts. Only Sibilant is modelled.
+`--catalyst Sibilant --quality 20` estimates the item after you add catalysts. Only Sibilant is modelled. The default quality is 40, which needs a special craft, so write 20 for a normal item.
 
 ---
 
@@ -250,10 +299,10 @@ The full guide with strategy is [Trading](trading.md).
 Prints a link to the official trade site. It searches Instant Buyout listings.
 
 ```sh
-poe2.py trade --cat accessory.ring --stat total_ele_res=80 --stat life=50 --max 20 --currency chaos
-poe2.py trade --cat accessory.amulet --anoint "Electric Amplification" --max 1 --currency divine
-poe2.py trade --gem Spark --level 19 --sockets 4
-poe2.py trade example_amulet --live
+python tools/poe2.py trade --cat accessory.ring --stat total_ele_res=80 --stat life=50 --max 20 --currency chaos
+python tools/poe2.py trade --cat accessory.amulet --anoint "Electric Amplification" --max 1 --currency divine
+python tools/poe2.py trade --gem Spark --level 19 --sockets 4
+python tools/poe2.py trade example_amulet --live   # a preset, exists after init
 ```
 
 Short names for `--stat` are in [Trading](trading.md#stat-names). `--open` opens the browser. `--anoint` needs the passive tree from PoB.
@@ -275,7 +324,7 @@ A big change in 7 days is a warning: today's price may not last. It takes about 
 Items with volume and a stable price, a good starting point for flips.
 
 ```sh
-poe2.py candidates --min 5 --max 50 --volume 300 --max-change 20 -n 10
+python tools/poe2.py candidates --min 5 --max 50 --volume 300 --max-change 20 -n 10
 ```
 
 It does **not** show the spread. Look at the in-game order book, then use `exchange`. The Gold column shows `?` until you run `db` once.
@@ -285,27 +334,28 @@ It does **not** show the spread. Look at the in-game order book, then use `excha
 Does a flip pay? Give the price you buy at and the price you sell at, in Chaos per item.
 
 ```text
-$ poe2.py exchange 10 13 --qty 10
+$ python tools/poe2.py exchange 10 13 --qty 10
 10 unit(s): pay 100c for 10, then sell them for 130c
 Profit +30c (+30%) | Gold 60,800 (6,080/unit) | 0.49c per 1k Gold
 
-$ poe2.py exchange 10 11 --qty 10
+$ python tools/poe2.py exchange 10 11 --qty 10
+10 unit(s): pay 100c for 10, then sell them for 110c
 Profit +10c (+10%) | Gold 57,600 (5,760/unit) | 0.17c per 1k Gold
 ! Spread below 15%: skip.
 ```
 
-Without `--qty`, give `--chaos` and `--gold` and it finds how many you can afford. The Gold fee differs per item: read it in the exchange window and pass `--gold-per-item`.
+Without `--qty`, give `--chaos`, `--gold` or both and it finds how many you can afford. The Gold fee differs per item: read it in the exchange window and pass `--gold-per-item`.
 
 ### flip
 
 A small ledger. Amounts are **totals**, not prices per item.
 
 ```text
-$ poe2.py flip buy 10 100 --item "Example Orb"
+$ python tools/poe2.py flip buy 10 100 --item "Example Orb"
 Example Orb: profit +0.0c | stock 10 (average cost 10.00c)
-$ poe2.py flip sell 10 130 --item "Example Orb"
+$ python tools/poe2.py flip sell 10 130 --item "Example Orb"
 Example Orb: profit +30.0c | stock 0 (average cost 0.00c)
-$ poe2.py flip summary
+$ python tools/poe2.py flip summary
 ```
 
 ---
@@ -314,11 +364,11 @@ $ poe2.py flip summary
 
 ### db
 
-Builds a searchable database on your computer from PoB data and about 85 poe2db pages.
+Builds a searchable database on your computer from PoB data and about 85 poe2db pages. Without PoB and LuaJIT you get only the poe2db pages.
 
 ```sh
-poe2.py db                # download and index, a few minutes
-poe2.py db --index-only   # only PoB data, about one second
+python tools/poe2.py db                # download and index, a few minutes
+python tools/poe2.py db --index-only   # no download, about one second
 ```
 
 Downloaded pages are kept for a week. Use `--force` to refresh them after a patch.
@@ -326,10 +376,17 @@ Downloaded pages are kept for a week. Use `--force` to refresh them after a patc
 ### search
 
 ```text
-$ poe2.py search "lightning penetration" -n 1
+$ python tools/poe2.py search "lightning penetration" -n 1
 [passive] Lightning Penetration [4776]
   Damage Penetrates 6% Lightning Resistance
   (PoB)
 ```
 
-Use `--type` to filter: `passive`, `"item mod"`, `support`, `skill`, `unique`, `essence`, `rune`, `poe2db`. Search in English.
+Search in English. `--type` filters, and a part of the name is enough:
+
+| Type | Finds |
+|---|---|
+| `passive`, `skill`, `support`, `unique` | Tree nodes, gems and unique items |
+| `mod` | All mods. Or one group: `"item mod"`, `"desecrated mod"`, `"jewel mod"`, `"corrupted mod"`, `"charm mod"`, `"flask mod"` |
+| `essence`, `rune`, `"liquid emotion"` | Crafting materials |
+| `poe2db` | Downloaded pages |

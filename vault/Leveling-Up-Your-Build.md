@@ -2,32 +2,37 @@
 
 What you get: an order for upgrades that works for any class, and how to read the numbers without being fooled. For new and returning players. Game 1.0.
 
-**On this page:** [Upgrade order](#the-upgrade-order) | [Resistances and attributes](#1-resistances-and-attributes) | [Defences](#2-defences) | [Damage](#3-damage) | [Reading PoB numbers](#reading-pob-numbers) | [Worked examples](#worked-examples) | [Traps](#common-mistakes) | [Checklist](#checklist)
+**On this page:** [Upgrade order](#the-upgrade-order) | [Resistances and attributes](#1-resistances-and-attributes) | [Defences](#2-defences) | [Damage](#3-damage) | [Gear slots](#what-each-gear-slot-is-good-for) | [Reading PoB numbers](#reading-pob-numbers) | [Worked examples](#worked-examples) | [Traps](#common-mistakes) | [Checklist](#checklist)
 
 ## The upgrade order
 
 Why an order: damage is fun to buy, but a dead character does no damage. Fix what stops you playing first, then what kills you, then speed.
 
-```mermaid
-flowchart TD
-    A["Can you equip everything and run your skills?"] -->|"No"| A1["Fix attributes, Spirit, mana"]
-    A -->|"Yes"| B["Are elemental resistances at the cap?"]
-    B -->|"No"| B1["Get resistances on gear or passives"]
-    B -->|"Yes"| C["Do you die to big hits or damage over time?"]
-    C -->|"Yes"| C1["Add Life or Energy Shield and one main defence"]
-    C -->|"No"| D["Are bosses or maps too slow?"]
-    D -->|"Yes"| D1["Add damage"]
-    D -->|"No"| E["Comfort: movement speed, quality of life"]
-    A1 --> B
-    B1 --> C
-    C1 --> D
-```
+| Order | Question | If not, do this |
+|---|---|---|
+| 1 | Can you equip everything and run your skills? | Fix attributes, Spirit and mana |
+| 2 | Are elemental resistances at the cap? | Get resistances on gear or passives |
+| 3 | Do you survive big hits and damage over time? | Add Life or Energy Shield and one main defence |
+| 4 | Are maps and bosses fast enough? | Add damage |
+| 5 | All good? | Add comfort: movement speed, quality of life |
 
 ## 1. Resistances and attributes
 
 **Resistance** reduces damage of one type. The default maximum is 75%. Your elemental resistances are lowered as you progress through the game, so gear that was enough in an early act is not enough later (check your character panel).
 
 Why first: going from 30% to 75% Fire Resistance means you take 25 instead of 70 damage from every 100. No damage upgrade does that for survival.
+
+<p align="center"><img src="../docs/images/resistance.svg" alt="Damage taken from a hit of 100 at 0, 25, 50 and 75 percent resistance: 100, 75, 50 and 25" width="820"></p>
+
+| Your resistance | Damage taken from a hit of 100 | Hit size you survive, compared with 0% |
+|---:|---:|---:|
+| 0% | 100 | 1.0 times |
+| 25% | 75 | 1.3 times |
+| 50% | 50 | 2.0 times |
+| 65% | 35 | 2.9 times |
+| 75% (usual cap) | 25 | 4.0 times |
+
+Each extra point protects more than the last. Going from 50% to 75% halves the damage you take.
 
 How:
 
@@ -46,9 +51,11 @@ Pick a main pool and one main way to reduce or avoid hits, then improve them.
 | Life | Bigger health pool | Nothing special; needs recovery |
 | Energy Shield | Extra layer, recharges after 4 seconds without damage | Chaos (double), Bleed and Poison (go straight to Life) |
 | Armour | Reduces hits, mostly physical | Very large hits |
-| Evasion | Chance to avoid a hit | Damage that is not a hit |
-| Block | Stops a blocked hit completely | Unblockable attacks |
+| Evasion | Chance to avoid a hit (95% at most by default) | Damage that is not a hit |
+| Block | Stops the damage of a blocked hit | Boss skills with a red glow cannot be blocked; a blocked hit can still stun you |
 | Deflect | Chance to prevent 40% of a hit's damage | Damage that is not a hit |
+
+While you are Heavily Stunned (a long stun), you cannot Block, Deflect or Evade.
 
 > [!TIP]
 > Also dodge. Many large boss attacks can be avoided with a Dodge Roll, and that costs nothing.
@@ -64,6 +71,22 @@ Upgrade in this order of check:
 5. Other gear mods: test with `mod` and `list`.
 
 Know the difference between **increased** (added together) and **more** (multiplied on its own). See [mechanics](PoE2-1.0-Mechanics-and-Patches.md#increased-and-more).
+
+## What each gear slot is good for
+
+A general guide for trade searches. What a slot can roll depends on the base and item level, so check the item.
+
+| Slot | Look for first | Good extras |
+|---|---|---|
+| Weapon, focus, quiver | Damage, skill gem levels, speed | Critical hit |
+| Body armour | Your main defence, Spirit | Resistances |
+| Boots | Movement speed, Life or Energy Shield | Resistances |
+| Rings and belt | Resistances, attributes, Life | Chaos resistance |
+| Amulet | Spirit, skill levels, anoint | Attributes, resistances |
+| Helmet and gloves | Life or Energy Shield, resistances | Attributes |
+
+> [!TIP]
+> Keep the weapon for damage. Use the other slots to fill resistances and attributes. Then a new weapon does not break your resistance cap.
 
 ## Reading PoB numbers
 
@@ -107,9 +130,11 @@ With Ring A, cold hits hurt 42 / 72 = 58% as much as before, which is 42% less. 
 
 The gem is the best value: 8 / 2 = 4% per Divine. The weapon is still the biggest jump. Buy the gem now and save for the weapon. Damage multipliers combine: +8% then +25% is 1.08 x 1.25 = 1.35, about +35% together if they do not overlap.
 
-### Example 3: Energy Shield and Chaos
+### Example 3: Energy Shield, Chaos and Poison
 
-You have 1,000 Energy Shield and 1,000 Life, and no Chaos Resistance. A Chaos attack removes ES at double speed. The shield absorbs only 500 damage of that attack, then Life takes the rest. So you survive about 1,500 Chaos damage, not 2,000.
+<p align="center"><img src="../docs/images/es-vs-chaos.svg" alt="With 1,000 Life and 1,000 Energy Shield you survive 2,000 elemental damage, 1,500 Chaos damage and 1,000 Poison damage" width="820"></p>
+
+You have 1,000 Energy Shield and 1,000 Life, and no Chaos Resistance. A Chaos attack removes ES at double speed. The shield absorbs only 500 damage of that attack, then Life takes the rest. So you survive about 1,500 Chaos damage, not 2,000. Poison skips the shield, so only your 1,000 Life counts.
 
 ## Tips
 

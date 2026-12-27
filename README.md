@@ -16,45 +16,44 @@
 
 It works for any class, build and league. Use it in a terminal, or open the folder in an AI agent and ask in your own language.
 
-## See it work
+## How it works
 
-The repository includes an [example build](examples/README.md) with mistakes on purpose. The [tutorial](docs/tutorial.md) fixes it with the tool, step by step. The result:
+<p align="center"><img src="docs/images/three-steps.svg" alt="Three steps: bring your build, the tool tests changes, you see what helps most. Then make the change in the game and go again." width="820"></p>
 
-<p align="center"><img src="docs/images/before-after.svg" alt="Example build after the tutorial: DPS up 127 percent, max cold hit up 70 percent, effective HP up 13 percent" width="820"></p>
-
-How do you know where to start? You test one change at a time and compare:
-
-<p align="center"><img src="docs/images/one-change.svg" alt="DPS gain of single changes: passives 54 percent, anoint 43.7, support 13, spell level 11.9, cast speed 5.6" width="820"></p>
+The numbers are from the [example build](examples/README.md) in this repository. The math runs on your computer, with no account.
 
 ## Try it in two minutes
 
-You need [Python 3.10+](https://www.python.org/downloads/) and [Git](https://git-scm.com/downloads). These commands need nothing else, not even a build of your own:
+You need [Python 3.10+](https://www.python.org/downloads/). Get the files with [Git](https://git-scm.com/downloads), or with **Code > Download ZIP** at the top of this page.
 
 ```sh
 git clone https://github.com/leandroqm/poe2helper.git
 cd poe2helper
 python tools/poe2.py import examples/example-build.txt
 python tools/poe2.py exchange 10 13 --qty 10
-python tools/poe2.py prices divine
 ```
 
-> [!NOTE]
-> On Linux and macOS the command is often `python3`. Shortcuts: `./tools/poe2` on Linux and macOS, `tools\poe2.cmd` on Windows.
+The first command shows an invented character and its problems: low resistances and missing Intelligence. The second tells you if a trade is worth it: `Profit +30c (+30%)`.
 
-To load your own build, export it from Path of Building 2 to [pobb.in](https://pobb.in) and import the link:
+Now load your own build. Export it from Path of Building 2 to [pobb.in](https://pobb.in) ([how](docs/getting-started.md#load-your-build)) and import the link:
 
 ```sh
 python tools/poe2.py import https://pobb.in/YOUR-LINK
 ```
 
-Simulations also need Path of Building 2 and LuaJIT. [Getting started](docs/getting-started.md) explains both for Windows, Linux and macOS.
+> [!NOTE]
+> On Linux and macOS the command is often `python3`. To *test* changes you also need Path of Building 2 and LuaJIT: see [Getting started](docs/getting-started.md).
 
 ## What do you want to do?
 
+Put `python tools/poe2.py` before each command.
+
+**Improve a build**
+
 | I want to... | Command | Needs PoB 2 and LuaJIT |
 |---|---|:---:|
-| Load a build from a link | `import https://pobb.in/...` | no* |
-| See weak points of my build | `status` | no* |
+| Load a build | `import https://pobb.in/...` | no* |
+| See its weak points | `status` | no* |
 | Find the best passives near me | `passives` | yes |
 | Test an exact passive swap | `simulate --remove ID --add ID` | yes |
 | Try another support gem | `gem "Spark" "Unleash"` | yes |
@@ -62,28 +61,43 @@ Simulations also need Path of Building 2 and LuaJIT. [Getting started](docs/gett
 | Pick the best item from a trade search | `list --slot "Ring 1"` | yes |
 | Choose an anoint | `anoint` | yes |
 | See what changed between two builds | `compare old.xml new.xml` | no |
-| Learn from builds I copy | `spy` | no |
-| Get a trade search link | `trade --cat accessory.ring --stat life=50` | no |
-| Check prices | `prices divine` | no |
-| Find items to flip | `candidates` | no |
-| Check if a flip pays | `exchange 10 13 --qty 10` | no |
-| Track my flips | `flip buy 10 100` | no |
-| Look up a mod, skill or passive | `db`, then `search "lightning penetration"` | for `db` |
+| Learn from other builds | `spy` | no |
+
+**Trade**
+
+| I want to... | Command |
+|---|---|
+| Get a trade search link | `trade --cat accessory.ring --stat life=50` |
+| Check prices (about 15 seconds) | `prices divine` |
+| Find items to flip | `candidates` |
+| Check if a flip pays | `exchange 10 13 --qty 10` |
+| Track my flips | `flip buy 10 100` |
+
+**Look things up**
+
+| I want to... | Command |
+|---|---|
+| Build the local database (a few minutes, once) | `db` |
+| Look up a mod, skill or passive | `search "lightning penetration"` |
 
 \* Without PoB you see the numbers saved in the build. With PoB they are recalculated.
 
-Put `python tools/poe2.py` before each command. The [command reference](docs/commands.md) shows the real output of every one and how to read it.
+The [command reference](docs/commands.md) explains all 20 commands.
 
-## How it works
+## See the result
 
-<p align="center"><img src="docs/images/three-steps.svg" alt="Three steps: bring your build, the tool tests changes, you see what helps most. Then make the change in the game and go again." width="820"></p>
+The example build has mistakes on purpose. Testing one change at a time shows where to start:
 
-The numbers are from the example build. The math runs on your computer, with no account. Curious about the inside? Read [How it works](docs/how-it-works.md).
+<p align="center"><img src="docs/images/one-change.svg" alt="DPS gain of single changes: passives 54 percent, anoint 43.7, support 13, spell level 11.9, cast speed 5.6" width="820"></p>
+
+The [tutorial](docs/tutorial.md) applies the best ones, step by step:
+
+<p align="center"><img src="docs/images/before-after.svg" alt="Example build after the tutorial: DPS up 127 percent, max cold hit up 70 percent, effective HP up 13 percent" width="820"></p>
 
 ## Five tips before you start
 
 1. **Fix the red flags first.** Missing attributes and low resistances cost more than any damage mod gives. `status` lists them.
-2. **Compare gain per point or per Chaos**, not the biggest number. A 5-point passive with +54% beats a 1-point passive with +5%, but only if you have 5 points.
+2. **Compare gain per point or per Chaos**, not the biggest number. A 5-point path with +15% gives 3% per point. A single point with +5% is better.
 3. **Test on your own build.** The same mod can be worth 12% for one build and 0% for another.
 4. **Zero can mean "not simulated".** PoB does not know every effect. Read the [traps](docs/tutorial.md#traps-to-avoid).
 5. **Let an AI agent drive.** Ask "what is my cheapest upgrade?" and it runs the right commands. See [prompts that work](docs/ai-agents.md#prompts-that-work).
@@ -94,7 +108,7 @@ The numbers are from the example build. The math runs on your computer, with no 
 |---|---|
 | [Getting started](docs/getting-started.md) | Installation per system, first setup, checking that it works |
 | [Tutorial](docs/tutorial.md) | Improve the example build from 368 to 835 DPS |
-| [Command reference](docs/commands.md) | All 20 commands with real output |
+| [Command reference](docs/commands.md) | All 20 commands, with examples and how to read the output |
 | [Trading](docs/trading.md) | Trade links, order books, flips and Gold |
 | [Configuration](docs/configuration.md) | Every setting, presets and Build Planner notes |
 | [AI agents](docs/ai-agents.md) | Setup and prompts that work |

@@ -4,16 +4,15 @@
 
 Find your message, then read across. For more detail on an unexpected error, set `POE2_DEBUG=1` and run the command again.
 
-```mermaid
-flowchart TD
-    A{"Does --help work?"}
-    A -->|"no"| B["Python: check the version<br/>and PATH"]
-    A -->|"yes"| C{"Does importing<br/>the example work?"}
-    C -->|"no"| D["Run it from the<br/>project folder"]
-    C -->|"yes"| E{"Does mod print<br/>a table?"}
-    E -->|"no"| F["PoB or LuaJIT:<br/>see the table below"]
-    E -->|"yes"| G["The tool is fine.<br/>Check the build or the link"]
-```
+**Not sure where the problem is?** Run these three in order. The first one that fails shows where to look.
+
+| Run | If it fails |
+|---|---|
+| `python tools/poe2.py --help` | Python, or you are not in the `poe2helper` folder |
+| `python tools/poe2.py import examples/example-build.txt` | The project files. Download them again |
+| `python tools/poe2.py mod "+50 to maximum Life"` | PoB or LuaJIT, see below |
+
+If all three work, the problem is in your build or link.
 
 ## Installation
 
@@ -27,13 +26,16 @@ flowchart TD
 
 ### PoB is installed but not found
 
-The tool needs `HeadlessWrapper.lua`, a file for running PoB without a window. Some installers leave it out. The PoB 2 source code has it:
+The tool needs `HeadlessWrapper.lua`, a file for running PoB without a window. Some installers leave it out. The PoB 2 source code has it. Download it next to the `poe2helper` folder, not inside:
 
 ```sh
+cd ..
 git clone https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2.git
+cd poe2helper
+python tools/poe2.py init
 ```
 
-Then run `init` and give the `src` folder of that copy. This way is not yet tested by the maintainer. Your normal PoB stays as it is.
+When `init` asks for the PoB folder, write the full path of the `src` folder in that copy, for example `C:\Games\PathOfBuilding-PoE2\src`. This way is not yet tested by the maintainer. Your normal PoB stays as it is.
 
 ## Builds
 
@@ -86,6 +88,6 @@ Then run `init` and give the `src` folder of that copy. This way is not yet test
 
 **Does it work with Path of Exile 1?** No.
 
-**Does it change my game?** The only file it can write there is the Build Planner file, and only if you set `game_builds_dir`.
+**Does it change my game?** The only file it can write there is the Build Planner file, and only if `game_builds_dir` is set. `init` sets it when it finds the folder. To turn it off, run `init --game-dir ""`.
 
 **Still stuck?** Open an [issue](https://github.com/leandroqm/poe2helper/issues) with the command, the message and your system. Remove names and paths first. Never post `Settings.xml` or `config.json`.

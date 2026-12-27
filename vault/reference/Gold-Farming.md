@@ -8,15 +8,6 @@ Back to the [index](../INDEX.md). Verify values in game.
 
 Gold pays Currency Exchange fees, vendor gambling, respecs and Conquerors troops. It cannot be replaced by orbs, so it often limits what you can do.
 
-```mermaid
-flowchart LR
-    Maps["Maps and castles"] --> Gold["Your Gold"]
-    Vendor["Selling to vendors"] --> Gold
-    Gold --> Fees["Exchange fees"]
-    Gold --> Troops["Conquerors troops"]
-    Gold --> Gamble["Gamble and respec"]
-```
-
 ## Ways to get more
 
 | Source | Notes |
@@ -24,7 +15,7 @@ flowchart LR
 | Selling unwanted rares, rings, amulets, high tier Waystones | Items with more mods sell for more Gold |
 | Castaway (unique map) | Converts dropped items into Gold and greatly raises Gold found |
 | Greed Shrines | Turn drops into Gold |
-| "Increased Gold found" map, Tablet or Atlas options | The Water Mastery option has requirements (verify) |
+| "Increased Gold found" map, Tablet or Atlas options | The Water Mastery option applies to level 75+ Water areas, after the Burning Monolith |
 | Gear that adds Gold from kills | Some Essences and corrupted gloves |
 | Conquering castles | Treasury rooms hold Gold |
 
@@ -52,7 +43,7 @@ python tools/poe2.py exchange 10 13 --gold 90000
 | Method | Gold per run | Minutes | Gold per hour |
 |---|---|---|---|
 | Fast maps, sell rares | 20,000 | 5 | 240,000 |
-| Slow juiced map | 45,000 | 15 | 180,000 |
+| Slow map with many mods | 45,000 | 15 | 180,000 |
 
 Per hour is what counts: the fast method wins here, although each run gives less.
 

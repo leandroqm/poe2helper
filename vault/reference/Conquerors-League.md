@@ -8,21 +8,10 @@ Back to the [index](../INDEX.md). Strategy is in [faction wars](../Conquerors-Fa
 
 In this league you lead an army as well as your character. Troops cost **Gold**, and winning gives rewards and castles.
 
-```mermaid
-flowchart TD
-    A["Recruit troops from Varric"] --> B["Win missions and endgame battles"]
-    B --> C["Grow your stronghold"]
-    C --> D["Take castles"]
-    D --> E["Treasury rooms, rarity, new Atlas start points"]
-    D --> F["Lords and warlords"]
-    F --> G["Sevira"]
-    C --> A
-```
-
 ## Basics
 
 - Recruit troops from Varric with Gold, place them in missions and beat the enemy commander.
-- Endgame: build a stronghold as Ezomyte, Maraketh or Karui. Karui buildings use Jade.
+- Endgame: build a stronghold as Ezomyte, Maraketh or Karui. Buildings cost Supplies. The Karui also build a Jade Quarry, and spend Jade to upgrade troops.
 - Up to three Commanders clear the Atlas with troops and Waystones; they can also use Towers or Tablets.
 - After the endgame story, you can take many castles.
 - Mark of Silas weakens a castle garrison.
@@ -45,7 +34,7 @@ Karui castles are fewer and much stronger on average.
 |---|---|
 | Forgemark | A random fractured mod (locked) from the normal pool |
 | Bloodmark | An exclusive Bloodforged mod, only one per item |
-| Sanguar Resin, Thread or Oil | Raise a Forgemark mod by one tier |
+| Sanguar Resin (weapon, quiver), Thread (armour, belt), Oil (amulet, ring) | Put an Upgrading Forgemark on a mod you choose; reforging then raises it one tier |
 
 ## Sovereign of Silas
 

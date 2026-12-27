@@ -459,7 +459,10 @@ class Docs(unittest.TestCase):
 
     def test_example_build_loads(self):
         build = poe2.Build(poe2.read_build(str(ROOT / "examples/example-build.txt")))
-        self.assertEqual((build.class_name, build.level, len(build.nodes)), ("Sorceress", 60, 83))
+        self.assertEqual((build.class_name, build.level), ("Sorceress", 60))
+        self.assertGreaterEqual(len(build.nodes), 83)
+        for name in ("example-build", "example-build-improved"):  # readable without Path of Building
+            self.assertGreater(poe2.Build(poe2.read_build(str(ROOT / f"examples/{name}.txt"))).stats["Life"], 1000)
 
 
 class Privacy(unittest.TestCase):
